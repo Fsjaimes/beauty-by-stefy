@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { imgSrcset, imgUrl } from '../utils/cloudinary.js'
 import { formatearPrecio } from '../utils/formato.js'
 
@@ -21,6 +21,8 @@ const props = defineProps({
 const emit = defineEmits(['abrir', 'agregar'])
 
 const MAX_TONOS_VISIBLES = 3
+const animandoAgregar = ref(false)
+let temporizadorAnimacion = null
 
 const srcImagen = computed(() => imgUrl(props.producto.codigo, 400))
 const srcsetImagen = computed(() => imgSrcset(props.producto.codigo))
@@ -38,6 +40,12 @@ const etiquetaAccesible = computed(() => {
   return partes.join(', ')
 })
 
+const etiquetaBotonAgregar = computed(() =>
+  props.enPedido
+    ? `${props.producto.nombre} está en tu pedido. Agregar otro`
+    : `Agregar ${props.producto.nombre} a mi pedido`,
+)
+
 const tonos = computed(() =>
   Array.isArray(props.producto.tonos) ? props.producto.tonos : [],
 )
@@ -51,8 +59,22 @@ function abrirProducto() {
 }
 
 function agregarRapido() {
+  animandoAgregar.value = true
+  if (temporizadorAnimacion !== null) {
+    clearTimeout(temporizadorAnimacion)
+  }
+  temporizadorAnimacion = setTimeout(() => {
+    animandoAgregar.value = false
+    temporizadorAnimacion = null
+  }, 150)
   emit('agregar', props.producto.codigo)
 }
+
+onBeforeUnmount(() => {
+  if (temporizadorAnimacion !== null) {
+    clearTimeout(temporizadorAnimacion)
+  }
+})
 </script>
 
 <template>
@@ -85,13 +107,6 @@ function agregarRapido() {
           class="absolute top-2 left-2 rounded-chip bg-ciruela px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-superficie shadow-suave"
         >
           Destacado
-        </span>
-        <span
-          v-if="enPedido"
-          data-testid="insignia-en-pedido"
-          class="absolute bottom-2 left-2 rounded-chip border border-malva/50 bg-crema px-2.5 py-1 text-[11px] font-extrabold text-ciruela shadow-suave"
-        >
-          En tu pedido
         </span>
       </span>
 
@@ -144,10 +159,7 @@ function agregarRapido() {
           {{ producto.nombre }}
         </span>
 
-        <span
-          class="mt-auto flex min-h-11 items-center pt-1.5"
-          :class="tonos.length === 0 ? 'pr-12' : ''"
-        >
+        <span class="mt-auto flex items-center pt-1.5">
           <span
             class="inline-flex items-center rounded-chip bg-lila px-3 py-1 leading-tight text-ciruela"
             :class="
@@ -166,22 +178,48 @@ function agregarRapido() {
       v-if="tonos.length === 0"
       type="button"
       data-testid="boton-agregar-rapido"
-      :aria-label="`Agregar ${producto.nombre} a mi pedido`"
-      class="absolute right-3 bottom-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip bg-ciruela text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro"
+      :aria-label="etiquetaBotonAgregar"
+      class="group/agregar absolute top-0.5 right-0.5 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ciruela"
       @click.stop="agregarRapido"
     >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.6"
-        stroke-linecap="round"
-        aria-hidden="true"
+      <span
+        data-testid="circulo-agregar-rapido"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-chip shadow-suave transition-colors motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-90"
+        :class="[
+          enPedido
+            ? 'border border-ciruela bg-ciruela text-superficie group-hover/agregar:bg-ciruela-oscuro'
+            : 'border border-malva bg-superficie text-ciruela group-hover/agregar:bg-lila',
+          animandoAgregar ? 'motion-safe:scale-110' : '',
+        ]"
       >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
+        <svg
+          v-if="enPedido"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+        <svg
+          v-else
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
     </button>
   </article>
 </template>

@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BotonWhatsApp from '../components/BotonWhatsApp.vue'
 import FiltrosPanel from '../components/FiltrosPanel.vue'
+import IconoCategoria from '../components/IconoCategoria.vue'
 import PedidoPanel from '../components/PedidoPanel.vue'
 import ProductoCard from '../components/ProductoCard.vue'
 import ProductoDetalle from '../components/ProductoDetalle.vue'
@@ -21,7 +22,7 @@ const MAX_TANDAS_AUTOMATICAS = 3
 const route = useRoute()
 const router = useRouter()
 
-const { productos, categorias, marcas: todasLasMarcas, rangoPrecios, config, estado, error, recargar } =
+const { productos, categorias, rangoPrecios, config, estado, error, recargar } =
   useCatalogo()
 
 const {
@@ -57,8 +58,11 @@ const {
 
 const limiteVisible = ref(TAMANO_TANDA)
 const mostrarEncabezadoFijo = ref(false)
+const buscadorAbierto = ref(Boolean(limpiarTexto(busqueda.value)))
 const portadaRef = ref(null)
 const barraFijaRef = ref(null)
+const botonLupaRef = ref(null)
+const inputBusquedaRef = ref(null)
 const inicioGrillaRef = ref(null)
 const centinelaRef = ref(null)
 const botonPedidoRef = ref(null)
@@ -76,6 +80,29 @@ const subcategoriaSeleccionada = computed(
       (s) => s.valor === subcategoria.value,
     ) ?? null,
 )
+const tieneSubcategorias = computed(
+  () =>
+    Boolean(
+      categoriaSeleccionada.value &&
+        categoriaSeleccionada.value.subcategorias.length > 0,
+    ),
+)
+const categoriasConTodo = computed(() => [
+  { valor: '', etiqueta: 'Todo' },
+  ...categorias.value,
+])
+const placeholderBusqueda = computed(() =>
+  categoriaSeleccionada.value
+    ? `Buscar en ${categoriaSeleccionada.value.etiqueta}`
+    : '¿Qué buscas hoy?',
+)
+const tituloSeccion = computed(() => {
+  const texto = limpiarTexto(busqueda.value)
+  if (texto) return `Resultados para «${texto}»`
+  if (subcategoriaSeleccionada.value) return subcategoriaSeleccionada.value.etiqueta
+  if (categoriaSeleccionada.value) return categoriaSeleccionada.value.etiqueta
+  return 'Todos los productos'
+})
 
 const productosEnCategoria = computed(() => {
   if (!categoria.value) return productos.value
@@ -103,14 +130,6 @@ const marcasDisponibles = computed(() => {
   })
 })
 
-const etiquetaMarcaPorValor = computed(() => {
-  const mapa = new Map()
-  for (const m of todasLasMarcas.value) {
-    mapa.set(m.valor, m.etiqueta)
-  }
-  return mapa
-})
-
 const rangoPreciosCategoria = computed(() => {
   let min = Infinity
   let max = -Infinity
@@ -124,58 +143,28 @@ const rangoPreciosCategoria = computed(() => {
   return { min, max }
 })
 
-const chipsActivos = computed(() => {
-  const lista = []
-  const textoBusqueda = limpiarTexto(busqueda.value)
-  if (textoBusqueda) {
-    lista.push({
-      id: 'busqueda',
-      etiqueta: `«${textoBusqueda}»`,
-      quitar: () => limpiarBusqueda(),
-    })
+async function abrirBuscador() {
+  buscadorAbierto.value = true
+  await nextTick()
+  inputBusquedaRef.value?.focus()
+}
+
+async function cerrarBuscador() {
+  limpiarBusqueda()
+  buscadorAbierto.value = false
+  await nextTick()
+  botonLupaRef.value?.focus()
+}
+
+function borrarTextoBuscador() {
+  limpiarBusqueda()
+  inputBusquedaRef.value?.focus()
+}
+
+watch(busqueda, (nuevoTexto) => {
+  if (limpiarTexto(nuevoTexto)) {
+    buscadorAbierto.value = true
   }
-  if (categoriaSeleccionada.value) {
-    lista.push({
-      id: 'categoria',
-      etiqueta: categoriaSeleccionada.value.etiqueta,
-      quitar: () => seleccionarCategoria(''),
-    })
-  }
-  if (subcategoriaSeleccionada.value) {
-    lista.push({
-      id: 'subcategoria',
-      etiqueta: subcategoriaSeleccionada.value.etiqueta,
-      quitar: () => seleccionarSubcategoria(''),
-    })
-  }
-  for (const m of marcas.value) {
-    lista.push({
-      id: `marca-${m}`,
-      etiqueta: etiquetaMarcaPorValor.value.get(m) ?? m,
-      quitar: () => {
-        marcas.value = marcas.value.filter((item) => item !== m)
-      },
-    })
-  }
-  if (precioMin.value !== null || precioMax.value !== null) {
-    let etiquetaPrecio = ''
-    if (precioMin.value !== null && precioMax.value !== null) {
-      etiquetaPrecio = `${formatearPrecio(precioMin.value)} – ${formatearPrecio(precioMax.value)}`
-    } else if (precioMin.value !== null) {
-      etiquetaPrecio = `Desde ${formatearPrecio(precioMin.value)}`
-    } else {
-      etiquetaPrecio = `Hasta ${formatearPrecio(precioMax.value)}`
-    }
-    lista.push({
-      id: 'precio',
-      etiqueta: etiquetaPrecio,
-      quitar: () => {
-        precioMin.value = null
-        precioMax.value = null
-      },
-    })
-  }
-  return lista
 })
 
 const productosVisibles = computed(() =>
@@ -205,11 +194,13 @@ const hrefWhatsAppGeneral = computed(() =>
 
 function subirAlInicioDeGrilla() {
   if (typeof window === 'undefined' || !inicioGrillaRef.value) return
-  const alturaBarra = barraFijaRef.value?.offsetHeight ?? 0
+  const alturaBarra = (barraFijaRef.value?.offsetHeight ?? 54) + 52
   const posicion =
-    inicioGrillaRef.value.getBoundingClientRect().top + window.scrollY - alturaBarra - 12
+    inicioGrillaRef.value.getBoundingClientRect().top + window.scrollY - alturaBarra - 8
   const destino = Math.max(0, posicion)
-  window.scrollTo({ top: destino, behavior: 'auto' })
+  if (mostrarEncabezadoFijo.value || window.scrollY > destino) {
+    window.scrollTo({ top: destino, behavior: 'auto' })
+  }
 }
 
 function seleccionarCategoria(valor) {
@@ -231,6 +222,7 @@ function seleccionarSubcategoria(valor) {
 
 function limpiarTodosFiltros() {
   limpiar()
+  buscadorAbierto.value = false
   limiteVisible.value = TAMANO_TANDA
 }
 
@@ -302,6 +294,12 @@ async function cargarMasManual() {
   reobservarCentinela()
 }
 
+function actualizarEncabezadoFijo() {
+  if (!portadaRef.value) return
+  const alturaMarca = barraFijaRef.value?.offsetHeight ?? 54
+  mostrarEncabezadoFijo.value = portadaRef.value.getBoundingClientRect().bottom <= alturaMarca
+}
+
 function manejarScroll() {
   tandasAutoConsecutivas = 0
   if (rafScrollId !== null || typeof window === 'undefined') return
@@ -311,6 +309,7 @@ function manejarScroll() {
       : (cb) => setTimeout(cb, 0)
   rafScrollId = programar(() => {
     rafScrollId = null
+    actualizarEncabezadoFijo()
     if (estado.value === 'listo' && hayMas.value && !cargandoAuto && centinelaSigueVisible()) {
       void cargarAutomatico()
     }
@@ -476,7 +475,7 @@ onMounted(() => {
           mostrarEncabezadoFijo.value = !entrada.isIntersecting
         }
       },
-      { threshold: 0 },
+      { rootMargin: '-54px 0px 0px 0px', threshold: 0 },
     )
     observadorPortada.observe(portadaRef.value)
   }
@@ -504,137 +503,171 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="min-h-dvh bg-lila text-ciruela">
-    <!-- Portada con saludo (opción A · banda crema con borde inferior curvo) -->
-    <section
-      ref="portadaRef"
-      class="rounded-b-[40px] bg-crema shadow-suave"
+    <!-- Fila fija de marca con lupa (opción A) / buscador abierto (opción B) -->
+    <header
+      ref="barraFijaRef"
+      data-testid="encabezado-marca"
+      class="sticky top-0 z-30 bg-lila transition-shadow"
+      :class="mostrarEncabezadoFijo && !tieneSubcategorias ? 'lg:shadow-suave' : ''"
     >
-      <div class="mx-auto flex max-w-7xl flex-col items-center px-5 pt-6 pb-5 text-center sm:flex-row sm:justify-center sm:gap-6 sm:py-7 sm:text-left">
+      <div class="mx-auto flex h-[54px] max-w-7xl items-center gap-2 px-4 pt-1.5 pb-1">
         <div
-          class="flex h-[88px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-chip border-4 border-superficie bg-crema shadow-suave sm:h-28 sm:w-28"
+          class="flex shrink-0 items-center justify-center overflow-hidden rounded-chip border-2 border-superficie bg-crema motion-safe:transition-all motion-safe:duration-200"
+          :class="buscadorAbierto ? 'h-11 w-11 md:h-10 md:w-10' : 'h-9 w-9 md:h-10 md:w-10'"
         >
           <img
             src="/logo.png"
             :alt="`Logo de ${config.nombreCatalogo}`"
-            width="112"
-            height="112"
-            class="h-full w-full object-contain"
+            width="44"
+            height="44"
+            class="h-full w-full object-cover"
           />
         </div>
-        <div class="mt-2.5 sm:mt-0">
-          <h1 class="font-titulo text-[28px] leading-[1.08] font-semibold tracking-tight text-ciruela sm:text-[40px]">
-            {{ config.nombreCatalogo }}
-          </h1>
-          <p class="mt-1.5 max-w-md text-[15px] leading-snug text-ciruela sm:text-base">
-            Explora nuestro catálogo, elige tus tonos favoritos y pide directo por WhatsApp.
-          </p>
-        </div>
-      </div>
-    </section>
 
-    <!-- Encabezado fijo compacto (al hacer scroll) + barra de categorías -->
-    <header
-      ref="barraFijaRef"
-      class="sticky top-0 z-20 bg-lila/95 backdrop-blur-sm"
-    >
-      <div class="mx-auto max-w-7xl px-4">
+        <h1
+          class="min-w-0 flex-1 truncate font-titulo text-[20px] leading-tight font-semibold tracking-tight text-ciruela md:flex-none md:text-[22px]"
+          :class="buscadorAbierto ? 'hidden md:block' : 'block'"
+        >
+          {{ config.nombreCatalogo }}
+        </h1>
+
+        <!-- Campo de búsqueda: en móvil visible al abrir lupa (opción B); en escritorio siempre abierto -->
         <div
-          v-show="mostrarEncabezadoFijo"
-          data-testid="encabezado-fijo"
-          class="flex items-center justify-between border-b border-ciruela/15 py-2"
+          class="relative h-11 min-w-0 flex-1 items-center motion-safe:transition-all motion-safe:duration-200 md:ml-auto md:flex md:max-w-md"
+          :class="buscadorAbierto ? 'flex' : 'hidden'"
         >
-          <span class="font-titulo text-xl font-semibold tracking-tight text-ciruela">
-            {{ config.nombreCatalogo }}
-          </span>
-          <span
-            v-if="estado === 'listo'"
-            class="rounded-chip bg-superficie px-3 py-1 text-xs font-extrabold text-ciruela"
+          <label for="buscador-catalogo" class="sr-only">
+            Buscar productos por nombre, marca o categoría
+          </label>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="pointer-events-none absolute left-3.5 text-ciruela"
           >
-            {{ textoContador }}
-          </span>
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="buscador-catalogo"
+            ref="inputBusquedaRef"
+            :value="busqueda"
+            type="search"
+            :placeholder="placeholderBusqueda"
+            autocomplete="off"
+            data-testid="input-busqueda"
+            class="h-11 w-full min-w-0 rounded-chip border-0 bg-superficie py-2 pr-3.5 pl-9 text-sm font-semibold text-ciruela placeholder:text-malva md:pr-11 md:text-[15px]"
+            @input="busqueda = $event.target.value"
+            @keydown.escape.prevent="cerrarBuscador"
+          />
+          <button
+            v-if="busqueda"
+            type="button"
+            aria-label="Borrar búsqueda"
+            data-testid="boton-borrar-busqueda"
+            class="absolute top-1/2 right-0 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-chip text-base font-bold text-ciruela hover:bg-lila/60 md:inline-flex"
+            @click="borrarTextoBuscador"
+          >
+            ×
+          </button>
         </div>
 
-        <!-- Barra de categorías (RF-00 · chips blancos sin borde, activo ciruela) -->
-        <nav
-          v-if="categorias.length > 0"
-          aria-label="Categorías del catálogo"
-          data-testid="barra-categorias"
-          class="sin-barra-scroll flex gap-2 overflow-x-auto py-3"
+        <!-- Botón lupa en móvil (estado normal, opción A) -->
+        <button
+          ref="botonLupaRef"
+          type="button"
+          aria-label="Buscar"
+          :aria-expanded="buscadorAbierto"
+          aria-controls="buscador-catalogo"
+          data-testid="boton-abrir-busqueda"
+          class="h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-chip border-0 bg-superficie text-ciruela transition-colors hover:bg-lila-oscuro/40 md:hidden"
+          :class="buscadorAbierto ? 'hidden' : 'inline-flex'"
+          @click="abrirBuscador"
         >
-          <button
-            type="button"
-            :aria-pressed="categoriaActiva === ''"
-            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors sm:text-[15px]"
-            :class="
-              categoriaActiva === ''
-                ? 'bg-ciruela text-superficie shadow-suave'
-                : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
-            "
-            @click="seleccionarCategoria('')"
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
           >
-            Todo
-          </button>
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
 
-          <button
-            v-for="cat in categorias"
-            :key="cat.valor"
-            type="button"
-            :aria-pressed="categoriaActiva === cat.valor"
-            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip border-0 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors sm:text-[15px]"
-            :class="
-              categoriaActiva === cat.valor
-                ? 'bg-ciruela text-superficie shadow-suave'
-                : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
-            "
-            @click="seleccionarCategoria(cat.valor)"
-          >
-            <span>{{ cat.etiqueta }}</span>
-          </button>
-        </nav>
-
-        <!-- Chips de subcategorías cuando hay una categoría seleccionada -->
-        <nav
-          v-if="categoriaSeleccionada && categoriaSeleccionada.subcategorias.length > 0"
-          aria-label="Subcategorías"
-          data-testid="barra-subcategorias"
-          class="sin-barra-scroll flex gap-2 overflow-x-auto pb-3"
+        <!-- Botón cerrar búsqueda en móvil (opción B) -->
+        <button
+          type="button"
+          aria-label="Cerrar búsqueda"
+          data-testid="boton-cerrar-busqueda"
+          class="h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-chip border-0 bg-superficie text-ciruela transition-colors hover:bg-lila-oscuro/40 md:hidden"
+          :class="buscadorAbierto ? 'inline-flex' : 'hidden'"
+          @click="cerrarBuscador"
         >
-          <button
-            type="button"
-            :aria-pressed="subcategoriaActiva === ''"
-            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-3.5 py-1.5 text-[13px] font-bold whitespace-nowrap transition-colors"
-            :class="
-              subcategoriaActiva === ''
-                ? 'bg-ciruela text-superficie shadow-suave'
-                : 'bg-superficie/90 text-ciruela hover:bg-superficie'
-            "
-            @click="seleccionarSubcategoria('')"
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
           >
-            Todas ({{ categoriaSeleccionada.cantidad }})
-          </button>
-
-          <button
-            v-for="sub in categoriaSeleccionada.subcategorias"
-            :key="sub.valor"
-            type="button"
-            :aria-pressed="subcategoriaActiva === sub.valor"
-            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-3.5 py-1.5 text-[13px] font-bold whitespace-nowrap transition-colors"
-            :class="
-              subcategoriaActiva === sub.valor
-                ? 'bg-ciruela text-superficie shadow-suave'
-                : 'bg-superficie/90 text-ciruela hover:bg-superficie'
-            "
-            @click="seleccionarSubcategoria(sub.valor)"
-          >
-            {{ sub.etiqueta }} ({{ sub.cantidad }})
-          </button>
-        </nav>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
     </header>
 
+    <!-- Categorías como historias compactas (50 px · se van con el scroll) -->
+    <div ref="portadaRef" class="bg-lila">
+      <nav
+        v-if="categorias.length > 0"
+        aria-label="Categorías del catálogo"
+        data-testid="barra-categorias"
+        class="sin-barra-scroll mx-auto flex max-w-7xl snap-x snap-mandatory gap-2 overflow-x-auto px-4 pt-1 pb-1.5 sm:gap-2.5"
+      >
+        <button
+          v-for="cat in categoriasConTodo"
+          :key="cat.valor || 'todo'"
+          type="button"
+          :aria-pressed="categoriaActiva === cat.valor"
+          class="group flex w-[60px] shrink-0 snap-start cursor-pointer flex-col items-center gap-1 rounded-control py-0.5 text-center text-ciruela md:w-[68px]"
+          @click="seleccionarCategoria(cat.valor)"
+        >
+          <span
+            class="flex h-[50px] w-[50px] items-center justify-center rounded-chip bg-superficie text-ciruela transition-shadow"
+            :class="
+              categoriaActiva === cat.valor
+                ? 'ring-[2.5px] ring-ciruela'
+                : 'group-hover:ring-2 group-hover:ring-malva/60'
+            "
+          >
+            <IconoCategoria :categoria="cat.valor" :tamano="22" />
+          </span>
+          <span
+            class="line-clamp-2 w-full text-[12px] leading-[1.2] break-words text-ciruela"
+            :class="categoriaActiva === cat.valor ? 'font-extrabold' : 'font-bold'"
+          >
+            {{ cat.etiqueta }}
+          </span>
+        </button>
+      </nav>
+    </div>
+
     <!-- Contenido principal -->
     <main
-      class="mx-auto max-w-7xl px-4 pt-2"
+      class="mx-auto max-w-7xl px-4"
       :class="totalUnidades > 0 ? 'pb-32' : 'pb-24'"
     >
       <!-- Aviso discreto cuando se muestra caché tras fallo de red -->
@@ -711,53 +744,65 @@ onBeforeUnmount(() => {
       <!-- Estado: listo -->
       <FiltrosPanel
         v-else
-        v-model:busqueda="busqueda"
         v-model:marcas="marcas"
         v-model:precio-min="precioMin"
         v-model:precio-max="precioMax"
         v-model:orden="orden"
+        :busqueda="busqueda"
         :marcas-disponibles="marcasDisponibles"
         :rango-precios="rangoPreciosCategoria"
         :total-resultados="totalFiltrados"
         :filtros-activos="filtrosActivos"
+        :tiene-subcategorias="tieneSubcategorias"
+        :encabezado-fijo="mostrarEncabezadoFijo"
         @limpiar="limpiarTodosFiltros"
-        @limpiar-busqueda="limpiarBusqueda"
       >
-        <section ref="inicioGrillaRef" aria-label="Listado de productos">
-          <!-- Chips de filtros activos -->
-          <div
-            v-if="chipsActivos.length > 0"
-            data-testid="chips-filtros-activos"
-            class="mb-3 flex flex-wrap items-center gap-2"
+        <template #subcategorias>
+          <!-- Subcategorías con contorno (borde malva sobre lila, activo borde ciruela y fondo blanco) -->
+          <nav
+            v-if="tieneSubcategorias"
+            aria-label="Subcategorías"
+            data-testid="barra-subcategorias"
+            class="flex items-center gap-1.5"
           >
             <button
-              v-for="chip in chipsActivos"
-              :key="chip.id"
               type="button"
-              :aria-label="`Quitar filtro ${chip.etiqueta}`"
-              class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-chip border-0 bg-superficie px-3.5 py-2 text-xs font-bold text-ciruela shadow-suave transition-colors hover:bg-lila-oscuro/40"
-              @click="chip.quitar()"
+              :aria-pressed="subcategoriaActiva === ''"
+              class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-[1.5px] px-3 text-[13px] whitespace-nowrap text-ciruela transition-colors"
+              :class="
+                subcategoriaActiva === ''
+                  ? 'border-ciruela bg-superficie font-extrabold'
+                  : 'border-malva bg-transparent font-bold hover:bg-superficie/60'
+              "
+              @click="seleccionarSubcategoria('')"
             >
-              <span>{{ chip.etiqueta }}</span>
-              <span aria-hidden="true" class="text-sm leading-none">×</span>
+              Todas
             </button>
-            <button
-              v-if="chipsActivos.length >= 2"
-              type="button"
-              data-testid="boton-limpiar-chips"
-              class="inline-flex min-h-11 cursor-pointer items-center px-2 text-sm font-bold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
-              @click="limpiarTodosFiltros"
-            >
-              Limpiar todo
-            </button>
-          </div>
 
+            <button
+              v-for="sub in categoriaSeleccionada.subcategorias"
+              :key="sub.valor"
+              type="button"
+              :aria-pressed="subcategoriaActiva === sub.valor"
+              class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-[1.5px] px-3 text-[13px] whitespace-nowrap text-ciruela transition-colors"
+              :class="
+                subcategoriaActiva === sub.valor
+                  ? 'border-ciruela bg-superficie font-extrabold'
+                  : 'border-malva bg-transparent font-bold hover:bg-superficie/60'
+              "
+              @click="seleccionarSubcategoria(sub.valor)"
+            >
+              {{ sub.etiqueta }} {{ sub.cantidad }}
+            </button>
+          </nav>
+        </template>
+        <section ref="inicioGrillaRef" aria-label="Listado de productos">
           <!-- Aviso cuando la búsqueda no encuentra resultados en la categoría y muestra todo el catálogo -->
           <div
             v-if="busquedaEnTodoCatalogo && categoriaSeleccionada"
             role="status"
             data-testid="aviso-busqueda-global"
-            class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control bg-crema px-4 py-3 text-sm font-semibold text-ciruela shadow-suave"
+            class="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-control bg-crema px-4 py-2.5 text-sm font-semibold text-ciruela shadow-suave"
           >
             <span>
               No hay resultados en {{ categoriaSeleccionada.etiqueta }}. Mostrando
@@ -773,17 +818,16 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div class="mb-3 flex items-baseline justify-between gap-2">
-            <h2 class="font-titulo text-[21px] font-semibold text-ciruela sm:text-[26px]">
-              {{
-                busquedaEnTodoCatalogo || !categoriaSeleccionada
-                  ? 'Todos los productos'
-                  : categoriaSeleccionada.etiqueta
-              }}
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h2
+              data-testid="titulo-seccion"
+              class="min-w-0 truncate font-titulo text-[18px] leading-tight font-semibold text-ciruela sm:text-[22px]"
+            >
+              {{ tituloSeccion }}
             </h2>
             <p
               data-testid="contador-productos"
-              class="shrink-0 rounded-chip bg-superficie px-3 py-1 text-xs font-extrabold text-ciruela sm:text-sm"
+              class="shrink-0 rounded-chip bg-superficie px-2.5 py-1 text-xs font-extrabold text-ciruela sm:text-sm"
             >
               {{ textoContador }}
             </p>

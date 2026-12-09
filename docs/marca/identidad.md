@@ -53,7 +53,7 @@ Opción A «Dulce y redonda» (v2.2, ver `maquetas/tipografia.html`):
 
 ## Componentes elegidos (v2.2)
 
-Tarjeta «Paleta de tonos», encabezado «Portada con saludo», detalle «Círculos de color»,
+Tarjeta «Paleta de tonos», encabezado «Categorías como historias» (opción B), detalle «Círculos de color»,
 `/subir` «Nube punteada» con «Polaroid» mientras sube, y barra inferior con total para Mi
 pedido. Referencia: `maquetas/README.md`.
 
@@ -65,5 +65,4 @@ El archivo actual sirve como provisional, pero para producción conviene pedir a
 2. **Solo la cara** (para favicon, avatar del encabezado y miniaturas).
 3. **Versión horizontal** (cara + «Beauty by Stefy» en una línea) para el encabezado en móvil.
 
-Mientras tanto, la app usa `logo-original.png` en la portada y el nombre en texto (Fredoka) en el
-encabezado.
+Mientras tanto, la app usa `logo-original.png` en el avatar del encabezado y el nombre en texto (Fredoka) a su lado.

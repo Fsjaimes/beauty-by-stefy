@@ -3,6 +3,7 @@ import Papa from 'papaparse'
 import {
   esSi,
   etiquetaCanonica,
+  limpiarMultilinea,
   limpiarTexto,
   normalizar,
   normalizarHex,
@@ -227,7 +228,7 @@ function procesarCatalogo(filasProductos, filasTonos) {
       subcategoria: subcategoriaCruda,
       subcategoriaNorm,
       presentacion: normalizarPresentacion(fila.presentacion),
-      descripcion: limpiarTexto(fila.descripcion),
+      descripcion: limpiarMultilinea(fila.descripcion),
       precio: parsearPrecio(fila.precio),
       activo: esSi(fila.activo),
       destacado: esSi(fila.destacado),
