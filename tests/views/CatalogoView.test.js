@@ -99,9 +99,10 @@ describe('CatalogoView', () => {
     expect(wrapper.get('[data-testid="contador-productos"]').text()).toBe('3 productos')
 
     const textoSubs = wrapper.get('[data-testid="barra-subcategorias"]').text()
-    expect(textoSubs).toContain('Base (1)')
-    expect(textoSubs).toContain('Polvos compactos y sueltos (1)')
-    expect(textoSubs).toContain('Rubor (1)')
+    expect(textoSubs).toContain('Base 1')
+    expect(textoSubs).toContain('Polvos compactos y sueltos 1')
+    expect(textoSubs).toContain('Rubor 1')
+    expect(wrapper.find('[data-testid="chips-filtros-activos"]').exists()).toBe(false)
 
     // Abrir directo en /?cat=rostro&sub=base
     vi.resetModules()
@@ -453,5 +454,88 @@ describe('CatalogoView', () => {
     // El botón Compartir sigue disponible
     expect(document.body.querySelector('[data-testid="boton-compartir"]')).not.toBeNull()
     sinWa.wrapper.unmount()
+  })
+
+  it('cambia el placeholder del buscador según la categoría activa y muestra ícono genérico para una categoría inventada', async () => {
+    const csvConInventada = `${CSV_PRODUCTOS.trim()}\nPER-001,Bruma dulce,Stefy,Perfumería,Body mist,100 ml,35000,Aroma vainilla.,SI,NO\n`
+    vi.stubGlobal('fetch', crearMockFetch({ productos: csvConInventada }))
+    const { wrapper } = await montarCatalogo('/')
+
+    const buscador = wrapper.get('[data-testid="input-busqueda"]')
+    expect(buscador.attributes('placeholder')).toBe('¿Qué buscas hoy?')
+
+    const botonesCat = wrapper.get('[data-testid="barra-categorias"]').findAll('button')
+    expect(botonesCat[0].attributes('aria-pressed')).toBe('true')
+    expect(botonesCat[0].get('svg').attributes('data-icono')).toBe('todo')
+
+    const botonInventada = botonesCat.find((b) => b.text().includes('Perfumería'))
+    expect(botonInventada).toBeDefined()
+    expect(botonInventada.get('svg').attributes('data-icono')).toBe('destello')
+
+    const botonLabios = botonesCat.find((b) => b.text().includes('Labios'))
+    await botonLabios.trigger('click')
+    await flushPromises()
+    expect(botonLabios.attributes('aria-pressed')).toBe('true')
+    expect(botonesCat[0].attributes('aria-pressed')).toBe('false')
+    expect(buscador.attributes('placeholder')).toBe('Buscar en Labios')
+
+    wrapper.unmount()
+  })
+
+  it('abre el buscador desde la lupa (enfocando el campo), cierra con Escape borrando y devolviendo el foco, y arranca abierto con ?q=', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('fetch', crearMockFetch())
+    const contenedor = document.createElement('div')
+    document.body.appendChild(contenedor)
+
+    const { crearRouter } = await import('../../src/router.js')
+    const { default: App } = await import('../../src/App.vue')
+    const router = crearRouter(createMemoryHistory())
+    await router.push('/')
+    await router.isReady()
+    const wrapper = mount(App, {
+      attachTo: contenedor,
+      global: { plugins: [router] },
+    })
+    await flushPromises()
+
+    const btnLupa = wrapper.get('[data-testid="boton-abrir-busqueda"]')
+    const input = wrapper.get('[data-testid="input-busqueda"]')
+    expect(btnLupa.attributes('aria-expanded')).toBe('false')
+    expect(btnLupa.attributes('aria-controls')).toBe('buscador-catalogo')
+
+    // Abrir con clic -> aria-expanded="true" y foco en el campo
+    await btnLupa.trigger('click')
+    await flushPromises()
+    expect(btnLupa.attributes('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(input.element)
+
+    // Escribir texto -> título "Resultados para «tonico»"
+    await input.setValue('tonico')
+    await vi.advanceTimersByTimeAsync(200)
+    await flushPromises()
+    expect(wrapper.get('[data-testid="titulo-seccion"]').text()).toBe('Resultados para «tonico»')
+
+    // Escape cierra, borra la búsqueda y devuelve foco a la lupa
+    await input.trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(btnLupa.attributes('aria-expanded')).toBe('false')
+    expect(input.element.value).toBe('')
+    expect(document.activeElement).toBe(btnLupa.element)
+    wrapper.unmount()
+    contenedor.remove()
+
+    // Abrir /?cat=skincare&q=tonico arranca el buscador abierto con "tonico"
+    vi.resetModules()
+    localStorage.clear()
+    vi.stubGlobal('fetch', crearMockFetch())
+    const conQuery = await montarCatalogo('/?cat=skincare&q=tonico')
+    expect(
+      conQuery.wrapper.get('[data-testid="boton-abrir-busqueda"]').attributes('aria-expanded'),
+    ).toBe('true')
+    expect(conQuery.wrapper.get('[data-testid="input-busqueda"]').element.value).toBe('tonico')
+    conQuery.wrapper.unmount()
+
+    vi.useRealTimers()
   })
 })

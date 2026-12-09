@@ -26,11 +26,11 @@ const dialogRef = ref(null)
 const botonCerrarRef = ref(null)
 const selectorTonosRef = ref(null)
 const errorTono = ref('')
-const avisoAgregado = ref('')
+const avisoPie = ref('')
 
 let elementoOrigen = null
 let codigoAbiertoPrevio = null
-let temporizadorAgregado = null
+let temporizadorAviso = null
 
 const codigoImagenActiva = computed(() => {
   if (!props.producto) return ''
@@ -76,12 +76,71 @@ const todosTonosAgotados = computed(
     !tieneTonosDisponibles.value,
 )
 
-function limpiarAvisoAgregado() {
-  if (temporizadorAgregado !== null) {
-    clearTimeout(temporizadorAgregado)
-    temporizadorAgregado = null
+function limpiarAvisoPie() {
+  if (temporizadorAviso !== null) {
+    clearTimeout(temporizadorAviso)
+    temporizadorAviso = null
   }
-  avisoAgregado.value = ''
+  avisoPie.value = ''
+}
+
+function mostrarAvisoPie(mensaje) {
+  limpiarAvisoPie()
+  avisoPie.value = mensaje
+  temporizadorAviso = setTimeout(() => {
+    avisoPie.value = ''
+    temporizadorAviso = null
+  }, 2500)
+}
+
+const urlProducto = computed(() => {
+  if (!props.producto) return ''
+  const origen =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : ''
+  return `${origen}/p/${encodeURIComponent(props.producto.codigo)}`
+})
+
+async function copiarAlPortapapeles(texto) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(texto)
+    mostrarAvisoPie('Enlace copiado')
+    return
+  }
+  if (typeof document !== 'undefined') {
+    const area = document.createElement('textarea')
+    area.value = texto
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    document.execCommand('copy')
+    document.body.removeChild(area)
+    mostrarAvisoPie('Enlace copiado')
+  }
+}
+
+async function compartirProducto() {
+  if (!props.producto) return
+  const enlace = urlProducto.value
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: props.producto.nombre,
+        url: enlace,
+      })
+      return
+    } catch (err) {
+      if (err?.name === 'AbortError') return
+    }
+  }
+  try {
+    await copiarAlPortapapeles(enlace)
+  } catch {
+    // Portapapeles denegado por permisos del navegador
+  }
 }
 
 function manejarAgregarPedido() {
@@ -99,12 +158,7 @@ function manejarAgregarPedido() {
     tono: props.tonoSeleccionado?.tono ?? '',
   })
 
-  limpiarAvisoAgregado()
-  avisoAgregado.value = 'Agregado a tu pedido'
-  temporizadorAgregado = setTimeout(() => {
-    avisoAgregado.value = ''
-    temporizadorAgregado = null
-  }, 2500)
+  mostrarAvisoPie('Agregado a tu pedido')
 }
 
 const SELECTOR_ENFOCABLES =
@@ -170,7 +224,7 @@ watch(
 
     if (nuevoProducto && !anteriorProducto) {
       errorTono.value = ''
-      limpiarAvisoAgregado()
+      limpiarAvisoPie()
       elementoOrigen = document.activeElement
       codigoAbiertoPrevio = nuevoProducto.codigo
       document.body.style.overflow = 'hidden'
@@ -179,12 +233,12 @@ watch(
     } else if (nuevoProducto && anteriorProducto) {
       if (nuevoProducto.codigo !== anteriorProducto.codigo) {
         errorTono.value = ''
-        limpiarAvisoAgregado()
+        limpiarAvisoPie()
       }
       codigoAbiertoPrevio = nuevoProducto.codigo
     } else if (!nuevoProducto && anteriorProducto) {
       errorTono.value = ''
-      limpiarAvisoAgregado()
+      limpiarAvisoPie()
       document.body.style.overflow = ''
       const codigoARestaurar = codigoAbiertoPrevio ?? anteriorProducto.codigo
       codigoAbiertoPrevio = null
@@ -206,7 +260,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  limpiarAvisoAgregado()
+  limpiarAvisoPie()
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -228,7 +282,7 @@ onBeforeUnmount(() => {
         aria-modal="true"
         aria-labelledby="titulo-detalle-producto"
         data-testid="producto-detalle"
-        class="relative flex h-dvh w-full flex-col overflow-y-auto bg-superficie text-ciruela shadow-suave md:grid md:h-auto md:max-h-[90dvh] md:max-w-3xl md:grid-cols-2 md:overflow-hidden md:rounded-[28px]"
+        class="relative flex h-dvh w-full flex-col overflow-y-auto bg-superficie text-ciruela shadow-suave md:grid md:h-auto md:max-h-[90dvh] md:max-w-3xl md:grid-cols-2 md:grid-rows-[minmax(0,1fr)] md:overflow-hidden md:rounded-[28px]"
       >
         <button
           ref="botonCerrarRef"
@@ -252,9 +306,9 @@ onBeforeUnmount(() => {
           </svg>
         </button>
 
-        <!-- Imagen grande sobre superficie blanca -->
-        <div class="relative shrink-0 bg-superficie md:flex md:items-center md:justify-center md:border-r-[1.5px] md:border-dashed md:border-lila">
-          <div class="relative flex aspect-square max-h-[250px] w-full items-center justify-center overflow-hidden bg-superficie md:max-h-none">
+        <!-- Imagen grande sobre superficie blanca (fija a la izquierda en escritorio) -->
+        <div class="relative shrink-0 bg-superficie md:flex md:min-h-0 md:items-center md:justify-center md:border-r-[1.5px] md:border-dashed md:border-lila">
+          <div class="relative flex aspect-square max-h-[250px] w-full items-center justify-center overflow-hidden bg-superficie md:max-h-full">
             <img
               :src="srcImagen"
               :srcset="srcsetImagen"
@@ -277,7 +331,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Información del producto -->
-        <div class="flex flex-1 flex-col border-t-[1.5px] border-dashed border-lila md:overflow-y-auto md:border-t-0">
+        <div
+          data-testid="columna-info-detalle"
+          class="flex flex-1 flex-col border-t-[1.5px] border-dashed border-lila md:min-h-0 md:overflow-y-auto md:border-t-0"
+        >
           <div class="p-5 pb-8 sm:p-6 md:pb-4 md:pr-14">
             <nav
               v-if="producto.categoria"
@@ -347,7 +404,7 @@ onBeforeUnmount(() => {
             <p
               v-if="producto.descripcion"
               data-testid="descripcion-detalle"
-              class="mt-3 text-[15px] leading-relaxed text-ciruela sm:text-base"
+              class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-ciruela sm:text-base"
             >
               {{ producto.descripcion }}
             </p>
@@ -361,14 +418,14 @@ onBeforeUnmount(() => {
             />
           </div>
 
-          <!-- Pie fijo en móvil (alcanzable con el pulgar) y flujo normal en escritorio -->
+          <!-- Pie fijo al fondo en móvil y en escritorio (siempre visible sin hacer scroll) -->
           <div
             data-testid="pie-accion-detalle"
-            class="sticky bottom-0 z-10 mt-auto flex flex-col gap-2 border-t border-lila bg-superficie/95 px-5 py-3 backdrop-blur-sm md:static md:border-t-0 md:bg-transparent md:px-6 md:pt-2 md:pb-6 md:backdrop-blur-none"
+            class="sticky bottom-0 z-10 mt-auto flex flex-col gap-2 border-t border-lila bg-superficie/95 px-5 py-3 backdrop-blur-sm md:bg-superficie md:px-6 md:pt-3 md:pb-5 md:backdrop-blur-none"
           >
             <div role="status" aria-live="polite" class="min-h-0">
               <p
-                v-if="avisoAgregado"
+                v-if="avisoPie"
                 data-testid="aviso-agregado-detalle"
                 class="flex items-center justify-center gap-2 rounded-chip bg-superficie px-4 py-2 text-sm font-extrabold text-ciruela shadow-suave"
               >
@@ -389,19 +446,48 @@ onBeforeUnmount(() => {
                     <path d="M5 12l5 5 9-10" />
                   </svg>
                 </span>
-                <span>{{ avisoAgregado }}</span>
+                <span>{{ avisoPie }}</span>
               </p>
             </div>
 
-            <button
-              type="button"
-              :disabled="todosTonosAgotados"
-              data-testid="boton-agregar-pedido"
-              class="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-chip bg-ciruela px-5 py-3 text-base font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro disabled:cursor-not-allowed disabled:bg-agotado-fondo disabled:text-agotado disabled:shadow-none"
-              @click="manejarAgregarPedido"
-            >
-              {{ todosTonosAgotados ? 'Tonos agotados' : 'Agregar a mi pedido' }}
-            </button>
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                :disabled="todosTonosAgotados"
+                data-testid="boton-agregar-pedido"
+                class="inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center rounded-chip bg-ciruela px-5 py-3 text-base font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro disabled:cursor-not-allowed disabled:bg-agotado-fondo disabled:text-agotado disabled:shadow-none"
+                @click="manejarAgregarPedido"
+              >
+                {{ todosTonosAgotados ? 'Tonos agotados' : 'Agregar a mi pedido' }}
+              </button>
+
+              <button
+                type="button"
+                data-testid="boton-compartir"
+                aria-label="Compartir producto"
+                title="Compartir producto"
+                class="inline-flex h-[52px] w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-chip border-[1.5px] border-ciruela bg-superficie text-ciruela transition-colors hover:bg-lila/40"
+                @click="compartirProducto"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+              </button>
+            </div>
 
             <slot name="accion" />
           </div>

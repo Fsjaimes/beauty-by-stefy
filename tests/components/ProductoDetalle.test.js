@@ -147,4 +147,86 @@ describe('ProductoDetalle', () => {
 
     wrapper.unmount()
   })
+
+  it('incluye botón Compartir redondo de solo ícono junto a Agregar, usa navigator.share o copia /p/<codigo> y avisa en el aria-live del pie', async () => {
+    const shareMock = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'share', {
+      value: shareMock,
+      configurable: true,
+    })
+
+    const conShare = mount(ProductoDetalle, {
+      props: { producto: labial, tonoSeleccionado: null },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    const btnCompartir = document.body.querySelector('[data-testid="boton-compartir"]')
+    expect(btnCompartir.getAttribute('aria-label')).toBe('Compartir producto')
+    expect(btnCompartir.getAttribute('title')).toBe('Compartir producto')
+    expect(btnCompartir.textContent.trim()).toBe('')
+
+    btnCompartir.click()
+    await nextTick()
+    expect(shareMock).toHaveBeenCalledWith({
+      title: 'Labial mate larga duración',
+      url: `${window.location.origin}/p/LAB-001`,
+    })
+    conShare.unmount()
+
+    // Fallback portapapeles -> "Enlace copiado" en el aviso aria-live del pie
+    Object.defineProperty(navigator, 'share', {
+      value: undefined,
+      configurable: true,
+    })
+    const writeTextMock = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: writeTextMock },
+      configurable: true,
+    })
+
+    const conClipboard = mount(ProductoDetalle, {
+      props: { producto: labial, tonoSeleccionado: null },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    document.body.querySelector('[data-testid="boton-compartir"]').click()
+    await Promise.resolve()
+    await nextTick()
+
+    expect(writeTextMock).toHaveBeenCalledWith(`${window.location.origin}/p/LAB-001`)
+    const aviso = document.body.querySelector('[data-testid="aviso-agregado-detalle"]')
+    expect(aviso).not.toBeNull()
+    expect(aviso.textContent.trim()).toBe('Enlace copiado')
+    expect(aviso.closest('[role="status"][aria-live="polite"]')).not.toBeNull()
+
+    conClipboard.unmount()
+  })
+
+  it('respeta saltos de línea en la descripción con whitespace-pre-line sin interpretar HTML', async () => {
+    const descripcionMultilinea =
+      'CÓMO SE USA\n1. Aplica 2 gotas sobre la piel limpia.\n2. Masajea suavemente <b>sin enjuagar</b>.'
+    const wrapper = mount(ProductoDetalle, {
+      props: {
+        producto: {
+          ...tonicoSinDescripcion,
+          codigo: 'SUE-007',
+          nombre: 'Esencia dual Lula',
+          descripcion: descripcionMultilinea,
+        },
+        tonoSeleccionado: null,
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    const desc = document.body.querySelector('[data-testid="descripcion-detalle"]')
+    expect(desc).not.toBeNull()
+    expect(desc.className).toContain('whitespace-pre-line')
+    expect(desc.textContent.trim()).toBe(descripcionMultilinea)
+    expect(desc.querySelector('b')).toBeNull()
+
+    wrapper.unmount()
+  })
 })

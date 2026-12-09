@@ -39,16 +39,22 @@ const props = defineProps({
     type: Number,
     default: 0,
   },
+  tieneSubcategorias: {
+    type: Boolean,
+    default: false,
+  },
+  encabezadoFijo: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits([
-  'update:busqueda',
   'update:marcas',
   'update:precioMin',
   'update:precioMax',
   'update:orden',
   'limpiar',
-  'limpiar-busqueda',
 ])
 
 const panelAbierto = ref(false)
@@ -59,8 +65,23 @@ const botonCerrarRef = ref(null)
 const filtrosPanelCount = computed(() => {
   let total = props.marcas.length
   if (props.precioMin !== null || props.precioMax !== null) total += 1
+  if (props.orden !== 'destacados') total += 1
   return total
 })
+
+const etiquetaBotonFiltros = computed(() => {
+  if (filtrosPanelCount.value === 0) return 'Filtros'
+  return filtrosPanelCount.value === 1
+    ? 'Filtros, 1 activo'
+    : `Filtros, ${filtrosPanelCount.value} activos`
+})
+
+const hayAlgoQueLimpiar = computed(
+  () =>
+    props.filtrosActivos > 0 ||
+    filtrosPanelCount.value > 0 ||
+    Boolean(props.busqueda.trim()),
+)
 
 const textoVerProductos = computed(() =>
   props.totalResultados === 1
@@ -133,65 +154,51 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <!-- Barra de búsqueda píldora (sin borde, sombra suave) + botón Filtros en móvil -->
-    <div class="mb-4 flex items-center gap-2.5">
-      <div class="relative flex flex-1 items-center">
-        <label for="buscador-catalogo" class="sr-only">
-          Buscar productos por nombre, marca o categoría
-        </label>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          aria-hidden="true"
-          class="pointer-events-none absolute left-4 text-ciruela"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" />
-        </svg>
-        <input
-          id="buscador-catalogo"
-          :value="busqueda"
-          type="search"
-          placeholder="¿Qué buscas hoy?"
-          autocomplete="off"
-          data-testid="input-busqueda"
-          class="min-h-12 w-full rounded-chip border-0 bg-superficie py-2.5 pr-11 pl-11 text-[15px] font-semibold text-ciruela shadow-suave placeholder:text-malva"
-          @input="emit('update:busqueda', $event.target.value)"
-        />
+    <!-- Fila fija al bajar: botón de filtros (móvil) + subcategorías -->
+    <div
+      data-testid="barra-filtros-subcategorias"
+      class="sticky top-[54px] z-20 -mx-4 mb-2 bg-lila px-4 pt-0.5 pb-1.5 transition-shadow"
+      :class="[
+        encabezadoFijo ? 'shadow-suave' : '',
+        tieneSubcategorias ? '' : 'lg:hidden',
+      ]"
+    >
+      <div class="sin-barra-scroll flex items-center gap-1.5 overflow-x-auto">
         <button
-          v-if="busqueda"
+          ref="botonFiltrosRef"
           type="button"
-          aria-label="Borrar búsqueda"
-          data-testid="boton-borrar-busqueda"
-          class="absolute top-1/2 right-0.5 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-chip text-base font-bold text-ciruela hover:bg-lila/60"
-          @click="emit('limpiar-busqueda')"
+          :aria-label="etiquetaBotonFiltros"
+          :aria-expanded="panelAbierto"
+          aria-controls="panel-filtros-movil"
+          data-testid="boton-filtros-movil"
+          class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-chip border-0 text-[13px] whitespace-nowrap transition-colors lg:hidden"
+          :class="
+            filtrosPanelCount > 0
+              ? 'min-w-11 bg-ciruela px-3 font-extrabold text-superficie hover:bg-ciruela-oscuro'
+              : 'bg-superficie px-3.5 font-bold text-ciruela hover:bg-lila-oscuro/40'
+          "
+          @click="abrirPanel"
         >
-          ×
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M7 12h10M10 18h4" />
+          </svg>
+          <span v-if="filtrosPanelCount > 0" data-testid="contador-filtros-movil">
+            {{ filtrosPanelCount }}
+          </span>
+          <span v-else>Filtros</span>
         </button>
-      </div>
 
-      <button
-        ref="botonFiltrosRef"
-        type="button"
-        :aria-expanded="panelAbierto"
-        aria-controls="panel-filtros-movil"
-        data-testid="boton-filtros-movil"
-        class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip border-0 px-4 py-2 text-sm font-bold shadow-suave transition-colors sm:text-[15px] lg:hidden"
-        :class="
-          filtrosPanelCount > 0
-            ? 'bg-ciruela text-superficie hover:bg-ciruela-oscuro'
-            : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
-        "
-        @click="abrirPanel"
-      >
-        <span>Filtros</span>
-        <span v-if="filtrosPanelCount > 0">({{ filtrosPanelCount }})</span>
-      </button>
+        <slot name="subcategorias" />
+      </div>
     </div>
 
     <!-- Layout escritorio: barra lateral fija + contenido principal -->
@@ -206,13 +213,13 @@ onBeforeUnmount(() => {
             Filtros
           </h2>
           <button
-            v-if="filtrosActivos > 0 || orden !== 'destacados'"
+            v-if="hayAlgoQueLimpiar"
             type="button"
             data-testid="boton-limpiar-escritorio"
             class="inline-flex min-h-11 cursor-pointer items-center px-2 text-xs font-bold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
             @click="emit('limpiar')"
           >
-            Limpiar
+            Limpiar todo
           </button>
         </div>
 
@@ -301,12 +308,13 @@ onBeforeUnmount(() => {
 
           <div class="flex items-center gap-3 border-t border-lila bg-superficie px-5 py-3.5">
             <button
+              v-if="hayAlgoQueLimpiar"
               type="button"
               data-testid="boton-limpiar-movil"
               class="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-chip border-[1.5px] border-ciruela bg-superficie px-4 py-2 text-sm font-extrabold text-ciruela transition-colors hover:bg-lila/40"
               @click="emit('limpiar')"
             >
-              Limpiar
+              Limpiar todo
             </button>
             <button
               type="button"

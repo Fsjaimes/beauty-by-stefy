@@ -8,6 +8,16 @@ export function limpiarTexto(v) {
   return String(v ?? '').trim().replace(/\s+/g, ' ')
 }
 
+export function limpiarMultilinea(v) {
+  return String(v ?? '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((linea) => linea.trim().replace(/[ \t]+/g, ' '))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
 export function normalizar(v) {
   return limpiarTexto(v)
     .toLowerCase()
