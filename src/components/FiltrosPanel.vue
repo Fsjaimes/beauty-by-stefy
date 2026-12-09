@@ -133,20 +133,34 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <!-- Barra de búsqueda (siempre visible) + botón Filtros en móvil -->
-    <div class="mb-4 flex items-center gap-2">
-      <div class="relative flex-1">
+    <!-- Barra de búsqueda píldora (sin borde, sombra suave) + botón Filtros en móvil -->
+    <div class="mb-4 flex items-center gap-2.5">
+      <div class="relative flex flex-1 items-center">
         <label for="buscador-catalogo" class="sr-only">
           Buscar productos por nombre, marca o categoría
         </label>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="pointer-events-none absolute left-4 text-ciruela"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
         <input
           id="buscador-catalogo"
           :value="busqueda"
           type="search"
-          placeholder="Buscar por nombre o marca…"
+          placeholder="¿Qué buscas hoy?"
           autocomplete="off"
           data-testid="input-busqueda"
-          class="min-h-11 w-full rounded-control border border-malva bg-superficie py-2 pr-9 pl-3.5 text-sm text-ciruela placeholder:text-malva"
+          class="min-h-12 w-full rounded-chip border-0 bg-superficie py-2.5 pr-11 pl-11 text-[15px] font-semibold text-ciruela shadow-suave placeholder:text-malva"
           @input="emit('update:busqueda', $event.target.value)"
         />
         <button
@@ -154,7 +168,7 @@ onBeforeUnmount(() => {
           type="button"
           aria-label="Borrar búsqueda"
           data-testid="boton-borrar-busqueda"
-          class="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-chip text-base font-bold text-ciruela hover:bg-lila/60"
+          class="absolute top-1/2 right-0.5 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-chip text-base font-bold text-ciruela hover:bg-lila/60"
           @click="emit('limpiar-busqueda')"
         >
           ×
@@ -167,11 +181,11 @@ onBeforeUnmount(() => {
         :aria-expanded="panelAbierto"
         aria-controls="panel-filtros-movil"
         data-testid="boton-filtros-movil"
-        class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-control border px-3.5 py-2 text-sm font-semibold transition-colors lg:hidden"
+        class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip border-0 px-4 py-2 text-sm font-bold shadow-suave transition-colors sm:text-[15px] lg:hidden"
         :class="
           filtrosPanelCount > 0
-            ? 'border-ciruela bg-ciruela text-superficie hover:bg-ciruela-oscuro'
-            : 'border-malva bg-superficie text-ciruela hover:bg-lila-oscuro/40'
+            ? 'bg-ciruela text-superficie hover:bg-ciruela-oscuro'
+            : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
         "
         @click="abrirPanel"
       >
@@ -185,17 +199,17 @@ onBeforeUnmount(() => {
       <aside
         aria-label="Filtros del catálogo"
         data-testid="panel-filtros-escritorio"
-        class="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:rounded-tarjeta lg:border lg:border-malva/40 lg:bg-superficie lg:p-4 lg:shadow-xs"
+        class="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:rounded-tarjeta lg:bg-superficie lg:p-5 lg:shadow-suave"
       >
         <div class="mb-4 flex items-center justify-between gap-2">
-          <h2 class="font-titulo text-base font-semibold text-ciruela">
+          <h2 class="font-titulo text-[21px] font-semibold text-ciruela">
             Filtros
           </h2>
           <button
             v-if="filtrosActivos > 0 || orden !== 'destacados'"
             type="button"
             data-testid="boton-limpiar-escritorio"
-            class="cursor-pointer text-xs font-semibold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
+            class="inline-flex min-h-11 cursor-pointer items-center px-2 text-xs font-bold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
             @click="emit('limpiar')"
           >
             Limpiar
@@ -237,12 +251,12 @@ onBeforeUnmount(() => {
           aria-modal="true"
           aria-labelledby="titulo-filtros-movil"
           data-testid="panel-filtros-movil"
-          class="flex max-h-[85dvh] w-full flex-col rounded-t-tarjeta bg-superficie text-ciruela shadow-lg"
+          class="flex max-h-[85dvh] w-full flex-col rounded-t-[28px] bg-superficie text-ciruela shadow-suave"
         >
-          <div class="flex items-center justify-between border-b border-malva/30 px-4 py-3.5">
+          <div class="flex items-center justify-between border-b border-dashed border-lila px-5 py-3.5">
             <h2
               id="titulo-filtros-movil"
-              class="font-titulo text-lg font-bold text-ciruela"
+              class="font-titulo text-[21px] font-semibold text-ciruela"
             >
               Filtros
             </h2>
@@ -251,14 +265,25 @@ onBeforeUnmount(() => {
               type="button"
               aria-label="Cerrar filtros"
               data-testid="boton-cerrar-filtros"
-              class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-chip text-xl font-bold text-ciruela hover:bg-lila/50"
+              class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip bg-lila text-ciruela transition-colors hover:bg-lila-oscuro"
               @click="cerrarPanel"
             >
-              ×
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </div>
 
-          <div class="flex-1 overflow-y-auto px-4 py-4">
+          <div class="flex-1 overflow-y-auto px-5 py-4">
             <FiltrosControles
               prefijo-id="movil"
               :marcas-seleccionadas="marcas"
@@ -274,11 +299,11 @@ onBeforeUnmount(() => {
             />
           </div>
 
-          <div class="flex items-center gap-3 border-t border-malva/30 bg-superficie px-4 py-3">
+          <div class="flex items-center gap-3 border-t border-lila bg-superficie px-5 py-3.5">
             <button
               type="button"
               data-testid="boton-limpiar-movil"
-              class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-control border border-malva bg-superficie px-4 py-2 text-sm font-semibold text-ciruela transition-colors hover:bg-lila/40"
+              class="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-chip border-[1.5px] border-ciruela bg-superficie px-4 py-2 text-sm font-extrabold text-ciruela transition-colors hover:bg-lila/40"
               @click="emit('limpiar')"
             >
               Limpiar
@@ -286,7 +311,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               data-testid="boton-ver-resultados-movil"
-              class="inline-flex min-h-11 flex-2 cursor-pointer items-center justify-center rounded-control bg-ciruela px-4 py-2 text-sm font-semibold text-superficie transition-colors hover:bg-ciruela-oscuro"
+              class="inline-flex min-h-12 flex-2 cursor-pointer items-center justify-center rounded-chip bg-ciruela px-5 py-2 text-sm font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro"
               @click="cerrarPanel"
             >
               {{ textoVerProductos }}

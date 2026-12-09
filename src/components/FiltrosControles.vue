@@ -140,7 +140,7 @@ function alSalirMax() {
     <div>
       <label
         :for="`${prefijoId}-orden`"
-        class="mb-1.5 block text-sm font-semibold text-ciruela"
+        class="mb-1.5 block text-sm font-bold text-ciruela"
       >
         Ordenar por
       </label>
@@ -148,7 +148,7 @@ function alSalirMax() {
         :id="`${prefijoId}-orden`"
         :value="orden"
         data-testid="select-orden"
-        class="min-h-11 w-full cursor-pointer rounded-control border border-malva bg-superficie px-3 py-2 text-sm text-ciruela"
+        class="min-h-11 w-full cursor-pointer rounded-control border-[1.5px] border-malva/60 bg-superficie px-3.5 py-2 text-[15px] font-semibold text-ciruela"
         @change="emit('update:orden', $event.target.value)"
       >
         <option value="destacados">Destacados</option>
@@ -160,14 +160,14 @@ function alSalirMax() {
 
     <!-- Rango de precio -->
     <fieldset>
-      <legend class="mb-1.5 text-sm font-semibold text-ciruela">
+      <legend class="mb-1.5 text-sm font-bold text-ciruela">
         Precio (COP)
       </legend>
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label
             :for="`${prefijoId}-precio-min`"
-            class="mb-1 block text-xs font-medium text-malva"
+            class="mb-1 block text-xs font-extrabold tracking-[0.06em] text-malva uppercase"
           >
             Mínimo
           </label>
@@ -179,7 +179,7 @@ function alSalirMax() {
             autocomplete="off"
             :placeholder="placeholderMin"
             data-testid="input-precio-min"
-            class="min-h-10 w-full rounded-control border border-malva bg-superficie px-2.5 py-1.5 text-sm text-ciruela placeholder:text-malva"
+            class="min-h-11 w-full rounded-control border-[1.5px] border-malva/60 bg-superficie px-3 py-2 text-[15px] font-semibold text-ciruela placeholder:text-malva"
             @focus="alEnfocarMin"
             @blur="alSalirMin"
             @keydown.enter.prevent="$event.target.blur()"
@@ -188,7 +188,7 @@ function alSalirMax() {
         <div>
           <label
             :for="`${prefijoId}-precio-max`"
-            class="mb-1 block text-xs font-medium text-malva"
+            class="mb-1 block text-xs font-extrabold tracking-[0.06em] text-malva uppercase"
           >
             Máximo
           </label>
@@ -200,7 +200,7 @@ function alSalirMax() {
             autocomplete="off"
             :placeholder="placeholderMax"
             data-testid="input-precio-max"
-            class="min-h-10 w-full rounded-control border border-malva bg-superficie px-2.5 py-1.5 text-sm text-ciruela placeholder:text-malva"
+            class="min-h-11 w-full rounded-control border-[1.5px] border-malva/60 bg-superficie px-3 py-2 text-[15px] font-semibold text-ciruela placeholder:text-malva"
             @focus="alEnfocarMax"
             @blur="alSalirMax"
             @keydown.enter.prevent="$event.target.blur()"
@@ -211,7 +211,7 @@ function alSalirMax() {
 
     <!-- Marcas -->
     <fieldset v-if="marcasDisponibles.length > 0">
-      <legend class="mb-1.5 text-sm font-semibold text-ciruela">
+      <legend class="mb-1.5 text-sm font-bold text-ciruela">
         Marca
       </legend>
 
@@ -225,23 +225,23 @@ function alSalirMax() {
           type="search"
           placeholder="Buscar marca…"
           data-testid="input-buscar-marca"
-          class="min-h-10 w-full rounded-control border border-malva/70 bg-superficie px-3 py-1.5 text-sm text-ciruela placeholder:text-malva"
+          class="min-h-11 w-full rounded-chip border-[1.5px] border-malva/60 bg-superficie px-3.5 py-2 text-[15px] font-semibold text-ciruela placeholder:text-malva"
         />
       </div>
 
       <p
         v-if="marcasFiltradas.length === 0"
-        class="py-1 text-xs text-malva"
+        class="py-1 text-xs font-semibold text-malva"
       >
         Sin marcas que coincidan.
       </p>
 
-      <ul v-else class="flex flex-col gap-1">
+      <ul v-else class="flex flex-col gap-0.5">
         <li v-for="marca in marcasVisibles" :key="marca.valor">
           <label
-            class="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-control px-1.5 py-1 text-sm text-ciruela transition-colors hover:bg-lila/40"
+            class="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-control px-2 py-1.5 text-[15px] font-semibold text-ciruela transition-colors hover:bg-lila/40"
           >
-            <span class="flex min-w-0 items-center gap-2">
+            <span class="flex min-w-0 items-center gap-2.5">
               <input
                 type="checkbox"
                 :checked="marcasSeleccionadas.includes(marca.valor)"
@@ -252,7 +252,7 @@ function alSalirMax() {
               />
               <span class="truncate">{{ marca.etiqueta }}</span>
             </span>
-            <span class="shrink-0 text-xs font-medium text-malva">
+            <span class="shrink-0 text-xs font-extrabold text-malva">
               {{ marca.cantidad }}
             </span>
           </label>
@@ -263,7 +263,7 @@ function alSalirMax() {
         v-if="hayMasMarcas"
         type="button"
         data-testid="boton-ver-todas-marcas"
-        class="mt-2 cursor-pointer text-xs font-semibold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
+        class="mt-1 inline-flex min-h-11 cursor-pointer items-center text-sm font-bold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
         @click="mostrarTodasMarcas = !mostrarTodasMarcas"
       >
         {{

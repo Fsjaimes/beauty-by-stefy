@@ -25,7 +25,7 @@ const productoBase = {
 }
 
 describe('ProductoCard', () => {
-  it('renderiza imagen con atributos de rendimiento, marca, nombre, presentación, precio, destacado y hasta 5 tonos +N', () => {
+  it('renderiza imagen con atributos de rendimiento, marca, nombre, precio, destacado y hasta 3 tonos "+N tonos" (o presentación sin tonos)', () => {
     vi.stubEnv('VITE_CLOUDINARY_CLOUD', '')
     const wrapper = mount(ProductoCard, {
       props: { producto: productoBase, indice: 0 },
@@ -43,9 +43,13 @@ describe('ProductoCard', () => {
     expect(wrapper.text()).toContain('Destacado')
     expect(wrapper.text()).toContain('Vogue')
     expect(wrapper.text()).toContain('Labial mate larga duración')
-    expect(wrapper.text()).toContain('3.5 g')
     expect(wrapper.text()).toMatch(/\$\s?25\.000/)
-    expect(wrapper.text()).toContain('+2')
+    expect(wrapper.text()).toContain('+4 tonos')
+
+    const sinTonos = mount(ProductoCard, {
+      props: { producto: { ...productoBase, tonos: [] }, indice: 1 },
+    })
+    expect(sinTonos.text()).toContain('3.5 g')
   })
 
   it('no incluye <h2> ni elementos de bloque dentro de <button> y expone nombre accesible "<nombre>, <marca>, <precio>"', () => {
@@ -101,5 +105,26 @@ describe('ProductoCard', () => {
     expect(wrapper.text()).toContain('Consultar precio')
     await wrapper.get('button').trigger('click')
     expect(wrapper.emitted('abrir')).toEqual([['RUB-001']])
+  })
+
+  it('muestra botón "+" solo en productos sin tonos (sin abrir el detalle) y marca "En tu pedido" cuando corresponde', async () => {
+    const conTonos = mount(ProductoCard, {
+      props: { producto: productoBase, indice: 0, enPedido: true },
+    })
+    expect(conTonos.find('[data-testid="boton-agregar-rapido"]').exists()).toBe(false)
+    expect(conTonos.get('[data-testid="insignia-en-pedido"]').text()).toBe('En tu pedido')
+
+    const sinTonos = mount(ProductoCard, {
+      props: {
+        producto: { ...productoBase, codigo: 'TON-001', nombre: 'Tónico de rosas', tonos: [] },
+        indice: 1,
+        enPedido: false,
+      },
+    })
+    const btnMas = sinTonos.get('[data-testid="boton-agregar-rapido"]')
+    expect(btnMas.attributes('aria-label')).toBe('Agregar Tónico de rosas a mi pedido')
+    await btnMas.trigger('click')
+    expect(sinTonos.emitted('agregar')).toEqual([['TON-001']])
+    expect(sinTonos.emitted('abrir')).toBeUndefined()
   })
 })

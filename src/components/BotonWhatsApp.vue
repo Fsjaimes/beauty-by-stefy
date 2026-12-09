@@ -20,6 +20,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  secundario: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const copiado = ref(false)
@@ -27,11 +31,14 @@ let temporizadorCopiado = null
 
 const vendedoraLimpia = computed(() => limpiarTexto(props.nombreVendedora))
 
-const textoBoton = computed(() =>
-  vendedoraLimpia.value
+const textoBoton = computed(() => {
+  if (props.secundario) {
+    return 'Pedir solo este por WhatsApp'
+  }
+  return vendedoraLimpia.value
     ? `Pedir a ${vendedoraLimpia.value} por WhatsApp`
-    : 'Pedir por WhatsApp',
-)
+    : 'Pedir por WhatsApp'
+})
 
 const tieneTonosDisponibles = computed(
   () =>
@@ -123,17 +130,26 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <div class="flex items-center gap-2">
+  <div class="flex flex-col gap-1.5">
+    <div
+      class="flex items-center gap-2"
+      :class="secundario ? 'flex-wrap justify-center' : ''"
+    >
       <a
         v-if="hrefWhatsApp"
         :href="hrefWhatsApp"
         target="_blank"
         rel="noopener noreferrer"
         data-testid="boton-pedir-whatsapp"
-        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-control bg-ciruela px-4 py-3 text-center text-sm font-semibold text-superficie shadow-xs transition-colors hover:bg-ciruela-oscuro"
+        class="inline-flex items-center justify-center gap-2 rounded-chip text-center transition-colors"
+        :class="
+          secundario
+            ? 'min-h-11 bg-transparent px-3 text-sm font-bold text-ciruela underline underline-offset-2 hover:bg-lila/40'
+            : 'min-h-[52px] flex-1 bg-ciruela px-5 py-3 text-base font-extrabold text-superficie shadow-suave hover:bg-ciruela-oscuro'
+        "
       >
         <svg
+          v-if="!secundario"
           aria-hidden="true"
           viewBox="0 0 24 24"
           class="h-5 w-5 shrink-0 fill-current"
@@ -149,8 +165,13 @@ onBeforeUnmount(() => {
         type="button"
         data-testid="boton-compartir"
         :aria-label="copiado ? 'Enlace copiado' : `Compartir ${producto.nombre}`"
-        class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control border border-malva bg-superficie px-3.5 py-3 text-sm font-semibold text-ciruela transition-colors hover:bg-lila/40"
-        :class="hrefWhatsApp ? '' : 'w-full'"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-chip px-3.5 text-sm font-bold text-ciruela transition-colors hover:bg-lila/40"
+        :class="[
+          secundario
+            ? 'min-h-11 border border-malva/50 bg-superficie py-2'
+            : 'min-h-[52px] border-[1.5px] border-malva bg-superficie py-3',
+          hrefWhatsApp ? '' : 'w-full',
+        ]"
         @click="compartirProducto"
       >
         <svg
