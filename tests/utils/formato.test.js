@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   limpiarTexto,
+  limpiarMultilinea,
   normalizar,
   aSlug,
   esSi,
@@ -210,5 +211,15 @@ describe('normalizarPresentacion', () => {
     expect(normalizarPresentacion('   ')).toBe('')
     expect(normalizarPresentacion(null)).toBe('')
     expect(normalizarPresentacion(undefined)).toBe('')
+  })
+})
+
+describe('limpiarMultilinea', () => {
+  it('conserva saltos de línea y limpia espacios extra por línea', () => {
+    expect(
+      limpiarMultilinea('  CÓMO SE USA \r\n 1.  Aplica  2 gotas.\n\n\n 2. Masajea.  '),
+    ).toBe('CÓMO SE USA\n1. Aplica 2 gotas.\n\n2. Masajea.')
+    expect(limpiarMultilinea(null)).toBe('')
+    expect(limpiarMultilinea('   \n  ')).toBe('')
   })
 })

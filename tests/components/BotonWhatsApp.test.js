@@ -83,7 +83,7 @@ describe('BotonWhatsApp', () => {
     )
   })
 
-  it('no renderiza el botón de WhatsApp si falta el número o es inválido', () => {
+  it('no renderiza el botón de WhatsApp si falta el número o es inválido y no incluye botón Compartir', () => {
     const wrapper = mount(BotonWhatsApp, {
       props: {
         producto: labial,
@@ -94,41 +94,22 @@ describe('BotonWhatsApp', () => {
     })
 
     expect(wrapper.find('[data-testid="boton-pedir-whatsapp"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="boton-compartir"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="boton-compartir"]').exists()).toBe(false)
   })
 
-  it('usa navigator.share si existe y si no copia /p/<codigo> al portapapeles mostrando "Enlace copiado"', async () => {
-    const shareMock = vi.fn().mockResolvedValue(undefined)
-    Object.defineProperty(navigator, 'share', {
-      value: shareMock,
-      configurable: true,
+  it('usa el texto secundario "Pedir solo este por WhatsApp" cuando secundario es true', () => {
+    const wrapper = mount(BotonWhatsApp, {
+      props: {
+        producto: labial,
+        tonoSeleccionado: labial.tonos[0],
+        numero: '573001234567',
+        nombreVendedora: 'Stefy',
+        secundario: true,
+      },
     })
 
-    const conShare = mount(BotonWhatsApp, {
-      props: { producto: labial, numero: '573001234567', nombreVendedora: 'Stefy' },
-    })
-    await conShare.get('[data-testid="boton-compartir"]').trigger('click')
-    expect(shareMock).toHaveBeenCalledWith({
-      title: 'Labial mate larga duración',
-      url: `${window.location.origin}/p/LAB-001`,
-    })
-
-    // Sin navigator.share -> fallback clipboard
-    Object.defineProperty(navigator, 'share', {
-      value: undefined,
-      configurable: true,
-    })
-    const writeTextMock = vi.fn().mockResolvedValue(undefined)
-    Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText: writeTextMock },
-      configurable: true,
-    })
-
-    const conClipboard = mount(BotonWhatsApp, {
-      props: { producto: labial, numero: '573001234567', nombreVendedora: 'Stefy' },
-    })
-    await conClipboard.get('[data-testid="boton-compartir"]').trigger('click')
-    expect(writeTextMock).toHaveBeenCalledWith(`${window.location.origin}/p/LAB-001`)
-    expect(conClipboard.get('[data-testid="boton-compartir"]').text()).toContain('Enlace copiado')
+    const enlace = wrapper.get('[data-testid="boton-pedir-whatsapp"]')
+    expect(enlace.text()).toBe('Pedir solo este por WhatsApp')
+    expect(wrapper.find('[data-testid="boton-compartir"]').exists()).toBe(false)
   })
 })
