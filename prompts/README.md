@@ -32,13 +32,16 @@ orden; Frank (o la sesión de gestión) revisa el reporte antes de pasar a la si
 | 05 | [Búsqueda, filtros, orden y URL](05-busqueda-filtros-orden.md) | 04c | Aceptada |
 | 06 | [Detalle y tonos](06-detalle-y-tonos.md) | 05 | Aceptada |
 | 07 | [Pedir por WhatsApp](07-pedir-por-whatsapp.md) | 06 | Aceptada |
-| 08 | [Subir fotos](08-subir-fotos.md) | 03b | Aceptada (falta prueba con Cloudinary real) |
-| 09 | [Vista previa en WhatsApp](09-vista-previa-whatsapp.md) | 02, 08 | Aceptada (falta prueba tras despliegue) |
+| 08 | [Subir fotos](08-subir-fotos.md) | 03b | Aceptada (fotos ya en Cloudinary; falta subir una desde `/subir` en producción) |
+| 09 | [Vista previa en WhatsApp](09-vista-previa-whatsapp.md) | 02, 08 | Aceptada (OG verificado en producción; falta probar en un chat real de WhatsApp) |
 | 10 | [Despliegue y guía](10-despliegue-y-guia.md) | 07, 09 | Aceptada |
 | 10b | [Rutas de las Functions](10b-rutas-de-functions.md) | 10 | Aceptada |
-| 11 | [Control de calidad](11-control-de-calidad.md) | 10b, 12b | Pendiente |
+| 11 | [Control de calidad](11-control-de-calidad.md) | 10b, 12b | Aceptada (ajustes de 44 px sin commit ni desplegar) |
 | 12 | [Migración desde el PDF](12-migracion-desde-pdf.md) | 03b | Aceptada |
 | 12b | [Ajustes de la migración](12b-ajustes-migracion.md) | 12 | Aceptada |
+| 13 | [Mostrar la foto completa](13-imagen-completa.md) | 11 | Aceptada |
+| 14 | [Mi pedido](14-mi-pedido.md) | 13 | Aceptada |
+| 15 | [Rediseño visual](15-rediseno-visual.md) | 14 | Pendiente |
 
 - 04 → 07 tocan las mismas vistas: van en serie.
 - 12 (migración) no toca la app: puede correr en paralelo con 04–07 en otra sesión.
