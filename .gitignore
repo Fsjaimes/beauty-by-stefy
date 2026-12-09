@@ -1,0 +1,18 @@
+# Dependencias y build
+node_modules
+dist
+
+# Variables locales y secretos
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Cloudflare Wrangler
+.wrangler
+
+# Sistema operativo
+.DS_Store
+
+# Salida de migración desde PDF
+migracion/salida/

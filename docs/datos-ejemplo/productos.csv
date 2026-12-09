@@ -1,0 +1,11 @@
+codigo,nombre,marca,categoria,subcategoria,presentacion,precio,descripcion,activo,destacado
+LAB-001,Labial mate larga duración,Vogue,Labios,Labiales,3.5 g,25000,"Acabado mate, hasta 12 h de duración. No reseca los labios.",SI,SI
+LAB-002,Labial cremoso hidratante,Samy,Labios,Labiales,,"$ 18.500","Textura cremosa con vitamina E, brillo suave.",SI,NO
+LAB-003,Tinta labial efecto natural,vogue ,labios,labiales ,8 Ml,22.000,Color ligero y construible.,si,
+BAS-001,Base líquida cobertura media,Maybelline,Rostro,Base,30 ml,48900,"Acabado natural, para piel mixta a grasa.",SI,SI
+BAS-002,Base en barra,Maybelline,Rostro,Base,,52000,Cobertura alta en formato práctico.,NO,NO
+PES-001,Máscara de pestañas volumen,Esika,Ojos,Pestañina,,32000,"Volumen y curvatura, resistente al agua.",SI,NO
+SOM-001,Paleta de sombras «Atardecer»,Samy,Ojos,Sombras y pigmentos,,45000,"12 tonos mate y metalizados. Producto sin foto aún.",SI,NO
+POL-001,Polvo compacto translúcido,Ésika,Rostro,Polvos compactos y sueltos,,"29.900,00",Sella el maquillaje sin dar color.,SI,NO
+RUB-001,Rubor en crema,Samy,Rostro,Rubor,,,Precio pendiente: la app no debe romperse.,SI,NO
+TON-001,Tónico de rosas,Dream On,Skincare,Tónicos,260 Ml,22.000,,SI,NO

@@ -1,0 +1,11 @@
+codigo_producto,tono,color_hex,codigo_imagen,disponible
+LAB-001,Rojo pasión,#B3122E,LAB-001-01,SI
+LAB-001,Nude rosado,#C98B84,LAB-001-02,SI
+LAB-001,Vino,#5E1224,,NO
+LAB-002,Coral,#F26B5B,,SI
+LAB-002,Fucsia,#D6247A,,no
+BAS-001,120 Marfil,#E8C9A6,,SI
+BAS-001,220 Beige natural,#D7AE88,,SI
+BAS-001,310 Arena,#C4956B,,NO
+LAB-003,Cereza,B5313A,,SI
+XXX-999,Tono huérfano,#000000,,SI

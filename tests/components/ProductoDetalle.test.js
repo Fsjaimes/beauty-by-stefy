@@ -1,0 +1,117 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
+import { mount } from '@vue/test-utils'
+import ProductoDetalle from '../../src/components/ProductoDetalle.vue'
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  document.body.innerHTML = ''
+  document.body.style.overflow = ''
+})
+
+const labial = {
+  codigo: 'LAB-001',
+  nombre: 'Labial mate larga duración',
+  marca: 'Vogue',
+  categoria: 'Labios',
+  categoriaNorm: 'labios',
+  subcategoria: 'Labiales',
+  subcategoriaNorm: 'labiales',
+  presentacion: '3.5 g',
+  precio: 25000,
+  descripcion: 'Acabado mate, hasta 12 h de duración.',
+  destacado: true,
+  tonos: [
+    { tono: 'Rojo pasión', colorHex: '#B3122E', codigoImagen: 'LAB-001-01', disponible: true },
+    { tono: 'Nude rosado', colorHex: '#C98B84', codigoImagen: 'LAB-001-02', disponible: true },
+    { tono: 'Vino', colorHex: '#5E1224', codigoImagen: '', disponible: false },
+  ],
+}
+
+const tonicoSinDescripcion = {
+  codigo: 'TON-001',
+  nombre: 'Tónico de rosas',
+  marca: 'Dream On',
+  categoria: 'Skincare',
+  categoriaNorm: 'skincare',
+  subcategoria: 'Tónicos',
+  subcategoriaNorm: 'tonicos',
+  presentacion: '260 ml',
+  precio: 22000,
+  descripcion: '',
+  destacado: false,
+  tonos: [],
+}
+
+describe('ProductoDetalle', () => {
+  it('cambia la imagen a codigoImagen del tono seleccionado (LAB-001-02) y vuelve a la principal sin codigoImagen', async () => {
+    vi.stubEnv('VITE_CLOUDINARY_CLOUD', 'beauty-stefy')
+
+    const wrapper = mount(ProductoDetalle, {
+      props: {
+        producto: labial,
+        tonoSeleccionado: labial.tonos[1], // Nude rosado -> LAB-001-02
+      },
+    })
+    await nextTick()
+
+    const img = document.body.querySelector('[data-testid="imagen-detalle"]')
+    expect(img.getAttribute('data-codigo-imagen')).toBe('LAB-001-02')
+    expect(img.getAttribute('src')).toContain('/w_800,')
+    expect(img.getAttribute('src')).toContain('/catalogo/LAB-001-02')
+
+    await wrapper.setProps({ tonoSeleccionado: null })
+    expect(img.getAttribute('data-codigo-imagen')).toBe('LAB-001')
+    expect(img.getAttribute('src')).toContain('/catalogo/LAB-001')
+
+    wrapper.unmount()
+  })
+
+  it('no renderiza bloque de descripción cuando la descripción está vacía (TON-001)', async () => {
+    const wrapper = mount(ProductoDetalle, {
+      props: {
+        producto: tonicoSinDescripcion,
+        tonoSeleccionado: null,
+      },
+    })
+    await nextTick()
+
+    expect(document.body.querySelector('[data-testid="descripcion-detalle"]')).toBeNull()
+    expect(document.body.querySelector('[data-testid="selector-tonos"]')).toBeNull()
+    expect(document.body.querySelector('[data-testid="presentacion-detalle"]').textContent.trim()).toBe('260 ml')
+
+    wrapper.unmount()
+  })
+
+  it('cierra con Escape y al hacer clic en el fondo, y emite filtrar-categoria al pulsar las migas', async () => {
+    const wrapper = mount(ProductoDetalle, {
+      props: {
+        producto: labial,
+        tonoSeleccionado: null,
+      },
+    })
+    await nextTick()
+
+    const fondo = document.body.querySelector('[data-testid="detalle-fondo"]')
+    const dialog = document.body.querySelector('[data-testid="producto-detalle"]')
+    expect(dialog.getAttribute('role')).toBe('dialog')
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(document.body.style.overflow).toBe('hidden')
+
+    const botonesMigas = dialog.querySelectorAll('[data-testid="migas-detalle"] button')
+    botonesMigas[1].click()
+    await nextTick()
+    expect(wrapper.emitted('filtrar-categoria')).toEqual([
+      [{ categoria: 'labios', subcategoria: 'labiales' }],
+    ])
+
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    fondo.click()
+    expect(wrapper.emitted('cerrar')).toHaveLength(2)
+
+    await wrapper.setProps({ producto: null })
+    expect(document.body.style.overflow).toBe('')
+
+    wrapper.unmount()
+  })
+})

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+
+  /* Paleta oficial Beauty by Stefy (docs/marca/identidad.md) */
+  --color-lila: #E5CBF8;
+  --color-malva: #8C6999;
+  --color-ciruela: #542F60;
+  --color-superficie: #FFFFFF;
+  --color-crema: #FDF4DC;
+
+  /* Variantes derivadas de la paleta oficial */
+  --color-lila-oscuro: color-mix(in srgb, #E5CBF8 85%, #542F60);
+  --color-malva-oscuro: color-mix(in srgb, #8C6999 80%, #542F60);
+  --color-ciruela-oscuro: color-mix(in srgb, #542F60 80%, #000000);
+
+  /* Gris neutro desaturado para tonos agotados y estados deshabilitados (WCAG 2.1 AA) */
+  --color-agotado: #595959;
+  --color-agotado-fondo: #E5E5E5;
+  --color-agotado-borde: #8C8C8C;
+
+  /* Tipografía */
+  --font-titulo: "Fredoka", system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radios */
+  --radius-tarjeta: 1rem;
+  --radius-control: 0.75rem;
+  --radius-chip: 9999px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-lila);
+    color: var(--color-ciruela);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ciruela);
+    outline-offset: 2px;
+  }
+}
+
+.sin-barra-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sin-barra-scroll::-webkit-scrollbar {
+  display: none;
+}

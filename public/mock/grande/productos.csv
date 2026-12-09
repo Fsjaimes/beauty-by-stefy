@@ -1,0 +1,1201 @@
+codigo,nombre,marca,categoria,subcategoria,presentacion,precio,descripcion,activo,destacado
+CAT-0001,Tónicos edición 1,Vogue,Skincare,Tónicos,30 ml,,Producto de prueba para paginación.,SI,SI
+CAT-0002,Sueros edición 2,Samy,Skincare,Sueros,260 Ml,13000,Producto de prueba para paginación.,SI,SI
+CAT-0003,Crema facial edición 3,Ésika,Skincare,Crema facial,3.5 g,14000,Producto de prueba para paginación.,SI,SI
+CAT-0004,Contorno de ojos edición 4,Maybelline,Skincare,Contorno de ojos,100Ml,15000,Producto de prueba para paginación.,SI,SI
+CAT-0005,Protector solar edición 5,Dream On,Skincare,Protector solar,50 gr,16000,Producto de prueba para paginación.,SI,SI
+CAT-0006,Jabón facial edición 6,Atenea,Skincare,Jabón facial,15 ml,17000,Producto de prueba para paginación.,SI,SI
+CAT-0007,Desmaquillante edición 7,Ruby Rose,Skincare,Desmaquillante,,18000,Producto de prueba para paginación.,SI,SI
+CAT-0008,Mascarillas edición 8,Montoc,Skincare,Mascarillas,30 ml,19000,Producto de prueba para paginación.,SI,SI
+CAT-0009,Primer facial edición 9,Trendy,Primer y fijadores,Primer facial,260 Ml,20000,Producto de prueba para paginación.,SI,SI
+CAT-0010,Fijadores edición 10,Ani-K,Primer y fijadores,Fijadores,3.5 g,21000,Producto de prueba para paginación.,SI,SI
+CAT-0011,Base edición 11,Dolce Bella,Rostro,Base,100Ml,22000,Producto de prueba para paginación.,SI,SI
+CAT-0012,Polvos compactos y sueltos edición 12,,Rostro,Polvos compactos y sueltos,50 gr,23000,Producto de prueba para paginación.,SI,SI
+CAT-0013,Correctores edición 13,Vogue,Rostro,Correctores,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0014,Rubor edición 14,Samy,Rostro,Rubor,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0015,Iluminadores edición 15,Ésika,Rostro,Iluminadores,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0016,Contorno edición 16,Maybelline,Rostro,Contorno,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0017,Hidratante de labios edición 17,Dream On,Labios,Hidratante de labios,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0018,Lip oils y brillos edición 18,Atenea,Labios,Lip oils y brillos,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0019,Tinta de labios edición 19,Ruby Rose,Labios,Tinta de labios,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0020,Labiales edición 20,Montoc,Labios,Labiales,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0021,Lápiz de labios edición 21,Trendy,Labios,Lápiz de labios,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0022,Sombras y pigmentos edición 22,Ani-K,Ojos,Sombras y pigmentos,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0023,Encrespador edición 23,Dolce Bella,Ojos,Encrespador,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0024,Lápiz de ojos edición 24,,Ojos,Lápiz de ojos,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0025,Delineador edición 25,Vogue,Ojos,Delineador,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0026,Pestañina edición 26,Samy,Ojos,Pestañina,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0027,Pestañas edición 27,Ésika,Ojos,Pestañas,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0028,Cejas edición 28,Maybelline,Ojos,Cejas,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0029,Borlas y blender edición 29,Dream On,Brochas,Borlas y blender,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0030,Brochas y aplicadores edición 30,Atenea,Brochas,Brochas y aplicadores,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0031,Cuidado corporal edición 31,Ruby Rose,Corporal,Cuidado corporal,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0032,Mantequilla y crema edición 32,Montoc,Corporal,Mantequilla y crema,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0033,Splash y perfumes edición 33,Trendy,Corporal,Splash y perfumes,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0034,Accesorios de cabello edición 34,Ani-K,Capilar,Accesorios de cabello,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0035,Cepillo capilar edición 35,Dolce Bella,Capilar,Cepillo capilar,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0036,Eléctricos edición 36,,Capilar,Eléctricos,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0037,Perfume capilar edición 37,Vogue,Capilar,Perfume capilar,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0038,Tónicos y aceites edición 38,Samy,Capilar,Tónicos y aceites,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0039,Shampoo edición 39,Ésika,Capilar,Shampoo,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0040,Acondicionador y mascarilla edición 40,Maybelline,Capilar,Acondicionador y mascarilla,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0041,Espejos y ventiladores edición 41,Dream On,Accesorios,Espejos y ventiladores,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0042,Cosmetiqueras edición 42,Atenea,Accesorios,Cosmetiqueras,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0043,Bolsos edición 43,Ruby Rose,Accesorios,Bolsos,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0044,Tónicos edición 44,Montoc,Skincare,Tónicos,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0045,Sueros edición 45,Trendy,Skincare,Sueros,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0046,Crema facial edición 46,Ani-K,Skincare,Crema facial,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0047,Contorno de ojos edición 47,Dolce Bella,Skincare,Contorno de ojos,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0048,Protector solar edición 48,,Skincare,Protector solar,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0049,Jabón facial edición 49,Vogue,Skincare,Jabón facial,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0050,Desmaquillante edición 50,Samy,Skincare,Desmaquillante,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0051,Mascarillas edición 51,Ésika,Skincare,Mascarillas,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0052,Primer facial edición 52,Maybelline,Primer y fijadores,Primer facial,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0053,Fijadores edición 53,Dream On,Primer y fijadores,Fijadores,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0054,Base edición 54,Atenea,Rostro,Base,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0055,Polvos compactos y sueltos edición 55,Ruby Rose,Rostro,Polvos compactos y sueltos,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0056,Correctores edición 56,Montoc,Rostro,Correctores,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0057,Rubor edición 57,Trendy,Rostro,Rubor,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0058,Iluminadores edición 58,Ani-K,Rostro,Iluminadores,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0059,Contorno edición 59,Dolce Bella,Rostro,Contorno,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0060,Hidratante de labios edición 60,,Labios,Hidratante de labios,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0061,Lip oils y brillos edición 61,Vogue,Labios,Lip oils y brillos,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0062,Tinta de labios edición 62,Samy,Labios,Tinta de labios,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0063,Labiales edición 63,Ésika,Labios,Labiales,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0064,Lápiz de labios edición 64,Maybelline,Labios,Lápiz de labios,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0065,Sombras y pigmentos edición 65,Dream On,Ojos,Sombras y pigmentos,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0066,Encrespador edición 66,Atenea,Ojos,Encrespador,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0067,Lápiz de ojos edición 67,Ruby Rose,Ojos,Lápiz de ojos,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0068,Delineador edición 68,Montoc,Ojos,Delineador,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0069,Pestañina edición 69,Trendy,Ojos,Pestañina,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0070,Pestañas edición 70,Ani-K,Ojos,Pestañas,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0071,Cejas edición 71,Dolce Bella,Ojos,Cejas,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0072,Borlas y blender edición 72,,Brochas,Borlas y blender,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0073,Brochas y aplicadores edición 73,Vogue,Brochas,Brochas y aplicadores,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0074,Cuidado corporal edición 74,Samy,Corporal,Cuidado corporal,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0075,Mantequilla y crema edición 75,Ésika,Corporal,Mantequilla y crema,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0076,Splash y perfumes edición 76,Maybelline,Corporal,Splash y perfumes,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0077,Accesorios de cabello edición 77,Dream On,Capilar,Accesorios de cabello,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0078,Cepillo capilar edición 78,Atenea,Capilar,Cepillo capilar,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0079,Eléctricos edición 79,Ruby Rose,Capilar,Eléctricos,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0080,Perfume capilar edición 80,Montoc,Capilar,Perfume capilar,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0081,Tónicos y aceites edición 81,Trendy,Capilar,Tónicos y aceites,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0082,Shampoo edición 82,Ani-K,Capilar,Shampoo,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0083,Acondicionador y mascarilla edición 83,Dolce Bella,Capilar,Acondicionador y mascarilla,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0084,Espejos y ventiladores edición 84,,Accesorios,Espejos y ventiladores,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0085,Cosmetiqueras edición 85,Vogue,Accesorios,Cosmetiqueras,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0086,Bolsos edición 86,Samy,Accesorios,Bolsos,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0087,Tónicos edición 87,Ésika,Skincare,Tónicos,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0088,Sueros edición 88,Maybelline,Skincare,Sueros,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0089,Crema facial edición 89,Dream On,Skincare,Crema facial,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0090,Contorno de ojos edición 90,Atenea,Skincare,Contorno de ojos,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0091,Protector solar edición 91,Ruby Rose,Skincare,Protector solar,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0092,Jabón facial edición 92,Montoc,Skincare,Jabón facial,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0093,Desmaquillante edición 93,Trendy,Skincare,Desmaquillante,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0094,Mascarillas edición 94,Ani-K,Skincare,Mascarillas,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0095,Primer facial edición 95,Dolce Bella,Primer y fijadores,Primer facial,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0096,Fijadores edición 96,,Primer y fijadores,Fijadores,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0097,Base edición 97,Vogue,Rostro,Base,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0098,Polvos compactos y sueltos edición 98,Samy,Rostro,Polvos compactos y sueltos,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0099,Correctores edición 99,Ésika,Rostro,Correctores,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0100,Rubor edición 100,Maybelline,Rostro,Rubor,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0101,Iluminadores edición 101,Dream On,Rostro,Iluminadores,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0102,Contorno edición 102,Atenea,Rostro,Contorno,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0103,Hidratante de labios edición 103,Ruby Rose,Labios,Hidratante de labios,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0104,Lip oils y brillos edición 104,Montoc,Labios,Lip oils y brillos,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0105,Tinta de labios edición 105,Trendy,Labios,Tinta de labios,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0106,Labiales edición 106,Ani-K,Labios,Labiales,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0107,Lápiz de labios edición 107,Dolce Bella,Labios,Lápiz de labios,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0108,Sombras y pigmentos edición 108,,Ojos,Sombras y pigmentos,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0109,Encrespador edición 109,Vogue,Ojos,Encrespador,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0110,Lápiz de ojos edición 110,Samy,Ojos,Lápiz de ojos,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0111,Delineador edición 111,Ésika,Ojos,Delineador,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0112,Pestañina edición 112,Maybelline,Ojos,Pestañina,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0113,Pestañas edición 113,Dream On,Ojos,Pestañas,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0114,Cejas edición 114,Atenea,Ojos,Cejas,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0115,Borlas y blender edición 115,Ruby Rose,Brochas,Borlas y blender,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0116,Brochas y aplicadores edición 116,Montoc,Brochas,Brochas y aplicadores,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0117,Cuidado corporal edición 117,Trendy,Corporal,Cuidado corporal,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0118,Mantequilla y crema edición 118,Ani-K,Corporal,Mantequilla y crema,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0119,Splash y perfumes edición 119,Dolce Bella,Corporal,Splash y perfumes,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0120,Accesorios de cabello edición 120,,Capilar,Accesorios de cabello,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0121,Cepillo capilar edición 121,Vogue,Capilar,Cepillo capilar,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0122,Eléctricos edición 122,Samy,Capilar,Eléctricos,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0123,Perfume capilar edición 123,Ésika,Capilar,Perfume capilar,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0124,Tónicos y aceites edición 124,Maybelline,Capilar,Tónicos y aceites,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0125,Shampoo edición 125,Dream On,Capilar,Shampoo,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0126,Acondicionador y mascarilla edición 126,Atenea,Capilar,Acondicionador y mascarilla,,,Producto de prueba para paginación.,SI,NO
+CAT-0127,Espejos y ventiladores edición 127,Ruby Rose,Accesorios,Espejos y ventiladores,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0128,Cosmetiqueras edición 128,Montoc,Accesorios,Cosmetiqueras,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0129,Bolsos edición 129,Trendy,Accesorios,Bolsos,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0130,Tónicos edición 130,Ani-K,Skincare,Tónicos,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0131,Sueros edición 131,Dolce Bella,Skincare,Sueros,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0132,Crema facial edición 132,,Skincare,Crema facial,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0133,Contorno de ojos edición 133,Vogue,Skincare,Contorno de ojos,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0134,Protector solar edición 134,Samy,Skincare,Protector solar,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0135,Jabón facial edición 135,Ésika,Skincare,Jabón facial,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0136,Desmaquillante edición 136,Maybelline,Skincare,Desmaquillante,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0137,Mascarillas edición 137,Dream On,Skincare,Mascarillas,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0138,Primer facial edición 138,Atenea,Primer y fijadores,Primer facial,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0139,Fijadores edición 139,Ruby Rose,Primer y fijadores,Fijadores,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0140,Base edición 140,Montoc,Rostro,Base,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0141,Polvos compactos y sueltos edición 141,Trendy,Rostro,Polvos compactos y sueltos,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0142,Correctores edición 142,Ani-K,Rostro,Correctores,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0143,Rubor edición 143,Dolce Bella,Rostro,Rubor,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0144,Iluminadores edición 144,,Rostro,Iluminadores,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0145,Contorno edición 145,Vogue,Rostro,Contorno,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0146,Hidratante de labios edición 146,Samy,Labios,Hidratante de labios,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0147,Lip oils y brillos edición 147,Ésika,Labios,Lip oils y brillos,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0148,Tinta de labios edición 148,Maybelline,Labios,Tinta de labios,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0149,Labiales edición 149,Dream On,Labios,Labiales,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0150,Lápiz de labios edición 150,Atenea,Labios,Lápiz de labios,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0151,Sombras y pigmentos edición 151,Ruby Rose,Ojos,Sombras y pigmentos,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0152,Encrespador edición 152,Montoc,Ojos,Encrespador,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0153,Lápiz de ojos edición 153,Trendy,Ojos,Lápiz de ojos,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0154,Delineador edición 154,Ani-K,Ojos,Delineador,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0155,Pestañina edición 155,Dolce Bella,Ojos,Pestañina,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0156,Pestañas edición 156,,Ojos,Pestañas,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0157,Cejas edición 157,Vogue,Ojos,Cejas,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0158,Borlas y blender edición 158,Samy,Brochas,Borlas y blender,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0159,Brochas y aplicadores edición 159,Ésika,Brochas,Brochas y aplicadores,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0160,Cuidado corporal edición 160,Maybelline,Corporal,Cuidado corporal,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0161,Mantequilla y crema edición 161,Dream On,Corporal,Mantequilla y crema,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0162,Splash y perfumes edición 162,Atenea,Corporal,Splash y perfumes,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0163,Accesorios de cabello edición 163,Ruby Rose,Capilar,Accesorios de cabello,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0164,Cepillo capilar edición 164,Montoc,Capilar,Cepillo capilar,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0165,Eléctricos edición 165,Trendy,Capilar,Eléctricos,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0166,Perfume capilar edición 166,Ani-K,Capilar,Perfume capilar,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0167,Tónicos y aceites edición 167,Dolce Bella,Capilar,Tónicos y aceites,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0168,Shampoo edición 168,,Capilar,Shampoo,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0169,Acondicionador y mascarilla edición 169,Vogue,Capilar,Acondicionador y mascarilla,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0170,Espejos y ventiladores edición 170,Samy,Accesorios,Espejos y ventiladores,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0171,Cosmetiqueras edición 171,Ésika,Accesorios,Cosmetiqueras,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0172,Bolsos edición 172,Maybelline,Accesorios,Bolsos,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0173,Tónicos edición 173,Dream On,Skincare,Tónicos,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0174,Sueros edición 174,Atenea,Skincare,Sueros,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0175,Crema facial edición 175,Ruby Rose,Skincare,Crema facial,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0176,Contorno de ojos edición 176,Montoc,Skincare,Contorno de ojos,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0177,Protector solar edición 177,Trendy,Skincare,Protector solar,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0178,Jabón facial edición 178,Ani-K,Skincare,Jabón facial,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0179,Desmaquillante edición 179,Dolce Bella,Skincare,Desmaquillante,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0180,Mascarillas edición 180,,Skincare,Mascarillas,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0181,Primer facial edición 181,Vogue,Primer y fijadores,Primer facial,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0182,Fijadores edición 182,Samy,Primer y fijadores,Fijadores,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0183,Base edición 183,Ésika,Rostro,Base,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0184,Polvos compactos y sueltos edición 184,Maybelline,Rostro,Polvos compactos y sueltos,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0185,Correctores edición 185,Dream On,Rostro,Correctores,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0186,Rubor edición 186,Atenea,Rostro,Rubor,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0187,Iluminadores edición 187,Ruby Rose,Rostro,Iluminadores,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0188,Contorno edición 188,Montoc,Rostro,Contorno,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0189,Hidratante de labios edición 189,Trendy,Labios,Hidratante de labios,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0190,Lip oils y brillos edición 190,Ani-K,Labios,Lip oils y brillos,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0191,Tinta de labios edición 191,Dolce Bella,Labios,Tinta de labios,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0192,Labiales edición 192,,Labios,Labiales,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0193,Lápiz de labios edición 193,Vogue,Labios,Lápiz de labios,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0194,Sombras y pigmentos edición 194,Samy,Ojos,Sombras y pigmentos,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0195,Encrespador edición 195,Ésika,Ojos,Encrespador,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0196,Lápiz de ojos edición 196,Maybelline,Ojos,Lápiz de ojos,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0197,Delineador edición 197,Dream On,Ojos,Delineador,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0198,Pestañina edición 198,Atenea,Ojos,Pestañina,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0199,Pestañas edición 199,Ruby Rose,Ojos,Pestañas,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0200,Cejas edición 200,Montoc,Ojos,Cejas,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0201,Borlas y blender edición 201,Trendy,Brochas,Borlas y blender,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0202,Brochas y aplicadores edición 202,Ani-K,Brochas,Brochas y aplicadores,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0203,Cuidado corporal edición 203,Dolce Bella,Corporal,Cuidado corporal,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0204,Mantequilla y crema edición 204,,Corporal,Mantequilla y crema,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0205,Splash y perfumes edición 205,Vogue,Corporal,Splash y perfumes,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0206,Accesorios de cabello edición 206,Samy,Capilar,Accesorios de cabello,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0207,Cepillo capilar edición 207,Ésika,Capilar,Cepillo capilar,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0208,Eléctricos edición 208,Maybelline,Capilar,Eléctricos,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0209,Perfume capilar edición 209,Dream On,Capilar,Perfume capilar,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0210,Tónicos y aceites edición 210,Atenea,Capilar,Tónicos y aceites,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0211,Shampoo edición 211,Ruby Rose,Capilar,Shampoo,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0212,Acondicionador y mascarilla edición 212,Montoc,Capilar,Acondicionador y mascarilla,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0213,Espejos y ventiladores edición 213,Trendy,Accesorios,Espejos y ventiladores,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0214,Cosmetiqueras edición 214,Ani-K,Accesorios,Cosmetiqueras,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0215,Bolsos edición 215,Dolce Bella,Accesorios,Bolsos,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0216,Tónicos edición 216,,Skincare,Tónicos,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0217,Sueros edición 217,Vogue,Skincare,Sueros,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0218,Crema facial edición 218,Samy,Skincare,Crema facial,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0219,Contorno de ojos edición 219,Ésika,Skincare,Contorno de ojos,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0220,Protector solar edición 220,Maybelline,Skincare,Protector solar,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0221,Jabón facial edición 221,Dream On,Skincare,Jabón facial,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0222,Desmaquillante edición 222,Atenea,Skincare,Desmaquillante,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0223,Mascarillas edición 223,Ruby Rose,Skincare,Mascarillas,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0224,Primer facial edición 224,Montoc,Primer y fijadores,Primer facial,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0225,Fijadores edición 225,Trendy,Primer y fijadores,Fijadores,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0226,Base edición 226,Ani-K,Rostro,Base,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0227,Polvos compactos y sueltos edición 227,Dolce Bella,Rostro,Polvos compactos y sueltos,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0228,Correctores edición 228,,Rostro,Correctores,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0229,Rubor edición 229,Vogue,Rostro,Rubor,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0230,Iluminadores edición 230,Samy,Rostro,Iluminadores,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0231,Contorno edición 231,Ésika,Rostro,Contorno,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0232,Hidratante de labios edición 232,Maybelline,Labios,Hidratante de labios,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0233,Lip oils y brillos edición 233,Dream On,Labios,Lip oils y brillos,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0234,Tinta de labios edición 234,Atenea,Labios,Tinta de labios,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0235,Labiales edición 235,Ruby Rose,Labios,Labiales,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0236,Lápiz de labios edición 236,Montoc,Labios,Lápiz de labios,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0237,Sombras y pigmentos edición 237,Trendy,Ojos,Sombras y pigmentos,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0238,Encrespador edición 238,Ani-K,Ojos,Encrespador,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0239,Lápiz de ojos edición 239,Dolce Bella,Ojos,Lápiz de ojos,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0240,Delineador edición 240,,Ojos,Delineador,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0241,Pestañina edición 241,Vogue,Ojos,Pestañina,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0242,Pestañas edición 242,Samy,Ojos,Pestañas,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0243,Cejas edición 243,Ésika,Ojos,Cejas,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0244,Borlas y blender edición 244,Maybelline,Brochas,Borlas y blender,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0245,Brochas y aplicadores edición 245,Dream On,Brochas,Brochas y aplicadores,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0246,Cuidado corporal edición 246,Atenea,Corporal,Cuidado corporal,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0247,Mantequilla y crema edición 247,Ruby Rose,Corporal,Mantequilla y crema,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0248,Splash y perfumes edición 248,Montoc,Corporal,Splash y perfumes,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0249,Accesorios de cabello edición 249,Trendy,Capilar,Accesorios de cabello,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0250,Cepillo capilar edición 250,Ani-K,Capilar,Cepillo capilar,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0251,Eléctricos edición 251,Dolce Bella,Capilar,Eléctricos,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0252,Perfume capilar edición 252,,Capilar,Perfume capilar,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0253,Tónicos y aceites edición 253,Vogue,Capilar,Tónicos y aceites,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0254,Shampoo edición 254,Samy,Capilar,Shampoo,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0255,Acondicionador y mascarilla edición 255,Ésika,Capilar,Acondicionador y mascarilla,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0256,Espejos y ventiladores edición 256,Maybelline,Accesorios,Espejos y ventiladores,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0257,Cosmetiqueras edición 257,Dream On,Accesorios,Cosmetiqueras,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0258,Bolsos edición 258,Atenea,Accesorios,Bolsos,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0259,Tónicos edición 259,Ruby Rose,Skincare,Tónicos,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0260,Sueros edición 260,Montoc,Skincare,Sueros,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0261,Crema facial edición 261,Trendy,Skincare,Crema facial,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0262,Contorno de ojos edición 262,Ani-K,Skincare,Contorno de ojos,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0263,Protector solar edición 263,Dolce Bella,Skincare,Protector solar,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0264,Jabón facial edición 264,,Skincare,Jabón facial,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0265,Desmaquillante edición 265,Vogue,Skincare,Desmaquillante,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0266,Mascarillas edición 266,Samy,Skincare,Mascarillas,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0267,Primer facial edición 267,Ésika,Primer y fijadores,Primer facial,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0268,Fijadores edición 268,Maybelline,Primer y fijadores,Fijadores,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0269,Base edición 269,Dream On,Rostro,Base,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0270,Polvos compactos y sueltos edición 270,Atenea,Rostro,Polvos compactos y sueltos,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0271,Correctores edición 271,Ruby Rose,Rostro,Correctores,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0272,Rubor edición 272,Montoc,Rostro,Rubor,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0273,Iluminadores edición 273,Trendy,Rostro,Iluminadores,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0274,Contorno edición 274,Ani-K,Rostro,Contorno,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0275,Hidratante de labios edición 275,Dolce Bella,Labios,Hidratante de labios,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0276,Lip oils y brillos edición 276,,Labios,Lip oils y brillos,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0277,Tinta de labios edición 277,Vogue,Labios,Tinta de labios,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0278,Labiales edición 278,Samy,Labios,Labiales,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0279,Lápiz de labios edición 279,Ésika,Labios,Lápiz de labios,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0280,Sombras y pigmentos edición 280,Maybelline,Ojos,Sombras y pigmentos,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0281,Encrespador edición 281,Dream On,Ojos,Encrespador,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0282,Lápiz de ojos edición 282,Atenea,Ojos,Lápiz de ojos,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0283,Delineador edición 283,Ruby Rose,Ojos,Delineador,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0284,Pestañina edición 284,Montoc,Ojos,Pestañina,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0285,Pestañas edición 285,Trendy,Ojos,Pestañas,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0286,Cejas edición 286,Ani-K,Ojos,Cejas,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0287,Borlas y blender edición 287,Dolce Bella,Brochas,Borlas y blender,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0288,Brochas y aplicadores edición 288,,Brochas,Brochas y aplicadores,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0289,Cuidado corporal edición 289,Vogue,Corporal,Cuidado corporal,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0290,Mantequilla y crema edición 290,Samy,Corporal,Mantequilla y crema,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0291,Splash y perfumes edición 291,Ésika,Corporal,Splash y perfumes,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0292,Accesorios de cabello edición 292,Maybelline,Capilar,Accesorios de cabello,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0293,Cepillo capilar edición 293,Dream On,Capilar,Cepillo capilar,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0294,Eléctricos edición 294,Atenea,Capilar,Eléctricos,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0295,Perfume capilar edición 295,Ruby Rose,Capilar,Perfume capilar,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0296,Tónicos y aceites edición 296,Montoc,Capilar,Tónicos y aceites,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0297,Shampoo edición 297,Trendy,Capilar,Shampoo,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0298,Acondicionador y mascarilla edición 298,Ani-K,Capilar,Acondicionador y mascarilla,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0299,Espejos y ventiladores edición 299,Dolce Bella,Accesorios,Espejos y ventiladores,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0300,Cosmetiqueras edición 300,,Accesorios,Cosmetiqueras,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0301,Bolsos edición 301,Vogue,Accesorios,Bolsos,,,Producto de prueba para paginación.,SI,NO
+CAT-0302,Tónicos edición 302,Samy,Skincare,Tónicos,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0303,Sueros edición 303,Ésika,Skincare,Sueros,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0304,Crema facial edición 304,Maybelline,Skincare,Crema facial,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0305,Contorno de ojos edición 305,Dream On,Skincare,Contorno de ojos,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0306,Protector solar edición 306,Atenea,Skincare,Protector solar,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0307,Jabón facial edición 307,Ruby Rose,Skincare,Jabón facial,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0308,Desmaquillante edición 308,Montoc,Skincare,Desmaquillante,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0309,Mascarillas edición 309,Trendy,Skincare,Mascarillas,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0310,Primer facial edición 310,Ani-K,Primer y fijadores,Primer facial,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0311,Fijadores edición 311,Dolce Bella,Primer y fijadores,Fijadores,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0312,Base edición 312,,Rostro,Base,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0313,Polvos compactos y sueltos edición 313,Vogue,Rostro,Polvos compactos y sueltos,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0314,Correctores edición 314,Samy,Rostro,Correctores,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0315,Rubor edición 315,Ésika,Rostro,Rubor,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0316,Iluminadores edición 316,Maybelline,Rostro,Iluminadores,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0317,Contorno edición 317,Dream On,Rostro,Contorno,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0318,Hidratante de labios edición 318,Atenea,Labios,Hidratante de labios,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0319,Lip oils y brillos edición 319,Ruby Rose,Labios,Lip oils y brillos,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0320,Tinta de labios edición 320,Montoc,Labios,Tinta de labios,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0321,Labiales edición 321,Trendy,Labios,Labiales,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0322,Lápiz de labios edición 322,Ani-K,Labios,Lápiz de labios,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0323,Sombras y pigmentos edición 323,Dolce Bella,Ojos,Sombras y pigmentos,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0324,Encrespador edición 324,,Ojos,Encrespador,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0325,Lápiz de ojos edición 325,Vogue,Ojos,Lápiz de ojos,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0326,Delineador edición 326,Samy,Ojos,Delineador,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0327,Pestañina edición 327,Ésika,Ojos,Pestañina,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0328,Pestañas edición 328,Maybelline,Ojos,Pestañas,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0329,Cejas edición 329,Dream On,Ojos,Cejas,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0330,Borlas y blender edición 330,Atenea,Brochas,Borlas y blender,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0331,Brochas y aplicadores edición 331,Ruby Rose,Brochas,Brochas y aplicadores,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0332,Cuidado corporal edición 332,Montoc,Corporal,Cuidado corporal,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0333,Mantequilla y crema edición 333,Trendy,Corporal,Mantequilla y crema,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0334,Splash y perfumes edición 334,Ani-K,Corporal,Splash y perfumes,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0335,Accesorios de cabello edición 335,Dolce Bella,Capilar,Accesorios de cabello,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0336,Cepillo capilar edición 336,,Capilar,Cepillo capilar,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0337,Eléctricos edición 337,Vogue,Capilar,Eléctricos,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0338,Perfume capilar edición 338,Samy,Capilar,Perfume capilar,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0339,Tónicos y aceites edición 339,Ésika,Capilar,Tónicos y aceites,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0340,Shampoo edición 340,Maybelline,Capilar,Shampoo,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0341,Acondicionador y mascarilla edición 341,Dream On,Capilar,Acondicionador y mascarilla,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0342,Espejos y ventiladores edición 342,Atenea,Accesorios,Espejos y ventiladores,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0343,Cosmetiqueras edición 343,Ruby Rose,Accesorios,Cosmetiqueras,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0344,Bolsos edición 344,Montoc,Accesorios,Bolsos,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0345,Tónicos edición 345,Trendy,Skincare,Tónicos,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0346,Sueros edición 346,Ani-K,Skincare,Sueros,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0347,Crema facial edición 347,Dolce Bella,Skincare,Crema facial,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0348,Contorno de ojos edición 348,,Skincare,Contorno de ojos,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0349,Protector solar edición 349,Vogue,Skincare,Protector solar,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0350,Jabón facial edición 350,Samy,Skincare,Jabón facial,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0351,Desmaquillante edición 351,Ésika,Skincare,Desmaquillante,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0352,Mascarillas edición 352,Maybelline,Skincare,Mascarillas,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0353,Primer facial edición 353,Dream On,Primer y fijadores,Primer facial,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0354,Fijadores edición 354,Atenea,Primer y fijadores,Fijadores,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0355,Base edición 355,Ruby Rose,Rostro,Base,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0356,Polvos compactos y sueltos edición 356,Montoc,Rostro,Polvos compactos y sueltos,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0357,Correctores edición 357,Trendy,Rostro,Correctores,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0358,Rubor edición 358,Ani-K,Rostro,Rubor,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0359,Iluminadores edición 359,Dolce Bella,Rostro,Iluminadores,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0360,Contorno edición 360,,Rostro,Contorno,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0361,Hidratante de labios edición 361,Vogue,Labios,Hidratante de labios,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0362,Lip oils y brillos edición 362,Samy,Labios,Lip oils y brillos,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0363,Tinta de labios edición 363,Ésika,Labios,Tinta de labios,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0364,Labiales edición 364,Maybelline,Labios,Labiales,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0365,Lápiz de labios edición 365,Dream On,Labios,Lápiz de labios,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0366,Sombras y pigmentos edición 366,Atenea,Ojos,Sombras y pigmentos,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0367,Encrespador edición 367,Ruby Rose,Ojos,Encrespador,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0368,Lápiz de ojos edición 368,Montoc,Ojos,Lápiz de ojos,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0369,Delineador edición 369,Trendy,Ojos,Delineador,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0370,Pestañina edición 370,Ani-K,Ojos,Pestañina,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0371,Pestañas edición 371,Dolce Bella,Ojos,Pestañas,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0372,Cejas edición 372,,Ojos,Cejas,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0373,Borlas y blender edición 373,Vogue,Brochas,Borlas y blender,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0374,Brochas y aplicadores edición 374,Samy,Brochas,Brochas y aplicadores,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0375,Cuidado corporal edición 375,Ésika,Corporal,Cuidado corporal,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0376,Mantequilla y crema edición 376,Maybelline,Corporal,Mantequilla y crema,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0377,Splash y perfumes edición 377,Dream On,Corporal,Splash y perfumes,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0378,Accesorios de cabello edición 378,Atenea,Capilar,Accesorios de cabello,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0379,Cepillo capilar edición 379,Ruby Rose,Capilar,Cepillo capilar,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0380,Eléctricos edición 380,Montoc,Capilar,Eléctricos,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0381,Perfume capilar edición 381,Trendy,Capilar,Perfume capilar,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0382,Tónicos y aceites edición 382,Ani-K,Capilar,Tónicos y aceites,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0383,Shampoo edición 383,Dolce Bella,Capilar,Shampoo,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0384,Acondicionador y mascarilla edición 384,,Capilar,Acondicionador y mascarilla,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0385,Espejos y ventiladores edición 385,Vogue,Accesorios,Espejos y ventiladores,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0386,Cosmetiqueras edición 386,Samy,Accesorios,Cosmetiqueras,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0387,Bolsos edición 387,Ésika,Accesorios,Bolsos,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0388,Tónicos edición 388,Maybelline,Skincare,Tónicos,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0389,Sueros edición 389,Dream On,Skincare,Sueros,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0390,Crema facial edición 390,Atenea,Skincare,Crema facial,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0391,Contorno de ojos edición 391,Ruby Rose,Skincare,Contorno de ojos,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0392,Protector solar edición 392,Montoc,Skincare,Protector solar,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0393,Jabón facial edición 393,Trendy,Skincare,Jabón facial,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0394,Desmaquillante edición 394,Ani-K,Skincare,Desmaquillante,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0395,Mascarillas edición 395,Dolce Bella,Skincare,Mascarillas,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0396,Primer facial edición 396,,Primer y fijadores,Primer facial,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0397,Fijadores edición 397,Vogue,Primer y fijadores,Fijadores,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0398,Base edición 398,Samy,Rostro,Base,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0399,Polvos compactos y sueltos edición 399,Ésika,Rostro,Polvos compactos y sueltos,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0400,Correctores edición 400,Maybelline,Rostro,Correctores,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0401,Rubor edición 401,Dream On,Rostro,Rubor,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0402,Iluminadores edición 402,Atenea,Rostro,Iluminadores,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0403,Contorno edición 403,Ruby Rose,Rostro,Contorno,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0404,Hidratante de labios edición 404,Montoc,Labios,Hidratante de labios,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0405,Lip oils y brillos edición 405,Trendy,Labios,Lip oils y brillos,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0406,Tinta de labios edición 406,Ani-K,Labios,Tinta de labios,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0407,Labiales edición 407,Dolce Bella,Labios,Labiales,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0408,Lápiz de labios edición 408,,Labios,Lápiz de labios,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0409,Sombras y pigmentos edición 409,Vogue,Ojos,Sombras y pigmentos,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0410,Encrespador edición 410,Samy,Ojos,Encrespador,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0411,Lápiz de ojos edición 411,Ésika,Ojos,Lápiz de ojos,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0412,Delineador edición 412,Maybelline,Ojos,Delineador,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0413,Pestañina edición 413,Dream On,Ojos,Pestañina,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0414,Pestañas edición 414,Atenea,Ojos,Pestañas,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0415,Cejas edición 415,Ruby Rose,Ojos,Cejas,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0416,Borlas y blender edición 416,Montoc,Brochas,Borlas y blender,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0417,Brochas y aplicadores edición 417,Trendy,Brochas,Brochas y aplicadores,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0418,Cuidado corporal edición 418,Ani-K,Corporal,Cuidado corporal,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0419,Mantequilla y crema edición 419,Dolce Bella,Corporal,Mantequilla y crema,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0420,Splash y perfumes edición 420,,Corporal,Splash y perfumes,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0421,Accesorios de cabello edición 421,Vogue,Capilar,Accesorios de cabello,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0422,Cepillo capilar edición 422,Samy,Capilar,Cepillo capilar,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0423,Eléctricos edición 423,Ésika,Capilar,Eléctricos,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0424,Perfume capilar edición 424,Maybelline,Capilar,Perfume capilar,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0425,Tónicos y aceites edición 425,Dream On,Capilar,Tónicos y aceites,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0426,Shampoo edición 426,Atenea,Capilar,Shampoo,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0427,Acondicionador y mascarilla edición 427,Ruby Rose,Capilar,Acondicionador y mascarilla,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0428,Espejos y ventiladores edición 428,Montoc,Accesorios,Espejos y ventiladores,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0429,Cosmetiqueras edición 429,Trendy,Accesorios,Cosmetiqueras,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0430,Bolsos edición 430,Ani-K,Accesorios,Bolsos,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0431,Tónicos edición 431,Dolce Bella,Skincare,Tónicos,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0432,Sueros edición 432,,Skincare,Sueros,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0433,Crema facial edición 433,Vogue,Skincare,Crema facial,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0434,Contorno de ojos edición 434,Samy,Skincare,Contorno de ojos,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0435,Protector solar edición 435,Ésika,Skincare,Protector solar,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0436,Jabón facial edición 436,Maybelline,Skincare,Jabón facial,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0437,Desmaquillante edición 437,Dream On,Skincare,Desmaquillante,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0438,Mascarillas edición 438,Atenea,Skincare,Mascarillas,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0439,Primer facial edición 439,Ruby Rose,Primer y fijadores,Primer facial,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0440,Fijadores edición 440,Montoc,Primer y fijadores,Fijadores,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0441,Base edición 441,Trendy,Rostro,Base,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0442,Polvos compactos y sueltos edición 442,Ani-K,Rostro,Polvos compactos y sueltos,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0443,Correctores edición 443,Dolce Bella,Rostro,Correctores,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0444,Rubor edición 444,,Rostro,Rubor,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0445,Iluminadores edición 445,Vogue,Rostro,Iluminadores,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0446,Contorno edición 446,Samy,Rostro,Contorno,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0447,Hidratante de labios edición 447,Ésika,Labios,Hidratante de labios,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0448,Lip oils y brillos edición 448,Maybelline,Labios,Lip oils y brillos,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0449,Tinta de labios edición 449,Dream On,Labios,Tinta de labios,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0450,Labiales edición 450,Atenea,Labios,Labiales,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0451,Lápiz de labios edición 451,Ruby Rose,Labios,Lápiz de labios,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0452,Sombras y pigmentos edición 452,Montoc,Ojos,Sombras y pigmentos,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0453,Encrespador edición 453,Trendy,Ojos,Encrespador,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0454,Lápiz de ojos edición 454,Ani-K,Ojos,Lápiz de ojos,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0455,Delineador edición 455,Dolce Bella,Ojos,Delineador,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0456,Pestañina edición 456,,Ojos,Pestañina,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0457,Pestañas edición 457,Vogue,Ojos,Pestañas,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0458,Cejas edición 458,Samy,Ojos,Cejas,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0459,Borlas y blender edición 459,Ésika,Brochas,Borlas y blender,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0460,Brochas y aplicadores edición 460,Maybelline,Brochas,Brochas y aplicadores,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0461,Cuidado corporal edición 461,Dream On,Corporal,Cuidado corporal,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0462,Mantequilla y crema edición 462,Atenea,Corporal,Mantequilla y crema,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0463,Splash y perfumes edición 463,Ruby Rose,Corporal,Splash y perfumes,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0464,Accesorios de cabello edición 464,Montoc,Capilar,Accesorios de cabello,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0465,Cepillo capilar edición 465,Trendy,Capilar,Cepillo capilar,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0466,Eléctricos edición 466,Ani-K,Capilar,Eléctricos,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0467,Perfume capilar edición 467,Dolce Bella,Capilar,Perfume capilar,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0468,Tónicos y aceites edición 468,,Capilar,Tónicos y aceites,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0469,Shampoo edición 469,Vogue,Capilar,Shampoo,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0470,Acondicionador y mascarilla edición 470,Samy,Capilar,Acondicionador y mascarilla,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0471,Espejos y ventiladores edición 471,Ésika,Accesorios,Espejos y ventiladores,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0472,Cosmetiqueras edición 472,Maybelline,Accesorios,Cosmetiqueras,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0473,Bolsos edición 473,Dream On,Accesorios,Bolsos,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0474,Tónicos edición 474,Atenea,Skincare,Tónicos,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0475,Sueros edición 475,Ruby Rose,Skincare,Sueros,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0476,Crema facial edición 476,Montoc,Skincare,Crema facial,,,Producto de prueba para paginación.,SI,NO
+CAT-0477,Contorno de ojos edición 477,Trendy,Skincare,Contorno de ojos,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0478,Protector solar edición 478,Ani-K,Skincare,Protector solar,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0479,Jabón facial edición 479,Dolce Bella,Skincare,Jabón facial,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0480,Desmaquillante edición 480,,Skincare,Desmaquillante,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0481,Mascarillas edición 481,Vogue,Skincare,Mascarillas,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0482,Primer facial edición 482,Samy,Primer y fijadores,Primer facial,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0483,Fijadores edición 483,Ésika,Primer y fijadores,Fijadores,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0484,Base edición 484,Maybelline,Rostro,Base,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0485,Polvos compactos y sueltos edición 485,Dream On,Rostro,Polvos compactos y sueltos,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0486,Correctores edición 486,Atenea,Rostro,Correctores,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0487,Rubor edición 487,Ruby Rose,Rostro,Rubor,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0488,Iluminadores edición 488,Montoc,Rostro,Iluminadores,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0489,Contorno edición 489,Trendy,Rostro,Contorno,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0490,Hidratante de labios edición 490,Ani-K,Labios,Hidratante de labios,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0491,Lip oils y brillos edición 491,Dolce Bella,Labios,Lip oils y brillos,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0492,Tinta de labios edición 492,,Labios,Tinta de labios,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0493,Labiales edición 493,Vogue,Labios,Labiales,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0494,Lápiz de labios edición 494,Samy,Labios,Lápiz de labios,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0495,Sombras y pigmentos edición 495,Ésika,Ojos,Sombras y pigmentos,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0496,Encrespador edición 496,Maybelline,Ojos,Encrespador,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0497,Lápiz de ojos edición 497,Dream On,Ojos,Lápiz de ojos,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0498,Delineador edición 498,Atenea,Ojos,Delineador,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0499,Pestañina edición 499,Ruby Rose,Ojos,Pestañina,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0500,Pestañas edición 500,Montoc,Ojos,Pestañas,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0501,Cejas edición 501,Trendy,Ojos,Cejas,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0502,Borlas y blender edición 502,Ani-K,Brochas,Borlas y blender,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0503,Brochas y aplicadores edición 503,Dolce Bella,Brochas,Brochas y aplicadores,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0504,Cuidado corporal edición 504,,Corporal,Cuidado corporal,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0505,Mantequilla y crema edición 505,Vogue,Corporal,Mantequilla y crema,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0506,Splash y perfumes edición 506,Samy,Corporal,Splash y perfumes,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0507,Accesorios de cabello edición 507,Ésika,Capilar,Accesorios de cabello,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0508,Cepillo capilar edición 508,Maybelline,Capilar,Cepillo capilar,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0509,Eléctricos edición 509,Dream On,Capilar,Eléctricos,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0510,Perfume capilar edición 510,Atenea,Capilar,Perfume capilar,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0511,Tónicos y aceites edición 511,Ruby Rose,Capilar,Tónicos y aceites,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0512,Shampoo edición 512,Montoc,Capilar,Shampoo,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0513,Acondicionador y mascarilla edición 513,Trendy,Capilar,Acondicionador y mascarilla,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0514,Espejos y ventiladores edición 514,Ani-K,Accesorios,Espejos y ventiladores,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0515,Cosmetiqueras edición 515,Dolce Bella,Accesorios,Cosmetiqueras,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0516,Bolsos edición 516,,Accesorios,Bolsos,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0517,Tónicos edición 517,Vogue,Skincare,Tónicos,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0518,Sueros edición 518,Samy,Skincare,Sueros,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0519,Crema facial edición 519,Ésika,Skincare,Crema facial,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0520,Contorno de ojos edición 520,Maybelline,Skincare,Contorno de ojos,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0521,Protector solar edición 521,Dream On,Skincare,Protector solar,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0522,Jabón facial edición 522,Atenea,Skincare,Jabón facial,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0523,Desmaquillante edición 523,Ruby Rose,Skincare,Desmaquillante,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0524,Mascarillas edición 524,Montoc,Skincare,Mascarillas,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0525,Primer facial edición 525,Trendy,Primer y fijadores,Primer facial,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0526,Fijadores edición 526,Ani-K,Primer y fijadores,Fijadores,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0527,Base edición 527,Dolce Bella,Rostro,Base,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0528,Polvos compactos y sueltos edición 528,,Rostro,Polvos compactos y sueltos,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0529,Correctores edición 529,Vogue,Rostro,Correctores,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0530,Rubor edición 530,Samy,Rostro,Rubor,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0531,Iluminadores edición 531,Ésika,Rostro,Iluminadores,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0532,Contorno edición 532,Maybelline,Rostro,Contorno,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0533,Hidratante de labios edición 533,Dream On,Labios,Hidratante de labios,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0534,Lip oils y brillos edición 534,Atenea,Labios,Lip oils y brillos,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0535,Tinta de labios edición 535,Ruby Rose,Labios,Tinta de labios,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0536,Labiales edición 536,Montoc,Labios,Labiales,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0537,Lápiz de labios edición 537,Trendy,Labios,Lápiz de labios,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0538,Sombras y pigmentos edición 538,Ani-K,Ojos,Sombras y pigmentos,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0539,Encrespador edición 539,Dolce Bella,Ojos,Encrespador,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0540,Lápiz de ojos edición 540,,Ojos,Lápiz de ojos,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0541,Delineador edición 541,Vogue,Ojos,Delineador,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0542,Pestañina edición 542,Samy,Ojos,Pestañina,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0543,Pestañas edición 543,Ésika,Ojos,Pestañas,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0544,Cejas edición 544,Maybelline,Ojos,Cejas,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0545,Borlas y blender edición 545,Dream On,Brochas,Borlas y blender,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0546,Brochas y aplicadores edición 546,Atenea,Brochas,Brochas y aplicadores,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0547,Cuidado corporal edición 547,Ruby Rose,Corporal,Cuidado corporal,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0548,Mantequilla y crema edición 548,Montoc,Corporal,Mantequilla y crema,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0549,Splash y perfumes edición 549,Trendy,Corporal,Splash y perfumes,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0550,Accesorios de cabello edición 550,Ani-K,Capilar,Accesorios de cabello,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0551,Cepillo capilar edición 551,Dolce Bella,Capilar,Cepillo capilar,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0552,Eléctricos edición 552,,Capilar,Eléctricos,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0553,Perfume capilar edición 553,Vogue,Capilar,Perfume capilar,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0554,Tónicos y aceites edición 554,Samy,Capilar,Tónicos y aceites,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0555,Shampoo edición 555,Ésika,Capilar,Shampoo,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0556,Acondicionador y mascarilla edición 556,Maybelline,Capilar,Acondicionador y mascarilla,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0557,Espejos y ventiladores edición 557,Dream On,Accesorios,Espejos y ventiladores,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0558,Cosmetiqueras edición 558,Atenea,Accesorios,Cosmetiqueras,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0559,Bolsos edición 559,Ruby Rose,Accesorios,Bolsos,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0560,Tónicos edición 560,Montoc,Skincare,Tónicos,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0561,Sueros edición 561,Trendy,Skincare,Sueros,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0562,Crema facial edición 562,Ani-K,Skincare,Crema facial,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0563,Contorno de ojos edición 563,Dolce Bella,Skincare,Contorno de ojos,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0564,Protector solar edición 564,,Skincare,Protector solar,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0565,Jabón facial edición 565,Vogue,Skincare,Jabón facial,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0566,Desmaquillante edición 566,Samy,Skincare,Desmaquillante,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0567,Mascarillas edición 567,Ésika,Skincare,Mascarillas,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0568,Primer facial edición 568,Maybelline,Primer y fijadores,Primer facial,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0569,Fijadores edición 569,Dream On,Primer y fijadores,Fijadores,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0570,Base edición 570,Atenea,Rostro,Base,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0571,Polvos compactos y sueltos edición 571,Ruby Rose,Rostro,Polvos compactos y sueltos,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0572,Correctores edición 572,Montoc,Rostro,Correctores,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0573,Rubor edición 573,Trendy,Rostro,Rubor,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0574,Iluminadores edición 574,Ani-K,Rostro,Iluminadores,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0575,Contorno edición 575,Dolce Bella,Rostro,Contorno,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0576,Hidratante de labios edición 576,,Labios,Hidratante de labios,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0577,Lip oils y brillos edición 577,Vogue,Labios,Lip oils y brillos,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0578,Tinta de labios edición 578,Samy,Labios,Tinta de labios,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0579,Labiales edición 579,Ésika,Labios,Labiales,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0580,Lápiz de labios edición 580,Maybelline,Labios,Lápiz de labios,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0581,Sombras y pigmentos edición 581,Dream On,Ojos,Sombras y pigmentos,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0582,Encrespador edición 582,Atenea,Ojos,Encrespador,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0583,Lápiz de ojos edición 583,Ruby Rose,Ojos,Lápiz de ojos,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0584,Delineador edición 584,Montoc,Ojos,Delineador,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0585,Pestañina edición 585,Trendy,Ojos,Pestañina,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0586,Pestañas edición 586,Ani-K,Ojos,Pestañas,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0587,Cejas edición 587,Dolce Bella,Ojos,Cejas,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0588,Borlas y blender edición 588,,Brochas,Borlas y blender,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0589,Brochas y aplicadores edición 589,Vogue,Brochas,Brochas y aplicadores,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0590,Cuidado corporal edición 590,Samy,Corporal,Cuidado corporal,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0591,Mantequilla y crema edición 591,Ésika,Corporal,Mantequilla y crema,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0592,Splash y perfumes edición 592,Maybelline,Corporal,Splash y perfumes,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0593,Accesorios de cabello edición 593,Dream On,Capilar,Accesorios de cabello,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0594,Cepillo capilar edición 594,Atenea,Capilar,Cepillo capilar,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0595,Eléctricos edición 595,Ruby Rose,Capilar,Eléctricos,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0596,Perfume capilar edición 596,Montoc,Capilar,Perfume capilar,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0597,Tónicos y aceites edición 597,Trendy,Capilar,Tónicos y aceites,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0598,Shampoo edición 598,Ani-K,Capilar,Shampoo,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0599,Acondicionador y mascarilla edición 599,Dolce Bella,Capilar,Acondicionador y mascarilla,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0600,Espejos y ventiladores edición 600,,Accesorios,Espejos y ventiladores,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0601,Cosmetiqueras edición 601,Vogue,Accesorios,Cosmetiqueras,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0602,Bolsos edición 602,Samy,Accesorios,Bolsos,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0603,Tónicos edición 603,Ésika,Skincare,Tónicos,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0604,Sueros edición 604,Maybelline,Skincare,Sueros,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0605,Crema facial edición 605,Dream On,Skincare,Crema facial,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0606,Contorno de ojos edición 606,Atenea,Skincare,Contorno de ojos,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0607,Protector solar edición 607,Ruby Rose,Skincare,Protector solar,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0608,Jabón facial edición 608,Montoc,Skincare,Jabón facial,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0609,Desmaquillante edición 609,Trendy,Skincare,Desmaquillante,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0610,Mascarillas edición 610,Ani-K,Skincare,Mascarillas,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0611,Primer facial edición 611,Dolce Bella,Primer y fijadores,Primer facial,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0612,Fijadores edición 612,,Primer y fijadores,Fijadores,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0613,Base edición 613,Vogue,Rostro,Base,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0614,Polvos compactos y sueltos edición 614,Samy,Rostro,Polvos compactos y sueltos,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0615,Correctores edición 615,Ésika,Rostro,Correctores,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0616,Rubor edición 616,Maybelline,Rostro,Rubor,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0617,Iluminadores edición 617,Dream On,Rostro,Iluminadores,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0618,Contorno edición 618,Atenea,Rostro,Contorno,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0619,Hidratante de labios edición 619,Ruby Rose,Labios,Hidratante de labios,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0620,Lip oils y brillos edición 620,Montoc,Labios,Lip oils y brillos,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0621,Tinta de labios edición 621,Trendy,Labios,Tinta de labios,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0622,Labiales edición 622,Ani-K,Labios,Labiales,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0623,Lápiz de labios edición 623,Dolce Bella,Labios,Lápiz de labios,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0624,Sombras y pigmentos edición 624,,Ojos,Sombras y pigmentos,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0625,Encrespador edición 625,Vogue,Ojos,Encrespador,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0626,Lápiz de ojos edición 626,Samy,Ojos,Lápiz de ojos,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0627,Delineador edición 627,Ésika,Ojos,Delineador,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0628,Pestañina edición 628,Maybelline,Ojos,Pestañina,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0629,Pestañas edición 629,Dream On,Ojos,Pestañas,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0630,Cejas edición 630,Atenea,Ojos,Cejas,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0631,Borlas y blender edición 631,Ruby Rose,Brochas,Borlas y blender,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0632,Brochas y aplicadores edición 632,Montoc,Brochas,Brochas y aplicadores,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0633,Cuidado corporal edición 633,Trendy,Corporal,Cuidado corporal,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0634,Mantequilla y crema edición 634,Ani-K,Corporal,Mantequilla y crema,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0635,Splash y perfumes edición 635,Dolce Bella,Corporal,Splash y perfumes,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0636,Accesorios de cabello edición 636,,Capilar,Accesorios de cabello,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0637,Cepillo capilar edición 637,Vogue,Capilar,Cepillo capilar,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0638,Eléctricos edición 638,Samy,Capilar,Eléctricos,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0639,Perfume capilar edición 639,Ésika,Capilar,Perfume capilar,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0640,Tónicos y aceites edición 640,Maybelline,Capilar,Tónicos y aceites,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0641,Shampoo edición 641,Dream On,Capilar,Shampoo,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0642,Acondicionador y mascarilla edición 642,Atenea,Capilar,Acondicionador y mascarilla,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0643,Espejos y ventiladores edición 643,Ruby Rose,Accesorios,Espejos y ventiladores,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0644,Cosmetiqueras edición 644,Montoc,Accesorios,Cosmetiqueras,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0645,Bolsos edición 645,Trendy,Accesorios,Bolsos,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0646,Tónicos edición 646,Ani-K,Skincare,Tónicos,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0647,Sueros edición 647,Dolce Bella,Skincare,Sueros,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0648,Crema facial edición 648,,Skincare,Crema facial,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0649,Contorno de ojos edición 649,Vogue,Skincare,Contorno de ojos,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0650,Protector solar edición 650,Samy,Skincare,Protector solar,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0651,Jabón facial edición 651,Ésika,Skincare,Jabón facial,,,Producto de prueba para paginación.,SI,NO
+CAT-0652,Desmaquillante edición 652,Maybelline,Skincare,Desmaquillante,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0653,Mascarillas edición 653,Dream On,Skincare,Mascarillas,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0654,Primer facial edición 654,Atenea,Primer y fijadores,Primer facial,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0655,Fijadores edición 655,Ruby Rose,Primer y fijadores,Fijadores,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0656,Base edición 656,Montoc,Rostro,Base,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0657,Polvos compactos y sueltos edición 657,Trendy,Rostro,Polvos compactos y sueltos,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0658,Correctores edición 658,Ani-K,Rostro,Correctores,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0659,Rubor edición 659,Dolce Bella,Rostro,Rubor,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0660,Iluminadores edición 660,,Rostro,Iluminadores,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0661,Contorno edición 661,Vogue,Rostro,Contorno,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0662,Hidratante de labios edición 662,Samy,Labios,Hidratante de labios,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0663,Lip oils y brillos edición 663,Ésika,Labios,Lip oils y brillos,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0664,Tinta de labios edición 664,Maybelline,Labios,Tinta de labios,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0665,Labiales edición 665,Dream On,Labios,Labiales,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0666,Lápiz de labios edición 666,Atenea,Labios,Lápiz de labios,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0667,Sombras y pigmentos edición 667,Ruby Rose,Ojos,Sombras y pigmentos,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0668,Encrespador edición 668,Montoc,Ojos,Encrespador,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0669,Lápiz de ojos edición 669,Trendy,Ojos,Lápiz de ojos,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0670,Delineador edición 670,Ani-K,Ojos,Delineador,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0671,Pestañina edición 671,Dolce Bella,Ojos,Pestañina,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0672,Pestañas edición 672,,Ojos,Pestañas,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0673,Cejas edición 673,Vogue,Ojos,Cejas,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0674,Borlas y blender edición 674,Samy,Brochas,Borlas y blender,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0675,Brochas y aplicadores edición 675,Ésika,Brochas,Brochas y aplicadores,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0676,Cuidado corporal edición 676,Maybelline,Corporal,Cuidado corporal,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0677,Mantequilla y crema edición 677,Dream On,Corporal,Mantequilla y crema,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0678,Splash y perfumes edición 678,Atenea,Corporal,Splash y perfumes,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0679,Accesorios de cabello edición 679,Ruby Rose,Capilar,Accesorios de cabello,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0680,Cepillo capilar edición 680,Montoc,Capilar,Cepillo capilar,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0681,Eléctricos edición 681,Trendy,Capilar,Eléctricos,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0682,Perfume capilar edición 682,Ani-K,Capilar,Perfume capilar,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0683,Tónicos y aceites edición 683,Dolce Bella,Capilar,Tónicos y aceites,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0684,Shampoo edición 684,,Capilar,Shampoo,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0685,Acondicionador y mascarilla edición 685,Vogue,Capilar,Acondicionador y mascarilla,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0686,Espejos y ventiladores edición 686,Samy,Accesorios,Espejos y ventiladores,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0687,Cosmetiqueras edición 687,Ésika,Accesorios,Cosmetiqueras,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0688,Bolsos edición 688,Maybelline,Accesorios,Bolsos,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0689,Tónicos edición 689,Dream On,Skincare,Tónicos,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0690,Sueros edición 690,Atenea,Skincare,Sueros,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0691,Crema facial edición 691,Ruby Rose,Skincare,Crema facial,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0692,Contorno de ojos edición 692,Montoc,Skincare,Contorno de ojos,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0693,Protector solar edición 693,Trendy,Skincare,Protector solar,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0694,Jabón facial edición 694,Ani-K,Skincare,Jabón facial,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0695,Desmaquillante edición 695,Dolce Bella,Skincare,Desmaquillante,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0696,Mascarillas edición 696,,Skincare,Mascarillas,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0697,Primer facial edición 697,Vogue,Primer y fijadores,Primer facial,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0698,Fijadores edición 698,Samy,Primer y fijadores,Fijadores,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0699,Base edición 699,Ésika,Rostro,Base,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0700,Polvos compactos y sueltos edición 700,Maybelline,Rostro,Polvos compactos y sueltos,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0701,Correctores edición 701,Dream On,Rostro,Correctores,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0702,Rubor edición 702,Atenea,Rostro,Rubor,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0703,Iluminadores edición 703,Ruby Rose,Rostro,Iluminadores,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0704,Contorno edición 704,Montoc,Rostro,Contorno,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0705,Hidratante de labios edición 705,Trendy,Labios,Hidratante de labios,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0706,Lip oils y brillos edición 706,Ani-K,Labios,Lip oils y brillos,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0707,Tinta de labios edición 707,Dolce Bella,Labios,Tinta de labios,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0708,Labiales edición 708,,Labios,Labiales,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0709,Lápiz de labios edición 709,Vogue,Labios,Lápiz de labios,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0710,Sombras y pigmentos edición 710,Samy,Ojos,Sombras y pigmentos,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0711,Encrespador edición 711,Ésika,Ojos,Encrespador,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0712,Lápiz de ojos edición 712,Maybelline,Ojos,Lápiz de ojos,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0713,Delineador edición 713,Dream On,Ojos,Delineador,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0714,Pestañina edición 714,Atenea,Ojos,Pestañina,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0715,Pestañas edición 715,Ruby Rose,Ojos,Pestañas,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0716,Cejas edición 716,Montoc,Ojos,Cejas,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0717,Borlas y blender edición 717,Trendy,Brochas,Borlas y blender,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0718,Brochas y aplicadores edición 718,Ani-K,Brochas,Brochas y aplicadores,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0719,Cuidado corporal edición 719,Dolce Bella,Corporal,Cuidado corporal,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0720,Mantequilla y crema edición 720,,Corporal,Mantequilla y crema,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0721,Splash y perfumes edición 721,Vogue,Corporal,Splash y perfumes,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0722,Accesorios de cabello edición 722,Samy,Capilar,Accesorios de cabello,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0723,Cepillo capilar edición 723,Ésika,Capilar,Cepillo capilar,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0724,Eléctricos edición 724,Maybelline,Capilar,Eléctricos,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0725,Perfume capilar edición 725,Dream On,Capilar,Perfume capilar,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0726,Tónicos y aceites edición 726,Atenea,Capilar,Tónicos y aceites,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0727,Shampoo edición 727,Ruby Rose,Capilar,Shampoo,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0728,Acondicionador y mascarilla edición 728,Montoc,Capilar,Acondicionador y mascarilla,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0729,Espejos y ventiladores edición 729,Trendy,Accesorios,Espejos y ventiladores,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0730,Cosmetiqueras edición 730,Ani-K,Accesorios,Cosmetiqueras,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0731,Bolsos edición 731,Dolce Bella,Accesorios,Bolsos,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0732,Tónicos edición 732,,Skincare,Tónicos,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0733,Sueros edición 733,Vogue,Skincare,Sueros,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0734,Crema facial edición 734,Samy,Skincare,Crema facial,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0735,Contorno de ojos edición 735,Ésika,Skincare,Contorno de ojos,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0736,Protector solar edición 736,Maybelline,Skincare,Protector solar,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0737,Jabón facial edición 737,Dream On,Skincare,Jabón facial,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0738,Desmaquillante edición 738,Atenea,Skincare,Desmaquillante,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0739,Mascarillas edición 739,Ruby Rose,Skincare,Mascarillas,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0740,Primer facial edición 740,Montoc,Primer y fijadores,Primer facial,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0741,Fijadores edición 741,Trendy,Primer y fijadores,Fijadores,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0742,Base edición 742,Ani-K,Rostro,Base,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0743,Polvos compactos y sueltos edición 743,Dolce Bella,Rostro,Polvos compactos y sueltos,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0744,Correctores edición 744,,Rostro,Correctores,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0745,Rubor edición 745,Vogue,Rostro,Rubor,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0746,Iluminadores edición 746,Samy,Rostro,Iluminadores,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0747,Contorno edición 747,Ésika,Rostro,Contorno,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0748,Hidratante de labios edición 748,Maybelline,Labios,Hidratante de labios,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0749,Lip oils y brillos edición 749,Dream On,Labios,Lip oils y brillos,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0750,Tinta de labios edición 750,Atenea,Labios,Tinta de labios,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0751,Labiales edición 751,Ruby Rose,Labios,Labiales,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0752,Lápiz de labios edición 752,Montoc,Labios,Lápiz de labios,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0753,Sombras y pigmentos edición 753,Trendy,Ojos,Sombras y pigmentos,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0754,Encrespador edición 754,Ani-K,Ojos,Encrespador,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0755,Lápiz de ojos edición 755,Dolce Bella,Ojos,Lápiz de ojos,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0756,Delineador edición 756,,Ojos,Delineador,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0757,Pestañina edición 757,Vogue,Ojos,Pestañina,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0758,Pestañas edición 758,Samy,Ojos,Pestañas,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0759,Cejas edición 759,Ésika,Ojos,Cejas,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0760,Borlas y blender edición 760,Maybelline,Brochas,Borlas y blender,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0761,Brochas y aplicadores edición 761,Dream On,Brochas,Brochas y aplicadores,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0762,Cuidado corporal edición 762,Atenea,Corporal,Cuidado corporal,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0763,Mantequilla y crema edición 763,Ruby Rose,Corporal,Mantequilla y crema,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0764,Splash y perfumes edición 764,Montoc,Corporal,Splash y perfumes,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0765,Accesorios de cabello edición 765,Trendy,Capilar,Accesorios de cabello,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0766,Cepillo capilar edición 766,Ani-K,Capilar,Cepillo capilar,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0767,Eléctricos edición 767,Dolce Bella,Capilar,Eléctricos,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0768,Perfume capilar edición 768,,Capilar,Perfume capilar,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0769,Tónicos y aceites edición 769,Vogue,Capilar,Tónicos y aceites,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0770,Shampoo edición 770,Samy,Capilar,Shampoo,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0771,Acondicionador y mascarilla edición 771,Ésika,Capilar,Acondicionador y mascarilla,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0772,Espejos y ventiladores edición 772,Maybelline,Accesorios,Espejos y ventiladores,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0773,Cosmetiqueras edición 773,Dream On,Accesorios,Cosmetiqueras,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0774,Bolsos edición 774,Atenea,Accesorios,Bolsos,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0775,Tónicos edición 775,Ruby Rose,Skincare,Tónicos,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0776,Sueros edición 776,Montoc,Skincare,Sueros,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0777,Crema facial edición 777,Trendy,Skincare,Crema facial,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0778,Contorno de ojos edición 778,Ani-K,Skincare,Contorno de ojos,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0779,Protector solar edición 779,Dolce Bella,Skincare,Protector solar,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0780,Jabón facial edición 780,,Skincare,Jabón facial,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0781,Desmaquillante edición 781,Vogue,Skincare,Desmaquillante,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0782,Mascarillas edición 782,Samy,Skincare,Mascarillas,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0783,Primer facial edición 783,Ésika,Primer y fijadores,Primer facial,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0784,Fijadores edición 784,Maybelline,Primer y fijadores,Fijadores,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0785,Base edición 785,Dream On,Rostro,Base,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0786,Polvos compactos y sueltos edición 786,Atenea,Rostro,Polvos compactos y sueltos,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0787,Correctores edición 787,Ruby Rose,Rostro,Correctores,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0788,Rubor edición 788,Montoc,Rostro,Rubor,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0789,Iluminadores edición 789,Trendy,Rostro,Iluminadores,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0790,Contorno edición 790,Ani-K,Rostro,Contorno,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0791,Hidratante de labios edición 791,Dolce Bella,Labios,Hidratante de labios,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0792,Lip oils y brillos edición 792,,Labios,Lip oils y brillos,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0793,Tinta de labios edición 793,Vogue,Labios,Tinta de labios,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0794,Labiales edición 794,Samy,Labios,Labiales,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0795,Lápiz de labios edición 795,Ésika,Labios,Lápiz de labios,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0796,Sombras y pigmentos edición 796,Maybelline,Ojos,Sombras y pigmentos,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0797,Encrespador edición 797,Dream On,Ojos,Encrespador,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0798,Lápiz de ojos edición 798,Atenea,Ojos,Lápiz de ojos,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0799,Delineador edición 799,Ruby Rose,Ojos,Delineador,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0800,Pestañina edición 800,Montoc,Ojos,Pestañina,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0801,Pestañas edición 801,Trendy,Ojos,Pestañas,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0802,Cejas edición 802,Ani-K,Ojos,Cejas,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0803,Borlas y blender edición 803,Dolce Bella,Brochas,Borlas y blender,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0804,Brochas y aplicadores edición 804,,Brochas,Brochas y aplicadores,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0805,Cuidado corporal edición 805,Vogue,Corporal,Cuidado corporal,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0806,Mantequilla y crema edición 806,Samy,Corporal,Mantequilla y crema,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0807,Splash y perfumes edición 807,Ésika,Corporal,Splash y perfumes,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0808,Accesorios de cabello edición 808,Maybelline,Capilar,Accesorios de cabello,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0809,Cepillo capilar edición 809,Dream On,Capilar,Cepillo capilar,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0810,Eléctricos edición 810,Atenea,Capilar,Eléctricos,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0811,Perfume capilar edición 811,Ruby Rose,Capilar,Perfume capilar,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0812,Tónicos y aceites edición 812,Montoc,Capilar,Tónicos y aceites,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0813,Shampoo edición 813,Trendy,Capilar,Shampoo,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0814,Acondicionador y mascarilla edición 814,Ani-K,Capilar,Acondicionador y mascarilla,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0815,Espejos y ventiladores edición 815,Dolce Bella,Accesorios,Espejos y ventiladores,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0816,Cosmetiqueras edición 816,,Accesorios,Cosmetiqueras,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0817,Bolsos edición 817,Vogue,Accesorios,Bolsos,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0818,Tónicos edición 818,Samy,Skincare,Tónicos,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0819,Sueros edición 819,Ésika,Skincare,Sueros,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0820,Crema facial edición 820,Maybelline,Skincare,Crema facial,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0821,Contorno de ojos edición 821,Dream On,Skincare,Contorno de ojos,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0822,Protector solar edición 822,Atenea,Skincare,Protector solar,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0823,Jabón facial edición 823,Ruby Rose,Skincare,Jabón facial,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0824,Desmaquillante edición 824,Montoc,Skincare,Desmaquillante,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0825,Mascarillas edición 825,Trendy,Skincare,Mascarillas,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0826,Primer facial edición 826,Ani-K,Primer y fijadores,Primer facial,,,Producto de prueba para paginación.,SI,NO
+CAT-0827,Fijadores edición 827,Dolce Bella,Primer y fijadores,Fijadores,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0828,Base edición 828,,Rostro,Base,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0829,Polvos compactos y sueltos edición 829,Vogue,Rostro,Polvos compactos y sueltos,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0830,Correctores edición 830,Samy,Rostro,Correctores,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0831,Rubor edición 831,Ésika,Rostro,Rubor,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0832,Iluminadores edición 832,Maybelline,Rostro,Iluminadores,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0833,Contorno edición 833,Dream On,Rostro,Contorno,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0834,Hidratante de labios edición 834,Atenea,Labios,Hidratante de labios,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0835,Lip oils y brillos edición 835,Ruby Rose,Labios,Lip oils y brillos,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0836,Tinta de labios edición 836,Montoc,Labios,Tinta de labios,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0837,Labiales edición 837,Trendy,Labios,Labiales,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0838,Lápiz de labios edición 838,Ani-K,Labios,Lápiz de labios,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0839,Sombras y pigmentos edición 839,Dolce Bella,Ojos,Sombras y pigmentos,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0840,Encrespador edición 840,,Ojos,Encrespador,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0841,Lápiz de ojos edición 841,Vogue,Ojos,Lápiz de ojos,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0842,Delineador edición 842,Samy,Ojos,Delineador,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0843,Pestañina edición 843,Ésika,Ojos,Pestañina,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0844,Pestañas edición 844,Maybelline,Ojos,Pestañas,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0845,Cejas edición 845,Dream On,Ojos,Cejas,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0846,Borlas y blender edición 846,Atenea,Brochas,Borlas y blender,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0847,Brochas y aplicadores edición 847,Ruby Rose,Brochas,Brochas y aplicadores,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0848,Cuidado corporal edición 848,Montoc,Corporal,Cuidado corporal,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0849,Mantequilla y crema edición 849,Trendy,Corporal,Mantequilla y crema,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0850,Splash y perfumes edición 850,Ani-K,Corporal,Splash y perfumes,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0851,Accesorios de cabello edición 851,Dolce Bella,Capilar,Accesorios de cabello,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0852,Cepillo capilar edición 852,,Capilar,Cepillo capilar,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0853,Eléctricos edición 853,Vogue,Capilar,Eléctricos,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0854,Perfume capilar edición 854,Samy,Capilar,Perfume capilar,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0855,Tónicos y aceites edición 855,Ésika,Capilar,Tónicos y aceites,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0856,Shampoo edición 856,Maybelline,Capilar,Shampoo,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0857,Acondicionador y mascarilla edición 857,Dream On,Capilar,Acondicionador y mascarilla,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0858,Espejos y ventiladores edición 858,Atenea,Accesorios,Espejos y ventiladores,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0859,Cosmetiqueras edición 859,Ruby Rose,Accesorios,Cosmetiqueras,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0860,Bolsos edición 860,Montoc,Accesorios,Bolsos,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0861,Tónicos edición 861,Trendy,Skincare,Tónicos,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0862,Sueros edición 862,Ani-K,Skincare,Sueros,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0863,Crema facial edición 863,Dolce Bella,Skincare,Crema facial,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0864,Contorno de ojos edición 864,,Skincare,Contorno de ojos,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0865,Protector solar edición 865,Vogue,Skincare,Protector solar,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0866,Jabón facial edición 866,Samy,Skincare,Jabón facial,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0867,Desmaquillante edición 867,Ésika,Skincare,Desmaquillante,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0868,Mascarillas edición 868,Maybelline,Skincare,Mascarillas,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0869,Primer facial edición 869,Dream On,Primer y fijadores,Primer facial,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0870,Fijadores edición 870,Atenea,Primer y fijadores,Fijadores,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0871,Base edición 871,Ruby Rose,Rostro,Base,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0872,Polvos compactos y sueltos edición 872,Montoc,Rostro,Polvos compactos y sueltos,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0873,Correctores edición 873,Trendy,Rostro,Correctores,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0874,Rubor edición 874,Ani-K,Rostro,Rubor,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0875,Iluminadores edición 875,Dolce Bella,Rostro,Iluminadores,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0876,Contorno edición 876,,Rostro,Contorno,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0877,Hidratante de labios edición 877,Vogue,Labios,Hidratante de labios,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0878,Lip oils y brillos edición 878,Samy,Labios,Lip oils y brillos,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0879,Tinta de labios edición 879,Ésika,Labios,Tinta de labios,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0880,Labiales edición 880,Maybelline,Labios,Labiales,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0881,Lápiz de labios edición 881,Dream On,Labios,Lápiz de labios,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-0882,Sombras y pigmentos edición 882,Atenea,Ojos,Sombras y pigmentos,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0883,Encrespador edición 883,Ruby Rose,Ojos,Encrespador,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0884,Lápiz de ojos edición 884,Montoc,Ojos,Lápiz de ojos,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0885,Delineador edición 885,Trendy,Ojos,Delineador,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0886,Pestañina edición 886,Ani-K,Ojos,Pestañina,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0887,Pestañas edición 887,Dolce Bella,Ojos,Pestañas,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0888,Cejas edición 888,,Ojos,Cejas,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0889,Borlas y blender edición 889,Vogue,Brochas,Borlas y blender,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0890,Brochas y aplicadores edición 890,Samy,Brochas,Brochas y aplicadores,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0891,Cuidado corporal edición 891,Ésika,Corporal,Cuidado corporal,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0892,Mantequilla y crema edición 892,Maybelline,Corporal,Mantequilla y crema,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0893,Splash y perfumes edición 893,Dream On,Corporal,Splash y perfumes,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0894,Accesorios de cabello edición 894,Atenea,Capilar,Accesorios de cabello,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0895,Cepillo capilar edición 895,Ruby Rose,Capilar,Cepillo capilar,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0896,Eléctricos edición 896,Montoc,Capilar,Eléctricos,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0897,Perfume capilar edición 897,Trendy,Capilar,Perfume capilar,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0898,Tónicos y aceites edición 898,Ani-K,Capilar,Tónicos y aceites,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0899,Shampoo edición 899,Dolce Bella,Capilar,Shampoo,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0900,Acondicionador y mascarilla edición 900,,Capilar,Acondicionador y mascarilla,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0901,Espejos y ventiladores edición 901,Vogue,Accesorios,Espejos y ventiladores,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-0902,Cosmetiqueras edición 902,Samy,Accesorios,Cosmetiqueras,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0903,Bolsos edición 903,Ésika,Accesorios,Bolsos,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0904,Tónicos edición 904,Maybelline,Skincare,Tónicos,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0905,Sueros edición 905,Dream On,Skincare,Sueros,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0906,Crema facial edición 906,Atenea,Skincare,Crema facial,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-0907,Contorno de ojos edición 907,Ruby Rose,Skincare,Contorno de ojos,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0908,Protector solar edición 908,Montoc,Skincare,Protector solar,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0909,Jabón facial edición 909,Trendy,Skincare,Jabón facial,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0910,Desmaquillante edición 910,Ani-K,Skincare,Desmaquillante,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0911,Mascarillas edición 911,Dolce Bella,Skincare,Mascarillas,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0912,Primer facial edición 912,,Primer y fijadores,Primer facial,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0913,Fijadores edición 913,Vogue,Primer y fijadores,Fijadores,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0914,Base edición 914,Samy,Rostro,Base,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0915,Polvos compactos y sueltos edición 915,Ésika,Rostro,Polvos compactos y sueltos,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0916,Correctores edición 916,Maybelline,Rostro,Correctores,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0917,Rubor edición 917,Dream On,Rostro,Rubor,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0918,Iluminadores edición 918,Atenea,Rostro,Iluminadores,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0919,Contorno edición 919,Ruby Rose,Rostro,Contorno,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0920,Hidratante de labios edición 920,Montoc,Labios,Hidratante de labios,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0921,Lip oils y brillos edición 921,Trendy,Labios,Lip oils y brillos,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0922,Tinta de labios edición 922,Ani-K,Labios,Tinta de labios,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0923,Labiales edición 923,Dolce Bella,Labios,Labiales,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0924,Lápiz de labios edición 924,,Labios,Lápiz de labios,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0925,Sombras y pigmentos edición 925,Vogue,Ojos,Sombras y pigmentos,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0926,Encrespador edición 926,Samy,Ojos,Encrespador,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-0927,Lápiz de ojos edición 927,Ésika,Ojos,Lápiz de ojos,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0928,Delineador edición 928,Maybelline,Ojos,Delineador,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0929,Pestañina edición 929,Dream On,Ojos,Pestañina,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-0930,Pestañas edición 930,Atenea,Ojos,Pestañas,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-0931,Cejas edición 931,Ruby Rose,Ojos,Cejas,,32000,Producto de prueba para paginación.,SI,NO
+CAT-0932,Borlas y blender edición 932,Montoc,Brochas,Borlas y blender,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-0933,Brochas y aplicadores edición 933,Trendy,Brochas,Brochas y aplicadores,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-0934,Cuidado corporal edición 934,Ani-K,Corporal,Cuidado corporal,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-0935,Mantequilla y crema edición 935,Dolce Bella,Corporal,Mantequilla y crema,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-0936,Splash y perfumes edición 936,,Corporal,Splash y perfumes,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-0937,Accesorios de cabello edición 937,Vogue,Capilar,Accesorios de cabello,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-0938,Cepillo capilar edición 938,Samy,Capilar,Cepillo capilar,,39000,Producto de prueba para paginación.,SI,NO
+CAT-0939,Eléctricos edición 939,Ésika,Capilar,Eléctricos,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-0940,Perfume capilar edición 940,Maybelline,Capilar,Perfume capilar,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-0941,Tónicos y aceites edición 941,Dream On,Capilar,Tónicos y aceites,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-0942,Shampoo edición 942,Atenea,Capilar,Shampoo,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-0943,Acondicionador y mascarilla edición 943,Ruby Rose,Capilar,Acondicionador y mascarilla,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-0944,Espejos y ventiladores edición 944,Montoc,Accesorios,Espejos y ventiladores,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-0945,Cosmetiqueras edición 945,Trendy,Accesorios,Cosmetiqueras,,46000,Producto de prueba para paginación.,SI,NO
+CAT-0946,Bolsos edición 946,Ani-K,Accesorios,Bolsos,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-0947,Tónicos edición 947,Dolce Bella,Skincare,Tónicos,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-0948,Sueros edición 948,,Skincare,Sueros,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-0949,Crema facial edición 949,Vogue,Skincare,Crema facial,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-0950,Contorno de ojos edición 950,Samy,Skincare,Contorno de ojos,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-0951,Protector solar edición 951,Ésika,Skincare,Protector solar,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-0952,Jabón facial edición 952,Maybelline,Skincare,Jabón facial,,53000,Producto de prueba para paginación.,SI,NO
+CAT-0953,Desmaquillante edición 953,Dream On,Skincare,Desmaquillante,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-0954,Mascarillas edición 954,Atenea,Skincare,Mascarillas,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-0955,Primer facial edición 955,Ruby Rose,Primer y fijadores,Primer facial,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-0956,Fijadores edición 956,Montoc,Primer y fijadores,Fijadores,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-0957,Base edición 957,Trendy,Rostro,Base,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-0958,Polvos compactos y sueltos edición 958,Ani-K,Rostro,Polvos compactos y sueltos,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-0959,Correctores edición 959,Dolce Bella,Rostro,Correctores,,60000,Producto de prueba para paginación.,SI,NO
+CAT-0960,Rubor edición 960,,Rostro,Rubor,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-0961,Iluminadores edición 961,Vogue,Rostro,Iluminadores,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-0962,Contorno edición 962,Samy,Rostro,Contorno,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-0963,Hidratante de labios edición 963,Ésika,Labios,Hidratante de labios,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-0964,Lip oils y brillos edición 964,Maybelline,Labios,Lip oils y brillos,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-0965,Tinta de labios edición 965,Dream On,Labios,Tinta de labios,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-0966,Labiales edición 966,Atenea,Labios,Labiales,,67000,Producto de prueba para paginación.,SI,NO
+CAT-0967,Lápiz de labios edición 967,Ruby Rose,Labios,Lápiz de labios,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-0968,Sombras y pigmentos edición 968,Montoc,Ojos,Sombras y pigmentos,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-0969,Encrespador edición 969,Trendy,Ojos,Encrespador,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-0970,Lápiz de ojos edición 970,Ani-K,Ojos,Lápiz de ojos,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-0971,Delineador edición 971,Dolce Bella,Ojos,Delineador,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-0972,Pestañina edición 972,,Ojos,Pestañina,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-0973,Pestañas edición 973,Vogue,Ojos,Pestañas,,74000,Producto de prueba para paginación.,SI,NO
+CAT-0974,Cejas edición 974,Samy,Ojos,Cejas,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-0975,Borlas y blender edición 975,Ésika,Brochas,Borlas y blender,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-0976,Brochas y aplicadores edición 976,Maybelline,Brochas,Brochas y aplicadores,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-0977,Cuidado corporal edición 977,Dream On,Corporal,Cuidado corporal,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-0978,Mantequilla y crema edición 978,Atenea,Corporal,Mantequilla y crema,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-0979,Splash y perfumes edición 979,Ruby Rose,Corporal,Splash y perfumes,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-0980,Accesorios de cabello edición 980,Montoc,Capilar,Accesorios de cabello,,81000,Producto de prueba para paginación.,SI,NO
+CAT-0981,Cepillo capilar edición 981,Trendy,Capilar,Cepillo capilar,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-0982,Eléctricos edición 982,Ani-K,Capilar,Eléctricos,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-0983,Perfume capilar edición 983,Dolce Bella,Capilar,Perfume capilar,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-0984,Tónicos y aceites edición 984,,Capilar,Tónicos y aceites,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-0985,Shampoo edición 985,Vogue,Capilar,Shampoo,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-0986,Acondicionador y mascarilla edición 986,Samy,Capilar,Acondicionador y mascarilla,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-0987,Espejos y ventiladores edición 987,Ésika,Accesorios,Espejos y ventiladores,,18000,Producto de prueba para paginación.,SI,NO
+CAT-0988,Cosmetiqueras edición 988,Maybelline,Accesorios,Cosmetiqueras,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-0989,Bolsos edición 989,Dream On,Accesorios,Bolsos,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-0990,Tónicos edición 990,Atenea,Skincare,Tónicos,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-0991,Sueros edición 991,Ruby Rose,Skincare,Sueros,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-0992,Crema facial edición 992,Montoc,Skincare,Crema facial,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-0993,Contorno de ojos edición 993,Trendy,Skincare,Contorno de ojos,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-0994,Protector solar edición 994,Ani-K,Skincare,Protector solar,,25000,Producto de prueba para paginación.,SI,NO
+CAT-0995,Jabón facial edición 995,Dolce Bella,Skincare,Jabón facial,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-0996,Desmaquillante edición 996,,Skincare,Desmaquillante,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-0997,Mascarillas edición 997,Vogue,Skincare,Mascarillas,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-0998,Primer facial edición 998,Samy,Primer y fijadores,Primer facial,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-0999,Fijadores edición 999,Ésika,Primer y fijadores,Fijadores,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-1000,Base edición 1000,Maybelline,Rostro,Base,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-1001,Polvos compactos y sueltos edición 1001,Dream On,Rostro,Polvos compactos y sueltos,,,Producto de prueba para paginación.,SI,NO
+CAT-1002,Correctores edición 1002,Atenea,Rostro,Correctores,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-1003,Rubor edición 1003,Ruby Rose,Rostro,Rubor,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-1004,Iluminadores edición 1004,Montoc,Rostro,Iluminadores,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-1005,Contorno edición 1005,Trendy,Rostro,Contorno,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-1006,Hidratante de labios edición 1006,Ani-K,Labios,Hidratante de labios,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-1007,Lip oils y brillos edición 1007,Dolce Bella,Labios,Lip oils y brillos,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-1008,Tinta de labios edición 1008,,Labios,Tinta de labios,,39000,Producto de prueba para paginación.,SI,NO
+CAT-1009,Labiales edición 1009,Vogue,Labios,Labiales,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-1010,Lápiz de labios edición 1010,Samy,Labios,Lápiz de labios,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-1011,Sombras y pigmentos edición 1011,Ésika,Ojos,Sombras y pigmentos,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-1012,Encrespador edición 1012,Maybelline,Ojos,Encrespador,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-1013,Lápiz de ojos edición 1013,Dream On,Ojos,Lápiz de ojos,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-1014,Delineador edición 1014,Atenea,Ojos,Delineador,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-1015,Pestañina edición 1015,Ruby Rose,Ojos,Pestañina,,46000,Producto de prueba para paginación.,SI,NO
+CAT-1016,Pestañas edición 1016,Montoc,Ojos,Pestañas,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-1017,Cejas edición 1017,Trendy,Ojos,Cejas,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-1018,Borlas y blender edición 1018,Ani-K,Brochas,Borlas y blender,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-1019,Brochas y aplicadores edición 1019,Dolce Bella,Brochas,Brochas y aplicadores,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-1020,Cuidado corporal edición 1020,,Corporal,Cuidado corporal,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-1021,Mantequilla y crema edición 1021,Vogue,Corporal,Mantequilla y crema,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-1022,Splash y perfumes edición 1022,Samy,Corporal,Splash y perfumes,,53000,Producto de prueba para paginación.,SI,NO
+CAT-1023,Accesorios de cabello edición 1023,Ésika,Capilar,Accesorios de cabello,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-1024,Cepillo capilar edición 1024,Maybelline,Capilar,Cepillo capilar,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-1025,Eléctricos edición 1025,Dream On,Capilar,Eléctricos,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-1026,Perfume capilar edición 1026,Atenea,Capilar,Perfume capilar,100Ml,,Producto de prueba para paginación.,SI,NO
+CAT-1027,Tónicos y aceites edición 1027,Ruby Rose,Capilar,Tónicos y aceites,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-1028,Shampoo edición 1028,Montoc,Capilar,Shampoo,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-1029,Acondicionador y mascarilla edición 1029,Trendy,Capilar,Acondicionador y mascarilla,,60000,Producto de prueba para paginación.,SI,NO
+CAT-1030,Espejos y ventiladores edición 1030,Ani-K,Accesorios,Espejos y ventiladores,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-1031,Cosmetiqueras edición 1031,Dolce Bella,Accesorios,Cosmetiqueras,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-1032,Bolsos edición 1032,,Accesorios,Bolsos,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-1033,Tónicos edición 1033,Vogue,Skincare,Tónicos,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-1034,Sueros edición 1034,Samy,Skincare,Sueros,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-1035,Crema facial edición 1035,Ésika,Skincare,Crema facial,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-1036,Contorno de ojos edición 1036,Maybelline,Skincare,Contorno de ojos,,67000,Producto de prueba para paginación.,SI,NO
+CAT-1037,Protector solar edición 1037,Dream On,Skincare,Protector solar,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-1038,Jabón facial edición 1038,Atenea,Skincare,Jabón facial,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-1039,Desmaquillante edición 1039,Ruby Rose,Skincare,Desmaquillante,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-1040,Mascarillas edición 1040,Montoc,Skincare,Mascarillas,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-1041,Primer facial edición 1041,Trendy,Primer y fijadores,Primer facial,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-1042,Fijadores edición 1042,Ani-K,Primer y fijadores,Fijadores,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-1043,Base edición 1043,Dolce Bella,Rostro,Base,,74000,Producto de prueba para paginación.,SI,NO
+CAT-1044,Polvos compactos y sueltos edición 1044,,Rostro,Polvos compactos y sueltos,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-1045,Correctores edición 1045,Vogue,Rostro,Correctores,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-1046,Rubor edición 1046,Samy,Rostro,Rubor,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-1047,Iluminadores edición 1047,Ésika,Rostro,Iluminadores,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-1048,Contorno edición 1048,Maybelline,Rostro,Contorno,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-1049,Hidratante de labios edición 1049,Dream On,Labios,Hidratante de labios,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-1050,Lip oils y brillos edición 1050,Atenea,Labios,Lip oils y brillos,,81000,Producto de prueba para paginación.,SI,NO
+CAT-1051,Tinta de labios edición 1051,Ruby Rose,Labios,Tinta de labios,30 ml,,Producto de prueba para paginación.,SI,NO
+CAT-1052,Labiales edición 1052,Montoc,Labios,Labiales,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-1053,Lápiz de labios edición 1053,Trendy,Labios,Lápiz de labios,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-1054,Sombras y pigmentos edición 1054,Ani-K,Ojos,Sombras y pigmentos,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-1055,Encrespador edición 1055,Dolce Bella,Ojos,Encrespador,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-1056,Lápiz de ojos edición 1056,,Ojos,Lápiz de ojos,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-1057,Delineador edición 1057,Vogue,Ojos,Delineador,,18000,Producto de prueba para paginación.,SI,NO
+CAT-1058,Pestañina edición 1058,Samy,Ojos,Pestañina,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-1059,Pestañas edición 1059,Ésika,Ojos,Pestañas,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-1060,Cejas edición 1060,Maybelline,Ojos,Cejas,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-1061,Borlas y blender edición 1061,Dream On,Brochas,Borlas y blender,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-1062,Brochas y aplicadores edición 1062,Atenea,Brochas,Brochas y aplicadores,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-1063,Cuidado corporal edición 1063,Ruby Rose,Corporal,Cuidado corporal,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-1064,Mantequilla y crema edición 1064,Montoc,Corporal,Mantequilla y crema,,25000,Producto de prueba para paginación.,SI,NO
+CAT-1065,Splash y perfumes edición 1065,Trendy,Corporal,Splash y perfumes,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-1066,Accesorios de cabello edición 1066,Ani-K,Capilar,Accesorios de cabello,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-1067,Cepillo capilar edición 1067,Dolce Bella,Capilar,Cepillo capilar,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-1068,Eléctricos edición 1068,,Capilar,Eléctricos,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-1069,Perfume capilar edición 1069,Vogue,Capilar,Perfume capilar,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-1070,Tónicos y aceites edición 1070,Samy,Capilar,Tónicos y aceites,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-1071,Shampoo edición 1071,Ésika,Capilar,Shampoo,,32000,Producto de prueba para paginación.,SI,NO
+CAT-1072,Acondicionador y mascarilla edición 1072,Maybelline,Capilar,Acondicionador y mascarilla,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-1073,Espejos y ventiladores edición 1073,Dream On,Accesorios,Espejos y ventiladores,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-1074,Cosmetiqueras edición 1074,Atenea,Accesorios,Cosmetiqueras,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-1075,Bolsos edición 1075,Ruby Rose,Accesorios,Bolsos,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-1076,Tónicos edición 1076,Montoc,Skincare,Tónicos,50 gr,,Producto de prueba para paginación.,SI,NO
+CAT-1077,Sueros edición 1077,Trendy,Skincare,Sueros,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-1078,Crema facial edición 1078,Ani-K,Skincare,Crema facial,,39000,Producto de prueba para paginación.,SI,NO
+CAT-1079,Contorno de ojos edición 1079,Dolce Bella,Skincare,Contorno de ojos,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-1080,Protector solar edición 1080,,Skincare,Protector solar,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-1081,Jabón facial edición 1081,Vogue,Skincare,Jabón facial,3.5 g,42000,Producto de prueba para paginación.,SI,NO
+CAT-1082,Desmaquillante edición 1082,Samy,Skincare,Desmaquillante,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-1083,Mascarillas edición 1083,Ésika,Skincare,Mascarillas,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-1084,Primer facial edición 1084,Maybelline,Primer y fijadores,Primer facial,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-1085,Fijadores edición 1085,Dream On,Primer y fijadores,Fijadores,,46000,Producto de prueba para paginación.,SI,NO
+CAT-1086,Base edición 1086,Atenea,Rostro,Base,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-1087,Polvos compactos y sueltos edición 1087,Ruby Rose,Rostro,Polvos compactos y sueltos,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-1088,Correctores edición 1088,Montoc,Rostro,Correctores,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-1089,Rubor edición 1089,Trendy,Rostro,Rubor,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-1090,Iluminadores edición 1090,Ani-K,Rostro,Iluminadores,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-1091,Contorno edición 1091,Dolce Bella,Rostro,Contorno,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-1092,Hidratante de labios edición 1092,,Labios,Hidratante de labios,,53000,Producto de prueba para paginación.,SI,NO
+CAT-1093,Lip oils y brillos edición 1093,Vogue,Labios,Lip oils y brillos,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-1094,Tinta de labios edición 1094,Samy,Labios,Tinta de labios,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-1095,Labiales edición 1095,Ésika,Labios,Labiales,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-1096,Lápiz de labios edición 1096,Maybelline,Labios,Lápiz de labios,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-1097,Sombras y pigmentos edición 1097,Dream On,Ojos,Sombras y pigmentos,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-1098,Encrespador edición 1098,Atenea,Ojos,Encrespador,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-1099,Lápiz de ojos edición 1099,Ruby Rose,Ojos,Lápiz de ojos,,60000,Producto de prueba para paginación.,SI,NO
+CAT-1100,Delineador edición 1100,Montoc,Ojos,Delineador,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-1101,Pestañina edición 1101,Trendy,Ojos,Pestañina,260 Ml,,Producto de prueba para paginación.,SI,NO
+CAT-1102,Pestañas edición 1102,Ani-K,Ojos,Pestañas,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-1103,Cejas edición 1103,Dolce Bella,Ojos,Cejas,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-1104,Borlas y blender edición 1104,,Brochas,Borlas y blender,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-1105,Brochas y aplicadores edición 1105,Vogue,Brochas,Brochas y aplicadores,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-1106,Cuidado corporal edición 1106,Samy,Corporal,Cuidado corporal,,67000,Producto de prueba para paginación.,SI,NO
+CAT-1107,Mantequilla y crema edición 1107,Ésika,Corporal,Mantequilla y crema,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-1108,Splash y perfumes edición 1108,Maybelline,Corporal,Splash y perfumes,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-1109,Accesorios de cabello edición 1109,Dream On,Capilar,Accesorios de cabello,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-1110,Cepillo capilar edición 1110,Atenea,Capilar,Cepillo capilar,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-1111,Eléctricos edición 1111,Ruby Rose,Capilar,Eléctricos,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-1112,Perfume capilar edición 1112,Montoc,Capilar,Perfume capilar,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-1113,Tónicos y aceites edición 1113,Trendy,Capilar,Tónicos y aceites,,74000,Producto de prueba para paginación.,SI,NO
+CAT-1114,Shampoo edición 1114,Ani-K,Capilar,Shampoo,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-1115,Acondicionador y mascarilla edición 1115,Dolce Bella,Capilar,Acondicionador y mascarilla,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-1116,Espejos y ventiladores edición 1116,,Accesorios,Espejos y ventiladores,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-1117,Cosmetiqueras edición 1117,Vogue,Accesorios,Cosmetiqueras,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-1118,Bolsos edición 1118,Samy,Accesorios,Bolsos,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-1119,Tónicos edición 1119,Ésika,Skincare,Tónicos,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-1120,Sueros edición 1120,Maybelline,Skincare,Sueros,,81000,Producto de prueba para paginación.,SI,NO
+CAT-1121,Crema facial edición 1121,Dream On,Skincare,Crema facial,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-1122,Contorno de ojos edición 1122,Atenea,Skincare,Contorno de ojos,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-1123,Protector solar edición 1123,Ruby Rose,Skincare,Protector solar,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-1124,Jabón facial edición 1124,Montoc,Skincare,Jabón facial,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-1125,Desmaquillante edición 1125,Trendy,Skincare,Desmaquillante,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-1126,Mascarillas edición 1126,Ani-K,Skincare,Mascarillas,15 ml,,Producto de prueba para paginación.,SI,NO
+CAT-1127,Primer facial edición 1127,Dolce Bella,Primer y fijadores,Primer facial,,18000,Producto de prueba para paginación.,SI,NO
+CAT-1128,Fijadores edición 1128,,Primer y fijadores,Fijadores,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-1129,Base edición 1129,Vogue,Rostro,Base,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-1130,Polvos compactos y sueltos edición 1130,Samy,Rostro,Polvos compactos y sueltos,3.5 g,21000,Producto de prueba para paginación.,SI,NO
+CAT-1131,Correctores edición 1131,Ésika,Rostro,Correctores,100Ml,22000,Producto de prueba para paginación.,SI,NO
+CAT-1132,Rubor edición 1132,Maybelline,Rostro,Rubor,50 gr,23000,Producto de prueba para paginación.,SI,NO
+CAT-1133,Iluminadores edición 1133,Dream On,Rostro,Iluminadores,15 ml,24000,Producto de prueba para paginación.,SI,NO
+CAT-1134,Contorno edición 1134,Atenea,Rostro,Contorno,,25000,Producto de prueba para paginación.,SI,NO
+CAT-1135,Hidratante de labios edición 1135,Ruby Rose,Labios,Hidratante de labios,30 ml,26000,Producto de prueba para paginación.,SI,NO
+CAT-1136,Lip oils y brillos edición 1136,Montoc,Labios,Lip oils y brillos,260 Ml,27000,Producto de prueba para paginación.,SI,NO
+CAT-1137,Tinta de labios edición 1137,Trendy,Labios,Tinta de labios,3.5 g,28000,Producto de prueba para paginación.,SI,NO
+CAT-1138,Labiales edición 1138,Ani-K,Labios,Labiales,100Ml,29000,Producto de prueba para paginación.,SI,NO
+CAT-1139,Lápiz de labios edición 1139,Dolce Bella,Labios,Lápiz de labios,50 gr,30000,Producto de prueba para paginación.,SI,NO
+CAT-1140,Sombras y pigmentos edición 1140,,Ojos,Sombras y pigmentos,15 ml,31000,Producto de prueba para paginación.,SI,NO
+CAT-1141,Encrespador edición 1141,Vogue,Ojos,Encrespador,,32000,Producto de prueba para paginación.,SI,NO
+CAT-1142,Lápiz de ojos edición 1142,Samy,Ojos,Lápiz de ojos,30 ml,33000,Producto de prueba para paginación.,SI,NO
+CAT-1143,Delineador edición 1143,Ésika,Ojos,Delineador,260 Ml,34000,Producto de prueba para paginación.,SI,NO
+CAT-1144,Pestañina edición 1144,Maybelline,Ojos,Pestañina,3.5 g,35000,Producto de prueba para paginación.,SI,NO
+CAT-1145,Pestañas edición 1145,Dream On,Ojos,Pestañas,100Ml,36000,Producto de prueba para paginación.,SI,NO
+CAT-1146,Cejas edición 1146,Atenea,Ojos,Cejas,50 gr,37000,Producto de prueba para paginación.,SI,NO
+CAT-1147,Borlas y blender edición 1147,Ruby Rose,Brochas,Borlas y blender,15 ml,38000,Producto de prueba para paginación.,SI,NO
+CAT-1148,Brochas y aplicadores edición 1148,Montoc,Brochas,Brochas y aplicadores,,39000,Producto de prueba para paginación.,SI,NO
+CAT-1149,Cuidado corporal edición 1149,Trendy,Corporal,Cuidado corporal,30 ml,40000,Producto de prueba para paginación.,SI,NO
+CAT-1150,Mantequilla y crema edición 1150,Ani-K,Corporal,Mantequilla y crema,260 Ml,41000,Producto de prueba para paginación.,SI,NO
+CAT-1151,Splash y perfumes edición 1151,Dolce Bella,Corporal,Splash y perfumes,3.5 g,,Producto de prueba para paginación.,SI,NO
+CAT-1152,Accesorios de cabello edición 1152,,Capilar,Accesorios de cabello,100Ml,43000,Producto de prueba para paginación.,SI,NO
+CAT-1153,Cepillo capilar edición 1153,Vogue,Capilar,Cepillo capilar,50 gr,44000,Producto de prueba para paginación.,SI,NO
+CAT-1154,Eléctricos edición 1154,Samy,Capilar,Eléctricos,15 ml,45000,Producto de prueba para paginación.,SI,NO
+CAT-1155,Perfume capilar edición 1155,Ésika,Capilar,Perfume capilar,,46000,Producto de prueba para paginación.,SI,NO
+CAT-1156,Tónicos y aceites edición 1156,Maybelline,Capilar,Tónicos y aceites,30 ml,47000,Producto de prueba para paginación.,SI,NO
+CAT-1157,Shampoo edición 1157,Dream On,Capilar,Shampoo,260 Ml,48000,Producto de prueba para paginación.,SI,NO
+CAT-1158,Acondicionador y mascarilla edición 1158,Atenea,Capilar,Acondicionador y mascarilla,3.5 g,49000,Producto de prueba para paginación.,SI,NO
+CAT-1159,Espejos y ventiladores edición 1159,Ruby Rose,Accesorios,Espejos y ventiladores,100Ml,50000,Producto de prueba para paginación.,SI,NO
+CAT-1160,Cosmetiqueras edición 1160,Montoc,Accesorios,Cosmetiqueras,50 gr,51000,Producto de prueba para paginación.,SI,NO
+CAT-1161,Bolsos edición 1161,Trendy,Accesorios,Bolsos,15 ml,52000,Producto de prueba para paginación.,SI,NO
+CAT-1162,Tónicos edición 1162,Ani-K,Skincare,Tónicos,,53000,Producto de prueba para paginación.,SI,NO
+CAT-1163,Sueros edición 1163,Dolce Bella,Skincare,Sueros,30 ml,54000,Producto de prueba para paginación.,SI,NO
+CAT-1164,Crema facial edición 1164,,Skincare,Crema facial,260 Ml,55000,Producto de prueba para paginación.,SI,NO
+CAT-1165,Contorno de ojos edición 1165,Vogue,Skincare,Contorno de ojos,3.5 g,56000,Producto de prueba para paginación.,SI,NO
+CAT-1166,Protector solar edición 1166,Samy,Skincare,Protector solar,100Ml,57000,Producto de prueba para paginación.,SI,NO
+CAT-1167,Jabón facial edición 1167,Ésika,Skincare,Jabón facial,50 gr,58000,Producto de prueba para paginación.,SI,NO
+CAT-1168,Desmaquillante edición 1168,Maybelline,Skincare,Desmaquillante,15 ml,59000,Producto de prueba para paginación.,SI,NO
+CAT-1169,Mascarillas edición 1169,Dream On,Skincare,Mascarillas,,60000,Producto de prueba para paginación.,SI,NO
+CAT-1170,Primer facial edición 1170,Atenea,Primer y fijadores,Primer facial,30 ml,61000,Producto de prueba para paginación.,SI,NO
+CAT-1171,Fijadores edición 1171,Ruby Rose,Primer y fijadores,Fijadores,260 Ml,62000,Producto de prueba para paginación.,SI,NO
+CAT-1172,Base edición 1172,Montoc,Rostro,Base,3.5 g,63000,Producto de prueba para paginación.,SI,NO
+CAT-1173,Polvos compactos y sueltos edición 1173,Trendy,Rostro,Polvos compactos y sueltos,100Ml,64000,Producto de prueba para paginación.,SI,NO
+CAT-1174,Correctores edición 1174,Ani-K,Rostro,Correctores,50 gr,65000,Producto de prueba para paginación.,SI,NO
+CAT-1175,Rubor edición 1175,Dolce Bella,Rostro,Rubor,15 ml,66000,Producto de prueba para paginación.,SI,NO
+CAT-1176,Iluminadores edición 1176,,Rostro,Iluminadores,,,Producto de prueba para paginación.,SI,NO
+CAT-1177,Contorno edición 1177,Vogue,Rostro,Contorno,30 ml,68000,Producto de prueba para paginación.,SI,NO
+CAT-1178,Hidratante de labios edición 1178,Samy,Labios,Hidratante de labios,260 Ml,69000,Producto de prueba para paginación.,SI,NO
+CAT-1179,Lip oils y brillos edición 1179,Ésika,Labios,Lip oils y brillos,3.5 g,70000,Producto de prueba para paginación.,SI,NO
+CAT-1180,Tinta de labios edición 1180,Maybelline,Labios,Tinta de labios,100Ml,71000,Producto de prueba para paginación.,SI,NO
+CAT-1181,Labiales edición 1181,Dream On,Labios,Labiales,50 gr,72000,Producto de prueba para paginación.,SI,NO
+CAT-1182,Lápiz de labios edición 1182,Atenea,Labios,Lápiz de labios,15 ml,73000,Producto de prueba para paginación.,SI,NO
+CAT-1183,Sombras y pigmentos edición 1183,Ruby Rose,Ojos,Sombras y pigmentos,,74000,Producto de prueba para paginación.,SI,NO
+CAT-1184,Encrespador edición 1184,Montoc,Ojos,Encrespador,30 ml,75000,Producto de prueba para paginación.,SI,NO
+CAT-1185,Lápiz de ojos edición 1185,Trendy,Ojos,Lápiz de ojos,260 Ml,76000,Producto de prueba para paginación.,SI,NO
+CAT-1186,Delineador edición 1186,Ani-K,Ojos,Delineador,3.5 g,77000,Producto de prueba para paginación.,SI,NO
+CAT-1187,Pestañina edición 1187,Dolce Bella,Ojos,Pestañina,100Ml,78000,Producto de prueba para paginación.,SI,NO
+CAT-1188,Pestañas edición 1188,,Ojos,Pestañas,50 gr,79000,Producto de prueba para paginación.,SI,NO
+CAT-1189,Cejas edición 1189,Vogue,Ojos,Cejas,15 ml,80000,Producto de prueba para paginación.,SI,NO
+CAT-1190,Borlas y blender edición 1190,Samy,Brochas,Borlas y blender,,81000,Producto de prueba para paginación.,SI,NO
+CAT-1191,Brochas y aplicadores edición 1191,Ésika,Brochas,Brochas y aplicadores,30 ml,12000,Producto de prueba para paginación.,SI,NO
+CAT-1192,Cuidado corporal edición 1192,Maybelline,Corporal,Cuidado corporal,260 Ml,13000,Producto de prueba para paginación.,SI,NO
+CAT-1193,Mantequilla y crema edición 1193,Dream On,Corporal,Mantequilla y crema,3.5 g,14000,Producto de prueba para paginación.,SI,NO
+CAT-1194,Splash y perfumes edición 1194,Atenea,Corporal,Splash y perfumes,100Ml,15000,Producto de prueba para paginación.,SI,NO
+CAT-1195,Accesorios de cabello edición 1195,Ruby Rose,Capilar,Accesorios de cabello,50 gr,16000,Producto de prueba para paginación.,SI,NO
+CAT-1196,Cepillo capilar edición 1196,Montoc,Capilar,Cepillo capilar,15 ml,17000,Producto de prueba para paginación.,SI,NO
+CAT-1197,Eléctricos edición 1197,Trendy,Capilar,Eléctricos,,18000,Producto de prueba para paginación.,SI,NO
+CAT-1198,Perfume capilar edición 1198,Ani-K,Capilar,Perfume capilar,30 ml,19000,Producto de prueba para paginación.,SI,NO
+CAT-1199,Tónicos y aceites edición 1199,Dolce Bella,Capilar,Tónicos y aceites,260 Ml,20000,Producto de prueba para paginación.,SI,NO
+CAT-1200,Shampoo edición 1200,,Capilar,Shampoo,3.5 g,21000,Producto de prueba para paginación.,SI,NO

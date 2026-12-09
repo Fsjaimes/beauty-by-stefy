@@ -1,0 +1,11 @@
+# Variables locales para Cloudflare Pages Functions (copiar a .dev.vars; nunca subir .dev.vars a Git)
+# URL del CSV publicado de "productos" (para probar /p/:codigo con wrangler pages dev)
+VITE_CSV_PRODUCTOS=https://docs.google.com/spreadsheets/d/e/TU-ID/pub?gid=0&single=true&output=csv
+# Nombre de la cuenta (cloud name) en Cloudinary
+VITE_CLOUDINARY_CLOUD=tu-cloud-name
+# API Key de Cloudinary (Settings -> API Keys)
+CLOUDINARY_API_KEY=tu-api-key
+# API Secret de Cloudinary (nunca exponer en variables VITE_*)
+CLOUDINARY_API_SECRET=tu-api-secret
+# Clave simple para autorizar subidas en /subir
+CLAVE_SUBIDA=cambia-esta-clave
