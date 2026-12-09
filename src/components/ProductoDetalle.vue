@@ -19,13 +19,18 @@ const emit = defineEmits([
   'cerrar',
   'update:tonoSeleccionado',
   'filtrar-categoria',
+  'agregar',
 ])
 
 const dialogRef = ref(null)
 const botonCerrarRef = ref(null)
+const selectorTonosRef = ref(null)
+const errorTono = ref('')
+const avisoAgregado = ref('')
 
 let elementoOrigen = null
 let codigoAbiertoPrevio = null
+let temporizadorAgregado = null
 
 const codigoImagenActiva = computed(() => {
   if (!props.producto) return ''
@@ -57,6 +62,50 @@ const precioFormateado = computed(() =>
 const tienePrecio = computed(() =>
   Boolean(props.producto && typeof props.producto.precio === 'number'),
 )
+
+const tieneTonosDisponibles = computed(
+  () =>
+    Array.isArray(props.producto?.tonos) &&
+    props.producto.tonos.some((t) => t.disponible),
+)
+
+const todosTonosAgotados = computed(
+  () =>
+    Array.isArray(props.producto?.tonos) &&
+    props.producto.tonos.length > 0 &&
+    !tieneTonosDisponibles.value,
+)
+
+function limpiarAvisoAgregado() {
+  if (temporizadorAgregado !== null) {
+    clearTimeout(temporizadorAgregado)
+    temporizadorAgregado = null
+  }
+  avisoAgregado.value = ''
+}
+
+function manejarAgregarPedido() {
+  if (!props.producto || todosTonosAgotados.value) return
+
+  if (tieneTonosDisponibles.value && !props.tonoSeleccionado) {
+    errorTono.value = 'Elige un tono para agregar este producto a tu pedido.'
+    selectorTonosRef.value?.enfocar()
+    return
+  }
+
+  errorTono.value = ''
+  emit('agregar', {
+    codigo: props.producto.codigo,
+    tono: props.tonoSeleccionado?.tono ?? '',
+  })
+
+  limpiarAvisoAgregado()
+  avisoAgregado.value = 'Agregado a tu pedido'
+  temporizadorAgregado = setTimeout(() => {
+    avisoAgregado.value = ''
+    temporizadorAgregado = null
+  }, 2500)
+}
 
 const SELECTOR_ENFOCABLES =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -120,14 +169,22 @@ watch(
     if (typeof document === 'undefined') return
 
     if (nuevoProducto && !anteriorProducto) {
+      errorTono.value = ''
+      limpiarAvisoAgregado()
       elementoOrigen = document.activeElement
       codigoAbiertoPrevio = nuevoProducto.codigo
       document.body.style.overflow = 'hidden'
       await nextTick()
       botonCerrarRef.value?.focus()
     } else if (nuevoProducto && anteriorProducto) {
+      if (nuevoProducto.codigo !== anteriorProducto.codigo) {
+        errorTono.value = ''
+        limpiarAvisoAgregado()
+      }
       codigoAbiertoPrevio = nuevoProducto.codigo
     } else if (!nuevoProducto && anteriorProducto) {
+      errorTono.value = ''
+      limpiarAvisoAgregado()
       document.body.style.overflow = ''
       const codigoARestaurar = codigoAbiertoPrevio ?? anteriorProducto.codigo
       codigoAbiertoPrevio = null
@@ -139,7 +196,17 @@ watch(
   { immediate: true },
 )
 
+watch(
+  () => props.tonoSeleccionado,
+  (nuevoTono) => {
+    if (nuevoTono) {
+      errorTono.value = ''
+    }
+  },
+)
+
 onBeforeUnmount(() => {
+  limpiarAvisoAgregado()
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -161,36 +228,48 @@ onBeforeUnmount(() => {
         aria-modal="true"
         aria-labelledby="titulo-detalle-producto"
         data-testid="producto-detalle"
-        class="relative flex h-dvh w-full flex-col overflow-y-auto bg-superficie text-ciruela shadow-xl md:grid md:h-auto md:max-h-[90dvh] md:max-w-3xl md:grid-cols-2 md:overflow-hidden md:rounded-tarjeta"
+        class="relative flex h-dvh w-full flex-col overflow-y-auto bg-superficie text-ciruela shadow-suave md:grid md:h-auto md:max-h-[90dvh] md:max-w-3xl md:grid-cols-2 md:overflow-hidden md:rounded-[28px]"
       >
         <button
           ref="botonCerrarRef"
           type="button"
           aria-label="Cerrar detalle"
           data-testid="boton-cerrar-detalle"
-          class="absolute top-3 right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip border border-malva/40 bg-superficie/95 text-2xl leading-none font-bold text-ciruela shadow-xs transition-colors hover:bg-lila/60"
+          class="absolute top-3 right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip border-0 bg-lila text-ciruela transition-colors hover:bg-lila-oscuro"
           @click="emit('cerrar')"
         >
-          ×
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
 
         <!-- Imagen grande sobre superficie blanca -->
-        <div class="relative shrink-0 bg-superficie md:flex md:items-center md:justify-center md:border-r md:border-malva/25">
-          <div class="relative aspect-square w-full overflow-hidden bg-superficie">
+        <div class="relative shrink-0 bg-superficie md:flex md:items-center md:justify-center md:border-r-[1.5px] md:border-dashed md:border-lila">
+          <div class="relative flex aspect-square max-h-[250px] w-full items-center justify-center overflow-hidden bg-superficie md:max-h-none">
             <img
               :src="srcImagen"
               :srcset="srcsetImagen"
               sizes="(max-width: 767px) 100vw, 384px"
               width="800"
               height="800"
+              fetchpriority="high"
               :alt="altImagen"
               :data-codigo-imagen="codigoImagenActiva"
               data-testid="imagen-detalle"
-              class="h-full w-full object-cover"
+              class="h-full w-full object-contain"
             />
             <span
               v-if="producto.destacado"
-              class="absolute top-3 left-3 rounded-chip bg-ciruela px-3 py-1 text-xs font-semibold text-superficie shadow-xs"
+              class="absolute top-3 left-3 rounded-chip bg-ciruela px-3 py-1 text-xs font-extrabold text-superficie shadow-suave"
             >
               Destacado
             </span>
@@ -198,17 +277,17 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Información del producto -->
-        <div class="flex flex-1 flex-col md:overflow-y-auto">
-          <div class="p-5 pb-6 sm:p-6 md:pb-4 md:pr-14">
+        <div class="flex flex-1 flex-col border-t-[1.5px] border-dashed border-lila md:overflow-y-auto md:border-t-0">
+          <div class="p-5 pb-8 sm:p-6 md:pb-4 md:pr-14">
             <nav
               v-if="producto.categoria"
               aria-label="Categoría del producto"
               data-testid="migas-detalle"
-              class="mb-2 flex flex-wrap items-center gap-1.5 pr-10 text-xs font-medium text-malva md:pr-0"
+              class="mb-1 flex flex-wrap items-center gap-1.5 pr-10 text-xs font-extrabold tracking-[0.06em] text-malva uppercase md:pr-0"
             >
               <button
                 type="button"
-                class="cursor-pointer underline decoration-malva/60 underline-offset-2 hover:text-ciruela"
+                class="-my-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center underline decoration-malva/60 underline-offset-2 hover:text-ciruela"
                 @click="
                   emit('filtrar-categoria', {
                     categoria: producto.categoriaNorm,
@@ -219,10 +298,10 @@ onBeforeUnmount(() => {
                 {{ producto.categoria }}
               </button>
               <template v-if="producto.subcategoria">
-                <span aria-hidden="true">›</span>
+                <span aria-hidden="true">·</span>
                 <button
                   type="button"
-                  class="cursor-pointer underline decoration-malva/60 underline-offset-2 hover:text-ciruela"
+                  class="-my-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center underline decoration-malva/60 underline-offset-2 hover:text-ciruela"
                   @click="
                     emit('filtrar-categoria', {
                       categoria: producto.categoriaNorm,
@@ -237,14 +316,14 @@ onBeforeUnmount(() => {
 
             <p
               v-if="producto.marca"
-              class="text-sm font-medium text-malva"
+              class="text-xs font-extrabold tracking-[0.08em] text-malva uppercase"
             >
               {{ producto.marca }}
             </p>
 
             <h2
               id="titulo-detalle-producto"
-              class="mt-0.5 font-titulo text-2xl font-bold leading-tight text-ciruela"
+              class="mt-1 font-titulo text-[21px] leading-tight font-semibold text-ciruela sm:text-[26px]"
             >
               {{ producto.nombre }}
             </h2>
@@ -252,15 +331,15 @@ onBeforeUnmount(() => {
             <p
               v-if="producto.presentacion"
               data-testid="presentacion-detalle"
-              class="mt-2 inline-flex w-fit rounded-chip bg-lila/50 px-2.5 py-0.5 text-xs font-semibold text-ciruela"
+              class="mt-2 inline-flex w-fit rounded-chip bg-lila px-3 py-0.5 text-xs font-extrabold text-ciruela"
             >
               {{ producto.presentacion }}
             </p>
 
             <p
               data-testid="precio-detalle"
-              class="mt-3 text-ciruela"
-              :class="tienePrecio ? 'text-2xl font-bold' : 'text-lg font-semibold'"
+              class="mt-2.5 text-ciruela"
+              :class="tienePrecio ? 'text-[20px] font-extrabold sm:text-[22px]' : 'text-lg font-bold'"
             >
               {{ precioFormateado }}
             </p>
@@ -268,24 +347,62 @@ onBeforeUnmount(() => {
             <p
               v-if="producto.descripcion"
               data-testid="descripcion-detalle"
-              class="mt-4 text-sm leading-relaxed text-ciruela"
+              class="mt-3 text-[15px] leading-relaxed text-ciruela sm:text-base"
             >
               {{ producto.descripcion }}
             </p>
 
             <SelectorTonos
+              ref="selectorTonosRef"
               :tonos="producto.tonos"
               :model-value="tonoSeleccionado"
+              :error-mensaje="errorTono"
               @update:model-value="emit('update:tonoSeleccionado', $event)"
             />
           </div>
 
           <!-- Pie fijo en móvil (alcanzable con el pulgar) y flujo normal en escritorio -->
           <div
-            v-if="$slots.accion"
             data-testid="pie-accion-detalle"
-            class="sticky bottom-0 z-10 mt-auto border-t border-malva/25 bg-superficie/95 px-5 py-3 backdrop-blur-sm md:static md:border-t-0 md:bg-transparent md:px-6 md:pt-2 md:pb-6 md:backdrop-blur-none"
+            class="sticky bottom-0 z-10 mt-auto flex flex-col gap-2 border-t border-lila bg-superficie/95 px-5 py-3 backdrop-blur-sm md:static md:border-t-0 md:bg-transparent md:px-6 md:pt-2 md:pb-6 md:backdrop-blur-none"
           >
+            <div role="status" aria-live="polite" class="min-h-0">
+              <p
+                v-if="avisoAgregado"
+                data-testid="aviso-agregado-detalle"
+                class="flex items-center justify-center gap-2 rounded-chip bg-superficie px-4 py-2 text-sm font-extrabold text-ciruela shadow-suave"
+              >
+                <span
+                  aria-hidden="true"
+                  class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-chip bg-ciruela text-superficie"
+                >
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                </span>
+                <span>{{ avisoAgregado }}</span>
+              </p>
+            </div>
+
+            <button
+              type="button"
+              :disabled="todosTonosAgotados"
+              data-testid="boton-agregar-pedido"
+              class="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-chip bg-ciruela px-5 py-3 text-base font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro disabled:cursor-not-allowed disabled:bg-agotado-fondo disabled:text-agotado disabled:shadow-none"
+              @click="manejarAgregarPedido"
+            >
+              {{ todosTonosAgotados ? 'Tonos agotados' : 'Agregar a mi pedido' }}
+            </button>
+
             <slot name="accion" />
           </div>
         </div>

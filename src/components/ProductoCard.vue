@@ -12,11 +12,15 @@ const props = defineProps({
     type: Number,
     default: 99,
   },
+  enPedido: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const emit = defineEmits(['abrir'])
+const emit = defineEmits(['abrir', 'agregar'])
 
-const MAX_TONOS_VISIBLES = 5
+const MAX_TONOS_VISIBLES = 3
 
 const srcImagen = computed(() => imgUrl(props.producto.codigo, 400))
 const srcsetImagen = computed(() => imgSrcset(props.producto.codigo))
@@ -45,92 +49,139 @@ const tonosRestantes = computed(() =>
 function abrirProducto() {
   emit('abrir', props.producto.codigo)
 }
+
+function agregarRapido() {
+  emit('agregar', props.producto.codigo)
+}
 </script>
 
 <template>
-  <button
-    type="button"
-    data-testid="producto-card"
-    :data-codigo="producto.codigo"
-    :aria-label="etiquetaAccesible"
-    class="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-tarjeta border border-malva/40 bg-superficie text-left transition-shadow hover:border-malva hover:shadow-md"
-    @click="abrirProducto"
+  <article
+    class="group relative flex h-full w-full flex-col overflow-hidden rounded-tarjeta border-[1.5px] border-malva bg-superficie transition-shadow hover:shadow-suave"
   >
-    <span class="relative block aspect-square w-full overflow-hidden bg-superficie">
-      <img
-        :src="srcImagen"
-        :srcset="srcsetImagen"
-        sizes="(max-width: 767px) calc(50vw - 1.5rem), (max-width: 1023px) calc(33.333vw - 2rem), 280px"
-        :loading="esPrioritaria ? 'eager' : 'lazy'"
-        :fetchpriority="esPrimera ? 'high' : undefined"
-        decoding="async"
-        width="400"
-        height="400"
-        :alt="producto.nombre"
-        class="h-full w-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-[1.02]"
-      />
-      <span
-        v-if="producto.destacado"
-        class="absolute top-2 left-2 rounded-chip bg-ciruela px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-superficie shadow-xs"
-      >
-        Destacado
-      </span>
-    </span>
-
-    <span class="flex flex-1 flex-col gap-1 p-3 sm:p-3.5">
-      <span
-        v-if="producto.marca"
-        class="block truncate text-xs font-medium text-malva"
-      >
-        {{ producto.marca }}
-      </span>
-
-      <span class="block line-clamp-2 text-sm font-semibold leading-snug text-ciruela sm:text-[15px]">
-        {{ producto.nombre }}
-      </span>
-
-      <span
-        v-if="producto.presentacion"
-        class="block text-xs text-malva"
-      >
-        {{ producto.presentacion }}
-      </span>
-
-      <span
-        v-if="tonos.length > 0"
-        aria-hidden="true"
-        class="mt-1 flex flex-wrap items-center gap-1.5"
-      >
-        <span
-          v-for="(item, idx) in tonosVisibles"
-          :key="`${item.tono}-${idx}`"
-          :title="item.disponible ? item.tono : `${item.tono} (agotado)`"
-          class="inline-block h-3.5 w-3.5 rounded-chip border"
-          :class="
-            item.disponible && item.colorHex
-              ? 'border-malva/50'
-              : 'border-agotado-borde bg-agotado-fondo'
-          "
-          :style="
-            item.disponible && item.colorHex
-              ? { backgroundColor: item.colorHex }
-              : undefined
-          "
+    <button
+      type="button"
+      data-testid="producto-card"
+      :data-codigo="producto.codigo"
+      :aria-label="etiquetaAccesible"
+      class="flex h-full w-full flex-1 cursor-pointer flex-col text-left"
+      @click="abrirProducto"
+    >
+      <span class="relative block aspect-square w-full overflow-hidden bg-superficie">
+        <img
+          :src="srcImagen"
+          :srcset="srcsetImagen"
+          sizes="(max-width: 767px) calc(50vw - 1.5rem), (max-width: 1023px) calc(33.333vw - 2rem), 280px"
+          :loading="esPrioritaria ? 'eager' : 'lazy'"
+          :fetchpriority="esPrimera ? 'high' : undefined"
+          decoding="async"
+          width="400"
+          height="400"
+          :alt="producto.nombre"
+          class="h-full w-full object-contain"
         />
         <span
-          v-if="tonosRestantes > 0"
-          class="text-[11px] font-semibold text-malva"
+          v-if="producto.destacado"
+          class="absolute top-2 left-2 rounded-chip bg-ciruela px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-superficie shadow-suave"
         >
-          +{{ tonosRestantes }}
+          Destacado
+        </span>
+        <span
+          v-if="enPedido"
+          data-testid="insignia-en-pedido"
+          class="absolute bottom-2 left-2 rounded-chip border border-malva/50 bg-crema px-2.5 py-1 text-[11px] font-extrabold text-ciruela shadow-suave"
+        >
+          En tu pedido
         </span>
       </span>
 
-      <span
-        class="mt-auto block pt-2 text-ciruela"
-        :class="tienePrecio ? 'text-base font-bold' : 'text-sm font-semibold'"
-      >
-        {{ precioFormateado }}
+      <span class="flex flex-1 flex-col gap-1.5 border-t-[1.5px] border-dashed border-lila px-3 pt-2.5 pb-3 sm:px-3.5 sm:pt-3 sm:pb-3.5">
+        <!-- Paleta de hasta 3 puntos de color + "+N tonos" o presentación si no tiene tonos -->
+        <span
+          v-if="tonos.length > 0"
+          aria-hidden="true"
+          class="flex flex-wrap items-center gap-1.5"
+        >
+          <span
+            v-for="(item, idx) in tonosVisibles"
+            :key="`${item.tono}-${idx}`"
+            :title="item.disponible ? item.tono : `${item.tono} (agotado)`"
+            class="inline-block h-3.5 w-3.5 rounded-chip border-[1.5px] border-superficie ring-1"
+            :class="
+              item.disponible && item.colorHex
+                ? 'ring-malva'
+                : 'bg-agotado-fondo ring-agotado-borde'
+            "
+            :style="
+              item.disponible && item.colorHex
+                ? { backgroundColor: item.colorHex }
+                : undefined
+            "
+          />
+          <span
+            v-if="tonosRestantes > 0"
+            class="ml-0.5 text-xs font-extrabold text-ciruela"
+          >
+            +{{ tonosRestantes }} {{ tonosRestantes === 1 ? 'tono' : 'tonos' }}
+          </span>
+        </span>
+
+        <span
+          v-else-if="producto.presentacion"
+          class="block text-xs font-extrabold text-ciruela"
+        >
+          {{ producto.presentacion }}
+        </span>
+
+        <span
+          v-if="producto.marca"
+          class="block truncate text-xs font-extrabold tracking-[0.08em] text-malva uppercase"
+        >
+          {{ producto.marca }}
+        </span>
+
+        <span class="block line-clamp-2 text-[15px] leading-snug font-bold text-ciruela sm:text-base">
+          {{ producto.nombre }}
+        </span>
+
+        <span
+          class="mt-auto flex min-h-11 items-center pt-1.5"
+          :class="tonos.length === 0 ? 'pr-12' : ''"
+        >
+          <span
+            class="inline-flex items-center rounded-chip bg-lila px-3 py-1 leading-tight text-ciruela"
+            :class="
+              tienePrecio
+                ? 'text-[15px] font-extrabold sm:text-[17px]'
+                : 'text-xs font-extrabold sm:text-sm'
+            "
+          >
+            {{ precioFormateado }}
+          </span>
+        </span>
       </span>
-    </span>
-  </button>
+    </button>
+
+    <button
+      v-if="tonos.length === 0"
+      type="button"
+      data-testid="boton-agregar-rapido"
+      :aria-label="`Agregar ${producto.nombre} a mi pedido`"
+      class="absolute right-3 bottom-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-chip bg-ciruela text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro"
+      @click.stop="agregarRapido"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </article>
 </template>

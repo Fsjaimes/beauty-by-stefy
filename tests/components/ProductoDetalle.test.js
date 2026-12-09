@@ -114,4 +114,37 @@ describe('ProductoDetalle', () => {
 
     wrapper.unmount()
   })
+
+  it('pide elegir tono si el producto tiene tonos disponibles y agrega con aviso breve cuando ya hay tono', async () => {
+    const wrapper = mount(ProductoDetalle, {
+      props: {
+        producto: labial,
+        tonoSeleccionado: null,
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    const btnAgregar = document.body.querySelector('[data-testid="boton-agregar-pedido"]')
+    btnAgregar.click()
+    await nextTick()
+
+    // No agrega sin tono y muestra aviso junto al selector
+    expect(wrapper.emitted('agregar')).toBeUndefined()
+    expect(document.body.querySelector('[data-testid="aviso-elegir-tono"]')).not.toBeNull()
+
+    // Al seleccionar tono y agregar, emite agregar y muestra aviso breve sin cerrar
+    await wrapper.setProps({ tonoSeleccionado: labial.tonos[0] })
+    expect(document.body.querySelector('[data-testid="aviso-elegir-tono"]')).toBeNull()
+
+    btnAgregar.click()
+    await nextTick()
+    expect(wrapper.emitted('agregar')).toEqual([[{ codigo: 'LAB-001', tono: 'Rojo pasión' }]])
+    expect(document.body.querySelector('[data-testid="aviso-agregado-detalle"]').textContent.trim()).toBe(
+      'Agregado a tu pedido',
+    )
+    expect(wrapper.emitted('cerrar')).toBeUndefined()
+
+    wrapper.unmount()
+  })
 })

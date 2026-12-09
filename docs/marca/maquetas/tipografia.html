@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tipografía, escala y paleta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:wght@400;500;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#542F60}a:hover{color:#3a1f43}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1120px; box-sizing: border-box; padding: 56px 64px; background: #E5CBF8; font-family: Nunito, system-ui, sans-serif; color: #542F60; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Paso 1 · Elige la voz</p>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05">Tres parejas de fuentes, misma paleta</h1>
+<p style="margin: 0; font-size: 16px; max-width: 640px; line-height: 1.5">Cada opción muestra cómo se verían el título de una sección, el nombre, la marca y el precio de un producto real. Los demás tableros usan la opción A.</p>
+</div>
+<div style="display: flex; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><div style="width: 64px; height: 64px; border-radius: 20px; background: #E5CBF8; border: 2px solid #FFFFFF; box-shadow: 0 4px 14px rgba(84,47,96,0.18)"></div><span style="font-size: 12px; font-weight: 800">Lila 60 %</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><div style="width: 64px; height: 64px; border-radius: 20px; background: #8C6999"></div><span style="font-size: 12px; font-weight: 800">Malva 30 %</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><div style="width: 64px; height: 64px; border-radius: 20px; background: #542F60"></div><span style="font-size: 12px; font-weight: 800">Ciruela 10 %</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><div style="width: 64px; height: 64px; border-radius: 20px; background: #FFFFFF"></div><span style="font-size: 12px; font-weight: 800">Superficie</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><div style="width: 64px; height: 64px; border-radius: 20px; background: #FDF4DC"></div><span style="font-size: 12px; font-weight: 800">Crema</span></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(84,47,96,0.10); outline: 3px solid #542F60; outline-offset: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">A · Dulce y redonda</span><span style="font-size: 12px; font-weight: 800; background: #542F60; color: #FFFFFF; padding: 4px 10px; border-radius: 999px">Recomendada</span></div>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 40px; line-height: 1">Labios</p>
+<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8C6999">Alissha</p>
+<p style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3">Gloss luxury en barra Alissha</p>
+<p style="margin: 0; font-size: 22px; font-weight: 800">$ 20.000</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Fredoka para títulos, como el «STEFY» del logo. Nunito para todo lo demás: redondeada, muy legible en celular.</p>
+<p style="margin: 0; font-size: 13px; color: #8C6999; font-weight: 700">Fredoka 600 · Nunito 400–800</p>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(84,47,96,0.10)">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">B · Editorial beauty</span>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 44px; line-height: 1">Labios</p>
+<p style="margin: 0; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C6999">Alissha</p>
+<p style="margin: 0; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 500; line-height: 1.3">Gloss luxury en barra Alissha</p>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: 24px">$ 20.000</p>
+<p style="margin: 0; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.55">Serif en cursiva para títulos y precio, como una revista de belleza. Más elegante, menos juguetona.</p>
+<p style="margin: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #8C6999; font-weight: 700">DM Serif Display · DM Sans 400–700</p>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(84,47,96,0.10)">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">C · Suave y ligera</span>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-weight: 700; font-size: 40px; line-height: 1">Labios</p>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8C6999">Alissha</p>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.3">Gloss luxury en barra Alissha</p>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-size: 22px; font-weight: 700">$ 20.000</p>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.55">Una sola familia redondeada y delgada. Se ve muy limpia, pero el texto pequeño pierde fuerza.</p>
+<p style="margin: 0; font-family: Quicksand, sans-serif; font-size: 13px; color: #8C6999; font-weight: 700">Quicksand 500–700</p>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 48px">
+<p style="margin: 0 0 4px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; grid-column: 1 / -1">Escala sugerida (opción A, móvil → escritorio)</p>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px">Título de página</span><span style="font-size: 14px; font-weight: 700; align-self: center">Fredoka 600 · 28 → 40 px</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-size: 17px; font-weight: 800">$ 20.000</span><span style="font-size: 14px; font-weight: 700">Precio · Nunito 800 · 17 → 20 px</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px">Sección o modal</span><span style="font-size: 14px; font-weight: 700; align-self: center">Fredoka 600 · 21 → 26 px</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-size: 15px">Texto y descripciones</span><span style="font-size: 14px; font-weight: 700">Nunito 400 · 15 → 16 px</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-size: 15px; font-weight: 700">Nombre del producto</span><span style="font-size: 14px; font-weight: 700">Nunito 700 · 15 → 16 px</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5CBF8; padding: 6px 0"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8C6999">Marca</span><span style="font-size: 14px; font-weight: 700">Nunito 800 · 12 px, mayúsculas, solo sobre blanco</span></div>
+<div style="display: flex; justify-content: space-between; padding: 6px 0"><span style="font-size: 14px; font-weight: 700">Botones y chips</span><span style="font-size: 14px; font-weight: 700">Nunito 700 · 14 → 15 px</span></div>
+<div style="display: flex; justify-content: space-between; padding: 6px 0"><span style="font-size: 14px; font-weight: 700">Radios</span><span style="font-size: 14px; font-weight: 700">Tarjeta 24 · Control 16 · Chip 999 px</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1120}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

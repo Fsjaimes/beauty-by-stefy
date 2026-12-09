@@ -14,7 +14,7 @@ export function imgUrl(codigo, ancho = 400) {
   }
   const cloudCodificado = encodeURIComponent(cloud)
   const codigoCodificado = encodeURIComponent(codigoLimpio)
-  return `https://res.cloudinary.com/${cloudCodificado}/image/upload/w_${ancho},c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/${codigoCodificado}`
+  return `https://res.cloudinary.com/${cloudCodificado}/image/upload/w_${ancho},h_${ancho},c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/${codigoCodificado}`
 }
 
 export function imgSrcset(codigo, anchos = [200, 400, 800]) {
