@@ -41,7 +41,10 @@ orden; Frank (o la sesión de gestión) revisa el reporte antes de pasar a la si
 | 12b | [Ajustes de la migración](12b-ajustes-migracion.md) | 12 | Aceptada |
 | 13 | [Mostrar la foto completa](13-imagen-completa.md) | 11 | Aceptada |
 | 14 | [Mi pedido](14-mi-pedido.md) | 13 | Aceptada |
-| 15 | [Rediseño visual](15-rediseno-visual.md) | 14 | Pendiente |
+| 15 | [Rediseño visual](15-rediseno-visual.md) | 14 | Aceptada |
+| 16 | [Agregar sutil, compartir y encabezado con historias](16-ajustes-tarjeta-y-compartir.md) | 15 | Aceptada |
+| 16b | [Scroll del detalle en escritorio](16b-scroll-detalle-escritorio.md) | 16 | Aceptada |
+| 17 | [Encabezado compacto con lupa](17-filtros-compactos.md) | 16, 16b | Aceptada |
 
 - 04 → 07 tocan las mismas vistas: van en serie.
 - 12 (migración) no toca la app: puede correr en paralelo con 04–07 en otra sesión.
