@@ -107,12 +107,12 @@ describe('ProductoCard', () => {
     expect(wrapper.emitted('abrir')).toEqual([['RUB-001']])
   })
 
-  it('muestra botón "+" solo en productos sin tonos (sin abrir el detalle) y marca "En tu pedido" cuando corresponde', async () => {
+  it('muestra botón de agregar solo en productos sin tonos (sin abrir el detalle) y cambia a check ciruela cuando está en el pedido', async () => {
     const conTonos = mount(ProductoCard, {
       props: { producto: productoBase, indice: 0, enPedido: true },
     })
     expect(conTonos.find('[data-testid="boton-agregar-rapido"]').exists()).toBe(false)
-    expect(conTonos.get('[data-testid="insignia-en-pedido"]').text()).toBe('En tu pedido')
+    expect(conTonos.find('[data-testid="insignia-en-pedido"]').exists()).toBe(false)
 
     const sinTonos = mount(ProductoCard, {
       props: {
@@ -123,8 +123,16 @@ describe('ProductoCard', () => {
     })
     const btnMas = sinTonos.get('[data-testid="boton-agregar-rapido"]')
     expect(btnMas.attributes('aria-label')).toBe('Agregar Tónico de rosas a mi pedido')
+    expect(sinTonos.get('[data-testid="circulo-agregar-rapido"]').classes()).toContain('bg-superficie')
     await btnMas.trigger('click')
     expect(sinTonos.emitted('agregar')).toEqual([['TON-001']])
     expect(sinTonos.emitted('abrir')).toBeUndefined()
+
+    await sinTonos.setProps({ enPedido: true })
+    expect(btnMas.attributes('aria-label')).toBe(
+      'Tónico de rosas está en tu pedido. Agregar otro',
+    )
+    expect(sinTonos.get('[data-testid="circulo-agregar-rapido"]').classes()).toContain('bg-ciruela')
+    expect(sinTonos.find('[data-testid="insignia-en-pedido"]').exists()).toBe(false)
   })
 })
