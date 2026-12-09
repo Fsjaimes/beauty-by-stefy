@@ -13,6 +13,10 @@
 > Cambios respecto a la v1 del borrador: se incorporan las respuestas a las preguntas abiertas,
 > `/subir` y el botón de WhatsApp pasan a la v1, se agrega la vista previa por producto en
 > WhatsApp, el código del producto se declara inmutable y se elimina el `_redirects`.
+>
+> **v2.2 (tras el despliegue):** las fotos se muestran completas en un cuadrado (`c_pad`) y se
+> agrega «Mi pedido» (RF-11): una lista de varios productos que se envía en un solo mensaje de
+> WhatsApp. Sigue sin haber pagos, stock ni cuentas.
 
 ## 1. Contexto y problema
 
@@ -67,7 +71,7 @@ con costo cero.
 
 ### Fuera de alcance (v1)
 
-Carrito, pagos, pedidos, cuentas de cliente, stock en tiempo real, panel admin propio (la hoja
+Carrito de compra con pagos, gestión de pedidos (la lista de RF-11 solo arma el mensaje), cuentas de cliente, stock en tiempo real, panel admin propio (la hoja
 cumple ese rol), estadísticas y caché offline (Service Worker).
 
 ## 5. Arquitectura
@@ -154,7 +158,7 @@ Cambiar de vendedora de contacto es editar una celda, sin deploy.
 URL de entrega:
 
 ```
-https://res.cloudinary.com/<cloud>/image/upload/w_<ancho>,c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/<codigo>
+https://res.cloudinary.com/<cloud>/image/upload/w_<ancho>,h_<ancho>,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/<codigo>
 ```
 
 ## 8. Flujos de las administradoras
@@ -190,6 +194,9 @@ https://res.cloudinary.com/<cloud>/image/upload/w_<ancho>,c_fill,f_auto,q_auto,d
   resultante.
 - **RF-10 Vista previa en WhatsApp.** `/p/:codigo` responde el HTML de la app con `og:title`,
   `og:description` y `og:image` del producto, y la app abre ese producto.
+- **RF-11 Mi pedido.** La clienta agrega varios productos (con tono y cantidad) a una lista
+  guardada en su navegador y la envía en un solo mensaje de WhatsApp con el total aproximado y
+  los códigos. No es un carrito de compra: sin pagos, sin stock, sin cuentas.
 
 ## 10. Requisitos no funcionales
 

@@ -23,40 +23,43 @@ describe('cloudinary (sin VITE_CLOUDINARY_CLOUD)', () => {
 })
 
 describe('cloudinary (con VITE_CLOUDINARY_CLOUD configurado)', () => {
-  it('genera la URL de entrega según PRD §7 con fallback placeholder y ancho por defecto 400 (caso SOM-001)', () => {
+  it('genera la URL cuadrada con c_pad y b_auto con fallback placeholder y ancho por defecto 400 (DES-023 y SOM-001)', () => {
     vi.stubEnv('VITE_CLOUDINARY_CLOUD', 'beauty-stefy')
+    expect(imgUrl('DES-023', 400)).toBe(
+      'https://res.cloudinary.com/beauty-stefy/image/upload/w_400,h_400,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/DES-023',
+    )
     expect(imgUrl('SOM-001')).toBe(
-      'https://res.cloudinary.com/beauty-stefy/image/upload/w_400,c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/SOM-001',
+      'https://res.cloudinary.com/beauty-stefy/image/upload/w_400,h_400,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/SOM-001',
     )
     expect(imgUrl('LAB-001-01', 800)).toBe(
-      'https://res.cloudinary.com/beauty-stefy/image/upload/w_800,c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB-001-01',
+      'https://res.cloudinary.com/beauty-stefy/image/upload/w_800,h_800,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB-001-01',
     )
   })
 
   it('codifica el código con encodeURIComponent', () => {
     vi.stubEnv('VITE_CLOUDINARY_CLOUD', 'beauty-stefy')
     expect(imgUrl('LAB 001/extra?v=1', 200)).toBe(
-      'https://res.cloudinary.com/beauty-stefy/image/upload/w_200,c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB%20001%2Fextra%3Fv%3D1',
+      'https://res.cloudinary.com/beauty-stefy/image/upload/w_200,h_200,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB%20001%2Fextra%3Fv%3D1',
     )
   })
 
   it('genera la cadena srcset para los anchos por defecto [200, 400, 800] y personalizados', () => {
     vi.stubEnv('VITE_CLOUDINARY_CLOUD', 'beauty-stefy')
     const base =
-      'https://res.cloudinary.com/beauty-stefy/image/upload/w_ANCHO,c_fill,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB-001'
+      'https://res.cloudinary.com/beauty-stefy/image/upload/w_ANCHO,h_ANCHO,c_pad,b_auto,f_auto,q_auto,d_catalogo:placeholder.png/catalogo/LAB-001'
 
     expect(imgSrcset('LAB-001')).toBe(
       [
-        `${base.replace('ANCHO', '200')} 200w`,
-        `${base.replace('ANCHO', '400')} 400w`,
-        `${base.replace('ANCHO', '800')} 800w`,
+        `${base.replaceAll('ANCHO', '200')} 200w`,
+        `${base.replaceAll('ANCHO', '400')} 400w`,
+        `${base.replaceAll('ANCHO', '800')} 800w`,
       ].join(', '),
     )
 
     expect(imgSrcset('LAB-001', [300, 600])).toBe(
       [
-        `${base.replace('ANCHO', '300')} 300w`,
-        `${base.replace('ANCHO', '600')} 600w`,
+        `${base.replaceAll('ANCHO', '300')} 300w`,
+        `${base.replaceAll('ANCHO', '600')} 600w`,
       ].join(', '),
     )
   })

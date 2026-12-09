@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi pedido y botón flotante</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#542F60}a:hover{color:#3a1f43}
+</style>
+</helmet>
+<div style="width: 1280px; height: 940px; box-sizing: border-box; padding: 56px 64px; background: #F3E6FC; font-family: Nunito, system-ui, sans-serif; color: #542F60; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Paso 6 · Mi pedido (tarea 14)</p>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 40px">Varios productos, un solo mensaje</h1>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Botón flotante: 3 opciones</p>
+<div style="background: #E5CBF8; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800">A · Píldora con contador</span>
+<button type="button" style="min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px 0 14px; border-radius: 999px; border: 0; background: #542F60; color: #FFFFFF; font: 800 15px Nunito, sans-serif; box-shadow: 0 8px 20px rgba(84,47,96,0.30)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Mi pedido<span style="min-width: 24px; height: 24px; border-radius: 999px; background: #E5CBF8; color: #542F60; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">4</span></button>
+</div>
+<div style="background: #E5CBF8; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800">B · Bolsa redonda</span>
+<button type="button" aria-label="Mi pedido, 4 productos" style="position: relative; width: 60px; height: 60px; border-radius: 999px; border: 4px solid #FFFFFF; background: #542F60; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(84,47,96,0.30)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span style="position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; color: #542F60; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #542F60">4</span></button>
+</div>
+<div style="background: #E5CBF8; border-radius: 24px; padding: 18px 0 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<span style="padding: 0 18px; font-size: 13px; font-weight: 800">C · Barra inferior con total</span>
+<div style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 12px 14px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 -6px 18px rgba(84,47,96,0.12)"><div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 700">4 productos</span><span style="font-size: 18px; font-weight: 800">$ 97.000</span></div><button type="button" style="min-height: 48px; padding: 0 20px; border-radius: 999px; border: 0; background: #542F60; color: #FFFFFF; font: 800 15px Nunito, sans-serif">Ver pedido</button></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 999px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(84,47,96,0.14)" role="status"><span style="width: 28px; height: 28px; flex: none; border-radius: 999px; background: #542F60; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="font-size: 14px; font-weight: 800">Agregado a tu pedido</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Con el pedido vacío sigue el «Escríbenos» de hoy. Abajo, el aviso al agregar.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Panel «Mi pedido»</p>
+<div style="background: #E5CBF8; border-radius: 32px; border: 6px solid #FFFFFF; box-shadow: 0 12px 30px rgba(84,47,96,0.15); overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 16px 16px 10px; display: flex; justify-content: space-between; align-items: center"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Mi pedido</span><button type="button" aria-label="Cerrar" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#542F60" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 10px; display: flex; gap: 10px; align-items: center"><img src="/_blob/48f456d3272e29b6c10d0d3f42442c89" alt="" style="width: 56px; height: 56px; border-radius: 14px; object-fit: contain; border: 1px solid #F3E6FC"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; line-height: 1.25">Gloss luxury en barra</span><span style="font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #E06A9A"></span>Rosa chicle · $ 20.000</span></div><div style="display: flex; align-items: center; background: #E5CBF8; border-radius: 999px"><button type="button" aria-label="Quitar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">−</button><span style="font-size: 14px; font-weight: 800; min-width: 14px; text-align: center">2</span><button type="button" aria-label="Agregar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">+</button></div></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 10px; display: flex; gap: 10px; align-items: center"><img src="/_blob/3e95095d31990f877ff1a2ea71327e28" alt="" style="width: 56px; height: 56px; border-radius: 14px; object-fit: contain; border: 1px solid #F3E6FC"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; line-height: 1.25">Tónico de rosas Aghora</span><span style="font-size: 12px; font-weight: 700">250 ml · $ 35.000</span></div><div style="display: flex; align-items: center; background: #E5CBF8; border-radius: 999px"><button type="button" aria-label="Quitar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">−</button><span style="font-size: 14px; font-weight: 800; min-width: 14px; text-align: center">1</span><button type="button" aria-label="Agregar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">+</button></div></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 10px; display: flex; gap: 10px; align-items: center"><img src="/_blob/d070ab162cc1659b5fa27de30b7f6f57" alt="" style="width: 56px; height: 56px; border-radius: 14px; object-fit: contain; border: 1px solid #F3E6FC"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; line-height: 1.25">Sacapuntas doble Atenea</span><span style="font-size: 12px; font-weight: 700">$ 22.000</span></div><div style="display: flex; align-items: center; background: #E5CBF8; border-radius: 999px"><button type="button" aria-label="Quitar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">−</button><span style="font-size: 14px; font-weight: 800; min-width: 14px; text-align: center">1</span><button type="button" aria-label="Agregar uno" style="width: 36px; height: 44px; border: 0; background: transparent; font: 800 18px Nunito, sans-serif; color: #542F60">+</button></div></div>
+</div>
+<div style="margin-top: 12px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 700">Total aproximado</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">$ 97.000</span></div>
+<span style="font-size: 12px; font-weight: 700; color: #8C6999">Si un producto no tiene precio, aquí se avisa «+ precio por consultar».</span>
+<button type="button" style="min-height: 52px; border-radius: 999px; border: 0; background: #542F60; color: #FFFFFF; font: 800 15px Nunito, sans-serif">Enviar pedido a Stefy por WhatsApp</button>
+<button type="button" style="min-height: 44px; border: 0; background: transparent; color: #542F60; font: 700 14px Nunito, sans-serif; text-decoration: underline">Vaciar pedido</button>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">Pedido vacío y mensaje</p>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 12px 30px rgba(84,47,96,0.12)">
+<span style="width: 84px; height: 84px; border-radius: 999px; background: #FDF4DC; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#542F60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px">Tu pedido está vacío</span>
+<span style="font-size: 14px; line-height: 1.5">Toca «+» en un producto o «Agregar a mi pedido» en su detalle.</span>
+<button type="button" style="margin-top: 4px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #542F60; background: #FFFFFF; color: #542F60; font: 800 15px Nunito, sans-serif">Ver el catálogo</button>
+</div>
+<div style="background: #E7FFDB; border-radius: 18px 18px 4px 18px; padding: 12px 14px; align-self: flex-end; max-width: 92%; box-shadow: 0 4px 12px rgba(84,47,96,0.10); color: #1F2D1A; font-size: 13px; line-height: 1.5; white-space: pre-line">Hola Stefy, quiero pedir estos productos:
+1. Gloss luxury en barra (Alissha) · Tono: Rosa chicle · x2 · $ 40.000
+2. Tónico de rosas (Aghora) · x1 · $ 35.000
+3. Sacapuntas doble grande (Atenea) · x1 · $ 22.000
+Total aproximado: $ 97.000
+Códigos: LAB-001, TON-004, LOJ-004</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Así le llega el mensaje a Stefy en WhatsApp.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -3,12 +3,14 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BotonWhatsApp from '../components/BotonWhatsApp.vue'
 import FiltrosPanel from '../components/FiltrosPanel.vue'
+import PedidoPanel from '../components/PedidoPanel.vue'
 import ProductoCard from '../components/ProductoCard.vue'
 import ProductoDetalle from '../components/ProductoDetalle.vue'
 import ProductoEsqueleto from '../components/ProductoEsqueleto.vue'
 import SinResultados from '../components/SinResultados.vue'
 import { useCatalogo } from '../composables/useCatalogo.js'
 import { useFiltros } from '../composables/useFiltros.js'
+import { usePedido } from '../composables/usePedido.js'
 import { aSlug, formatearPrecio, limpiarTexto, normalizar } from '../utils/formato.js'
 import { enlaceWhatsAppGeneral } from '../utils/whatsapp.js'
 
@@ -21,6 +23,22 @@ const router = useRouter()
 
 const { productos, categorias, marcas: todasLasMarcas, rangoPrecios, config, estado, error, recargar } =
   useCatalogo()
+
+const {
+  lineasDetalladas,
+  totalUnidades,
+  totalAproximado,
+  tienePrecioPorConsultar,
+  excedeMaximoLineas,
+  avisoEliminados,
+  panelAbierto: panelPedidoAbierto,
+  agregar: agregarAlPedido,
+  cambiarCantidad: cambiarCantidadPedido,
+  quitar: quitarDelPedido,
+  vaciar: vaciarPedido,
+  estaEnPedido,
+  descartarAviso: descartarAvisoPedido,
+} = usePedido()
 
 const {
   busqueda,
@@ -43,6 +61,8 @@ const portadaRef = ref(null)
 const barraFijaRef = ref(null)
 const inicioGrillaRef = ref(null)
 const centinelaRef = ref(null)
+const botonPedidoRef = ref(null)
+const anuncioPedido = ref('')
 
 const categoriaActiva = computed(() => categoria.value ?? '')
 const subcategoriaActiva = computed(() => subcategoria.value ?? '')
@@ -166,6 +186,14 @@ const totalFiltrados = computed(() => resultados.value.length)
 const hayMas = computed(() => limiteVisible.value < totalFiltrados.value)
 const textoContador = computed(() =>
   totalFiltrados.value === 1 ? '1 producto' : `${totalFiltrados.value} productos`,
+)
+
+const tieneLineasConPrecioPedido = computed(() =>
+  lineasDetalladas.value.some((item) => typeof item.precio === 'number' && Number.isFinite(item.precio)),
+)
+
+const textoUnidadesPedido = computed(() =>
+  totalUnidades.value === 1 ? '1 producto' : `${totalUnidades.value} productos`,
 )
 
 const hrefWhatsAppGeneral = computed(() =>
@@ -320,6 +348,25 @@ function manejarAbrirProducto(codigo) {
   router.push({ query: nuevaQuery })
 }
 
+function manejarAgregarRapido(codigo) {
+  const prod = productos.value.find((p) => p.codigo === codigo)
+  agregarAlPedido(codigo, '')
+  anuncioPedido.value = ''
+  nextTick(() => {
+    anuncioPedido.value = prod
+      ? `${prod.nombre} agregado a tu pedido`
+      : 'Producto agregado a tu pedido'
+  })
+}
+
+function manejarAgregarDesdeDetalle({ codigo, tono }) {
+  agregarAlPedido(codigo, tono)
+}
+
+function manejarCambiarCantidad({ clave, cantidad }) {
+  cambiarCantidadPedido(clave, cantidad)
+}
+
 function manejarCerrarDetalle() {
   const nuevaQuery = { ...route.query }
   delete nuevaQuery.producto
@@ -457,69 +504,71 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="min-h-dvh bg-lila text-ciruela">
-    <!-- Portada breve -->
+    <!-- Portada con saludo (opción A · banda crema con borde inferior curvo) -->
     <section
       ref="portadaRef"
-      class="mx-auto flex max-w-7xl flex-col items-center px-4 pt-4 pb-3 text-center sm:flex-row sm:justify-center sm:gap-5 sm:py-5 sm:text-left"
+      class="rounded-b-[40px] bg-crema shadow-suave"
     >
-      <div
-        class="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-chip border border-malva/30 bg-crema p-2 shadow-xs sm:h-36 sm:w-36"
-      >
-        <img
-          src="/logo.png"
-          :alt="`Logo de ${config.nombreCatalogo}`"
-          width="144"
-          height="144"
-          class="h-full w-full object-contain"
-        />
-      </div>
-      <div class="mt-2.5 sm:mt-0">
-        <h1 class="font-titulo text-2xl font-bold tracking-tight text-ciruela sm:text-3xl">
-          {{ config.nombreCatalogo }}
-        </h1>
-        <p class="mt-1 max-w-md text-sm text-ciruela sm:text-base">
-          Explora nuestro catálogo, elige tus tonos favoritos y pide directo por WhatsApp.
-        </p>
+      <div class="mx-auto flex max-w-7xl flex-col items-center px-5 pt-6 pb-5 text-center sm:flex-row sm:justify-center sm:gap-6 sm:py-7 sm:text-left">
+        <div
+          class="flex h-[88px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-chip border-4 border-superficie bg-crema shadow-suave sm:h-28 sm:w-28"
+        >
+          <img
+            src="/logo.png"
+            :alt="`Logo de ${config.nombreCatalogo}`"
+            width="112"
+            height="112"
+            class="h-full w-full object-contain"
+          />
+        </div>
+        <div class="mt-2.5 sm:mt-0">
+          <h1 class="font-titulo text-[28px] leading-[1.08] font-semibold tracking-tight text-ciruela sm:text-[40px]">
+            {{ config.nombreCatalogo }}
+          </h1>
+          <p class="mt-1.5 max-w-md text-[15px] leading-snug text-ciruela sm:text-base">
+            Explora nuestro catálogo, elige tus tonos favoritos y pide directo por WhatsApp.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- Encabezado fijo compacto (al hacer scroll) + barra de categorías -->
     <header
       ref="barraFijaRef"
-      class="sticky top-0 z-20 border-b border-malva/30 bg-lila/95 backdrop-blur-sm"
+      class="sticky top-0 z-20 bg-lila/95 backdrop-blur-sm"
     >
       <div class="mx-auto max-w-7xl px-4">
         <div
           v-show="mostrarEncabezadoFijo"
           data-testid="encabezado-fijo"
-          class="flex items-center justify-between border-b border-malva/25 py-2"
+          class="flex items-center justify-between border-b border-ciruela/15 py-2"
         >
-          <span class="font-titulo text-lg font-bold tracking-tight text-ciruela">
+          <span class="font-titulo text-xl font-semibold tracking-tight text-ciruela">
             {{ config.nombreCatalogo }}
           </span>
           <span
             v-if="estado === 'listo'"
-            class="text-xs font-medium text-ciruela"
+            class="rounded-chip bg-superficie px-3 py-1 text-xs font-extrabold text-ciruela"
           >
             {{ textoContador }}
           </span>
         </div>
 
-        <!-- Barra de categorías (RF-00) -->
+        <!-- Barra de categorías (RF-00 · chips blancos sin borde, activo ciruela) -->
         <nav
           v-if="categorias.length > 0"
           aria-label="Categorías del catálogo"
           data-testid="barra-categorias"
-          class="sin-barra-scroll flex gap-2 overflow-x-auto py-2.5"
+          class="sin-barra-scroll flex gap-2 overflow-x-auto py-3"
         >
           <button
             type="button"
             :aria-pressed="categoriaActiva === ''"
-            class="inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-chip border px-3.5 py-1.5 text-sm font-semibold transition-colors"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors sm:text-[15px]"
             :class="
               categoriaActiva === ''
-                ? 'border-ciruela bg-ciruela text-superficie'
-                : 'border-malva bg-superficie text-ciruela hover:bg-lila-oscuro/40'
+                ? 'bg-ciruela text-superficie shadow-suave'
+                : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
             "
             @click="seleccionarCategoria('')"
           >
@@ -531,11 +580,11 @@ onBeforeUnmount(() => {
             :key="cat.valor"
             type="button"
             :aria-pressed="categoriaActiva === cat.valor"
-            class="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip border px-3.5 py-1.5 text-sm font-semibold transition-colors"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip border-0 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors sm:text-[15px]"
             :class="
               categoriaActiva === cat.valor
-                ? 'border-ciruela bg-ciruela text-superficie'
-                : 'border-malva bg-superficie text-ciruela hover:bg-lila-oscuro/40'
+                ? 'bg-ciruela text-superficie shadow-suave'
+                : 'bg-superficie text-ciruela hover:bg-lila-oscuro/40'
             "
             @click="seleccionarCategoria(cat.valor)"
           >
@@ -548,16 +597,16 @@ onBeforeUnmount(() => {
           v-if="categoriaSeleccionada && categoriaSeleccionada.subcategorias.length > 0"
           aria-label="Subcategorías"
           data-testid="barra-subcategorias"
-          class="sin-barra-scroll flex gap-2 overflow-x-auto pb-2.5"
+          class="sin-barra-scroll flex gap-2 overflow-x-auto pb-3"
         >
           <button
             type="button"
             :aria-pressed="subcategoriaActiva === ''"
-            class="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-chip border px-3 py-1 text-xs font-semibold transition-colors"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-3.5 py-1.5 text-[13px] font-bold whitespace-nowrap transition-colors"
             :class="
               subcategoriaActiva === ''
-                ? 'border-ciruela bg-ciruela text-superficie'
-                : 'border-malva bg-superficie text-ciruela hover:bg-lila-oscuro/40'
+                ? 'bg-ciruela text-superficie shadow-suave'
+                : 'bg-superficie/90 text-ciruela hover:bg-superficie'
             "
             @click="seleccionarSubcategoria('')"
           >
@@ -569,11 +618,11 @@ onBeforeUnmount(() => {
             :key="sub.valor"
             type="button"
             :aria-pressed="subcategoriaActiva === sub.valor"
-            class="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-chip border px-3 py-1 text-xs font-semibold transition-colors"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-chip border-0 px-3.5 py-1.5 text-[13px] font-bold whitespace-nowrap transition-colors"
             :class="
               subcategoriaActiva === sub.valor
-                ? 'border-ciruela bg-ciruela text-superficie'
-                : 'border-malva bg-superficie text-ciruela hover:bg-lila-oscuro/40'
+                ? 'bg-ciruela text-superficie shadow-suave'
+                : 'bg-superficie/90 text-ciruela hover:bg-superficie'
             "
             @click="seleccionarSubcategoria(sub.valor)"
           >
@@ -584,23 +633,48 @@ onBeforeUnmount(() => {
     </header>
 
     <!-- Contenido principal -->
-    <main class="mx-auto max-w-7xl px-4 pt-4 pb-24">
+    <main
+      class="mx-auto max-w-7xl px-4 pt-2"
+      :class="totalUnidades > 0 ? 'pb-32' : 'pb-24'"
+    >
       <!-- Aviso discreto cuando se muestra caché tras fallo de red -->
       <div
         v-if="estado === 'listo' && error"
         role="status"
         data-testid="aviso-cache"
-        class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control border border-malva/50 bg-crema px-4 py-2.5 text-sm text-ciruela"
+        class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control bg-crema px-4 py-2.5 text-sm font-semibold text-ciruela shadow-suave"
       >
         <span>Mostrando la última versión guardada</span>
         <button
           type="button"
-          class="cursor-pointer rounded-control border border-ciruela px-3 py-1 text-xs font-semibold text-ciruela transition-colors hover:bg-ciruela hover:text-superficie"
+          class="inline-flex min-h-11 cursor-pointer items-center rounded-chip border-[1.5px] border-ciruela bg-superficie px-4 py-1.5 text-xs font-extrabold text-ciruela transition-colors hover:bg-ciruela hover:text-superficie"
           @click="recargar"
         >
           Reintentar
         </button>
       </div>
+
+      <!-- Aviso único si algún producto del pedido salió del catálogo -->
+      <div
+        v-if="avisoEliminados && !panelPedidoAbierto"
+        role="status"
+        data-testid="aviso-eliminados-catalogo"
+        class="mb-4 flex items-center justify-between gap-2 rounded-control bg-crema px-4 py-2.5 text-sm font-semibold text-ciruela shadow-suave"
+      >
+        <span>{{ avisoEliminados }}</span>
+        <button
+          type="button"
+          aria-label="Cerrar aviso"
+          class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-chip bg-superficie text-lg font-bold text-ciruela hover:bg-lila/50"
+          @click="descartarAvisoPedido"
+        >
+          ×
+        </button>
+      </div>
+
+      <p class="sr-only" role="status" aria-live="polite">
+        {{ anuncioPedido }}
+      </p>
 
       <!-- Estado: cargando sin caché -->
       <section v-if="estado === 'cargando'" aria-label="Cargando productos">
@@ -617,17 +691,17 @@ onBeforeUnmount(() => {
         v-else-if="estado === 'error'"
         role="alert"
         data-testid="estado-error"
-        class="mx-auto my-8 max-w-md rounded-tarjeta border border-malva/40 bg-superficie px-6 py-8 text-center shadow-xs"
+        class="mx-auto my-8 max-w-md rounded-[28px] bg-superficie px-6 py-8 text-center shadow-suave"
       >
-        <h2 class="font-titulo text-xl font-semibold text-ciruela">
+        <h2 class="font-titulo text-[21px] font-semibold text-ciruela sm:text-[26px]">
           Ups, algo salió mal
         </h2>
-        <p class="mt-2 text-sm text-ciruela">
+        <p class="mt-2 text-[15px] text-ciruela sm:text-base">
           No pudimos cargar el catálogo. Revisa tu conexión.
         </p>
         <button
           type="button"
-          class="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-ciruela px-5 py-2.5 text-sm font-semibold text-superficie transition-colors hover:bg-ciruela-oscuro"
+          class="mt-5 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-chip bg-ciruela px-6 py-2.5 text-sm font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro sm:text-[15px]"
           @click="recargar"
         >
           Reintentar
@@ -661,7 +735,7 @@ onBeforeUnmount(() => {
               :key="chip.id"
               type="button"
               :aria-label="`Quitar filtro ${chip.etiqueta}`"
-              class="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-chip border border-malva bg-superficie px-3 py-1 text-xs font-semibold text-ciruela transition-colors hover:bg-lila-oscuro/40"
+              class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-chip border-0 bg-superficie px-3.5 py-2 text-xs font-bold text-ciruela shadow-suave transition-colors hover:bg-lila-oscuro/40"
               @click="chip.quitar()"
             >
               <span>{{ chip.etiqueta }}</span>
@@ -671,7 +745,7 @@ onBeforeUnmount(() => {
               v-if="chipsActivos.length >= 2"
               type="button"
               data-testid="boton-limpiar-chips"
-              class="cursor-pointer px-1 text-xs font-semibold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
+              class="inline-flex min-h-11 cursor-pointer items-center px-2 text-sm font-bold text-ciruela underline underline-offset-2 hover:text-ciruela-oscuro"
               @click="limpiarTodosFiltros"
             >
               Limpiar todo
@@ -683,7 +757,7 @@ onBeforeUnmount(() => {
             v-if="busquedaEnTodoCatalogo && categoriaSeleccionada"
             role="status"
             data-testid="aviso-busqueda-global"
-            class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control border border-malva/50 bg-crema px-4 py-3 text-sm text-ciruela"
+            class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control bg-crema px-4 py-3 text-sm font-semibold text-ciruela shadow-suave"
           >
             <span>
               No hay resultados en {{ categoriaSeleccionada.etiqueta }}. Mostrando
@@ -692,7 +766,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               data-testid="boton-volver-categoria"
-              class="cursor-pointer rounded-control border border-ciruela bg-superficie px-3 py-1.5 text-xs font-semibold text-ciruela transition-colors hover:bg-ciruela hover:text-superficie"
+              class="inline-flex min-h-11 cursor-pointer items-center rounded-chip border-[1.5px] border-ciruela bg-superficie px-4 py-2 text-xs font-extrabold text-ciruela transition-colors hover:bg-ciruela hover:text-superficie"
               @click="limpiarBusqueda"
             >
               Volver a {{ categoriaSeleccionada.etiqueta }}
@@ -700,7 +774,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="mb-3 flex items-baseline justify-between gap-2">
-            <h2 class="font-titulo text-lg font-semibold text-ciruela sm:text-xl">
+            <h2 class="font-titulo text-[21px] font-semibold text-ciruela sm:text-[26px]">
               {{
                 busquedaEnTodoCatalogo || !categoriaSeleccionada
                   ? 'Todos los productos'
@@ -709,7 +783,7 @@ onBeforeUnmount(() => {
             </h2>
             <p
               data-testid="contador-productos"
-              class="shrink-0 text-sm font-medium text-ciruela"
+              class="shrink-0 rounded-chip bg-superficie px-3 py-1 text-xs font-extrabold text-ciruela sm:text-sm"
             >
               {{ textoContador }}
             </p>
@@ -730,7 +804,9 @@ onBeforeUnmount(() => {
                 :key="producto.codigo"
                 :producto="producto"
                 :indice="indice"
+                :en-pedido="estaEnPedido(producto.codigo)"
                 @abrir="manejarAbrirProducto"
+                @agregar="manejarAgregarRapido"
               />
             </div>
 
@@ -742,7 +818,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 data-testid="boton-ver-mas"
-                class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-ciruela px-6 py-2.5 text-sm font-semibold text-superficie transition-colors hover:bg-ciruela-oscuro"
+                class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-chip bg-ciruela px-7 py-2.5 text-sm font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro sm:text-[15px]"
                 @click="cargarMasManual"
               >
                 Ver más
@@ -762,14 +838,51 @@ onBeforeUnmount(() => {
       />
     </main>
 
-    <!-- Botón flotante general de WhatsApp (se oculta mientras el detalle está abierto) -->
+    <!-- Barra inferior fija con total cuando hay productos en Mi pedido (opción C) -->
+    <div
+      v-if="totalUnidades > 0 && !productoAbierto && !panelPedidoAbierto"
+      data-testid="barra-mi-pedido"
+      class="fixed inset-x-0 bottom-0 z-30 rounded-t-[24px] bg-superficie shadow-arriba"
+      style="padding-bottom: max(0.875rem, env(safe-area-inset-bottom))"
+    >
+      <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 pt-3 sm:px-6">
+        <div class="flex min-w-0 flex-col">
+          <span class="text-[13px] font-bold text-ciruela">
+            {{ textoUnidadesPedido }}
+          </span>
+          <span class="truncate text-lg leading-tight font-extrabold text-ciruela">
+            {{ tieneLineasConPrecioPedido ? formatearPrecio(totalAproximado) : formatearPrecio(null) }}
+            <span
+              v-if="tieneLineasConPrecioPedido && tienePrecioPorConsultar"
+              class="text-xs font-bold text-malva"
+            >
+              + por consultar
+            </span>
+          </span>
+        </div>
+
+        <button
+          ref="botonPedidoRef"
+          type="button"
+          aria-controls="panel-mi-pedido"
+          :aria-expanded="panelPedidoAbierto"
+          data-testid="boton-mi-pedido"
+          class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center rounded-chip bg-ciruela px-5 py-2.5 text-[15px] font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro"
+          @click="panelPedidoAbierto = true"
+        >
+          Ver pedido
+        </button>
+      </div>
+    </div>
+
+    <!-- Botón flotante «Escríbenos» cuando el pedido está vacío -->
     <a
-      v-if="hrefWhatsAppGeneral && !productoAbierto"
+      v-else-if="hrefWhatsAppGeneral && !productoAbierto && !panelPedidoAbierto"
       :href="hrefWhatsAppGeneral"
       target="_blank"
       rel="noopener noreferrer"
       data-testid="boton-whatsapp-flotante"
-      class="fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-chip bg-ciruela px-4 py-2.5 text-sm font-semibold text-superficie shadow-lg transition-colors hover:bg-ciruela-oscuro"
+      class="fixed right-4 bottom-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-chip bg-ciruela px-5 py-2.5 text-[15px] font-extrabold text-superficie shadow-suave transition-colors hover:bg-ciruela-oscuro"
     >
       <svg
         aria-hidden="true"
@@ -783,6 +896,25 @@ onBeforeUnmount(() => {
       <span>Escríbenos</span>
     </a>
 
+    <!-- Panel «Mi pedido» -->
+    <PedidoPanel
+      :abierto="panelPedidoAbierto"
+      :lineas="lineasDetalladas"
+      :total-unidades="totalUnidades"
+      :total-aproximado="totalAproximado"
+      :tiene-precio-por-consultar="tienePrecioPorConsultar"
+      :excede-maximo-lineas="excedeMaximoLineas"
+      :aviso-eliminados="avisoEliminados"
+      :numero="config.whatsapp"
+      :nombre-vendedora="config.nombreVendedora"
+      :elemento-retorno="botonPedidoRef"
+      @cerrar="panelPedidoAbierto = false"
+      @cambiar-cantidad="manejarCambiarCantidad"
+      @quitar="quitarDelPedido"
+      @vaciar="vaciarPedido"
+      @descartar-aviso="descartarAvisoPedido"
+    />
+
     <!-- Detalle del producto y selector de tonos -->
     <ProductoDetalle
       :producto="productoAbierto"
@@ -790,6 +922,7 @@ onBeforeUnmount(() => {
       @cerrar="manejarCerrarDetalle"
       @update:tono-seleccionado="manejarSeleccionarTono"
       @filtrar-categoria="manejarFiltrarDesdeDetalle"
+      @agregar="manejarAgregarDesdeDetalle"
     >
       <template #accion>
         <BotonWhatsApp
@@ -798,6 +931,7 @@ onBeforeUnmount(() => {
           :tono-seleccionado="tonoSeleccionado"
           :numero="config.whatsapp"
           :nombre-vendedora="config.nombreVendedora"
+          secundario
         />
       </template>
     </ProductoDetalle>

@@ -41,11 +41,21 @@ Reglas que salen de la tabla:
 
 ## Tipografía
 
-El logo usa una sans redondeada y gruesa. Propuesta:
+Opción A «Dulce y redonda» (v2.2, ver `maquetas/tipografia.html`):
 
-- **Títulos y nombre del catálogo:** Fredoka (Google Fonts, auto-alojada con Fontsource, solo
-  los pesos usados) — cercana al «STEFY» del logo.
-- **Texto, precios y controles:** `system-ui` (rápida, legible, sin descarga).
+- **Títulos y nombre del catálogo:** Fredoka 600 (Fontsource) — cercana al «STEFY» del logo.
+- **Texto, precios y controles:** Nunito 400–800 (Fontsource, solo `latin`).
+- **Escala (móvil → escritorio):** título de página 28 → 40 px; sección o modal 21 → 26 px;
+  nombre de producto Nunito 700 15 → 16 px; marca Nunito 800 12 px en mayúsculas; precio
+  Nunito 800 17 → 20 px; texto 15 → 16 px; botones y chips Nunito 700 14 → 15 px.
+- **Radios:** tarjeta 20 px, control 16 px, chip 9999 px. Sombra suave ciruela en lugar de
+  sombras grises.
+
+## Componentes elegidos (v2.2)
+
+Tarjeta «Paleta de tonos», encabezado «Portada con saludo», detalle «Círculos de color»,
+`/subir` «Nube punteada» con «Polaroid» mientras sube, y barra inferior con total para Mi
+pedido. Referencia: `maquetas/README.md`.
 
 ## Logo: pendientes para Frank
 
