@@ -45,6 +45,7 @@ orden; Frank (o la sesión de gestión) revisa el reporte antes de pasar a la si
 | 16 | [Agregar sutil, compartir y encabezado con historias](16-ajustes-tarjeta-y-compartir.md) | 15 | Aceptada |
 | 16b | [Scroll del detalle en escritorio](16b-scroll-detalle-escritorio.md) | 16 | Aceptada |
 | 17 | [Encabezado compacto con lupa](17-filtros-compactos.md) | 16, 16b | Aceptada |
+| 18 | [Mi pedido con fondo blanco](18-pedido-fondo-blanco.md) | 14, 15 | Aceptada |
 
 - 04 → 07 tocan las mismas vistas: van en serie.
 - 12 (migración) no toca la app: puede correr en paralelo con 04–07 en otra sesión.
