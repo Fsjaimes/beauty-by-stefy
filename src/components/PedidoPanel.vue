@@ -237,9 +237,9 @@ onBeforeUnmount(() => {
         aria-modal="true"
         aria-labelledby="titulo-mi-pedido"
         data-testid="panel-mi-pedido"
-        class="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-lila text-ciruela shadow-suave md:h-dvh md:max-h-dvh md:max-w-md md:rounded-none md:rounded-l-[28px]"
+        class="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-superficie text-ciruela shadow-suave md:h-dvh md:max-h-dvh md:max-w-md md:rounded-none md:rounded-l-[28px]"
       >
-        <!-- Encabezado sobre lila con botón cerrar blanco redondo -->
+        <!-- Encabezado sobre blanco con botón cerrar lila redondo -->
         <div class="flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-5">
           <h2
             id="titulo-mi-pedido"
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
             type="button"
             aria-label="Cerrar mi pedido"
             data-testid="boton-cerrar-pedido"
-            class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-chip bg-superficie text-ciruela shadow-suave transition-colors hover:bg-crema"
+            class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-chip bg-lila text-ciruela transition-colors hover:bg-lila-oscuro"
             @click="emit('cerrar')"
           >
             <svg
@@ -302,11 +302,11 @@ onBeforeUnmount(() => {
           <div
             v-if="lineas.length === 0"
             data-testid="pedido-vacio"
-            class="flex flex-col items-center gap-3 rounded-[28px] bg-superficie px-6 py-8 text-center shadow-suave"
+            class="flex flex-col items-center gap-3 rounded-[28px] bg-crema px-6 py-8 text-center"
           >
             <span
               aria-hidden="true"
-              class="inline-flex h-[84px] w-[84px] items-center justify-center rounded-chip bg-crema text-ciruela"
+              class="inline-flex h-[84px] w-[84px] items-center justify-center rounded-chip bg-superficie text-ciruela"
             >
               <svg
                 width="40"
@@ -344,7 +344,7 @@ onBeforeUnmount(() => {
               :key="linea.clave"
               data-testid="linea-pedido"
               :data-clave="linea.clave"
-              class="flex gap-3 rounded-tarjeta bg-superficie p-3 shadow-suave"
+              class="flex gap-3 rounded-tarjeta border-[1.5px] border-lila bg-superficie p-3"
             >
               <img
                 :src="imgUrl(linea.codigoImagen, 200)"
@@ -433,11 +433,11 @@ onBeforeUnmount(() => {
           </ul>
         </div>
 
-        <!-- Pie blanco con borde superior curvo, total en Fredoka y botón enviar -->
+        <!-- Pie blanco separado por un borde lila, total en Fredoka y botón enviar -->
         <div
           v-if="lineas.length > 0"
           data-testid="pie-mi-pedido"
-          class="rounded-t-[28px] bg-superficie px-5 py-4 shadow-arriba"
+          class="border-t-[1.5px] border-lila bg-superficie px-5 py-4"
         >
           <div class="mb-3 flex flex-col gap-0.5">
             <div class="flex items-baseline justify-between gap-2">
